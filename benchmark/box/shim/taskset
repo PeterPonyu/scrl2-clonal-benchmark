@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Box only: the wrapper (run_capped.sh) and slot.sh pin a run with `taskset -c <cores> <command>`, the cores computed from
+# their own slot locks. On the box job.py chooses each run's 8 cores (BOX_CPUS, slot k = cores 8k to 8k+7) and gives each
+# slot a lock folder of its own, so this stand-in replaces the requested cores by BOX_CPUS and runs the real taskset.
+# Without BOX_CPUS (anything outside job.py), it passes the call through unchanged.
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+real=$(PATH="${PATH//$HERE:/}" command -v taskset) || { echo "taskset not found" >&2; exit 127; }
+if [ -n "${BOX_CPUS:-}" ] && [ "${1:-}" = "-c" ] && [ $# -ge 3 ]; then shift 2; exec "$real" -c "$BOX_CPUS" "$@"; fi
+exec "$real" "$@"

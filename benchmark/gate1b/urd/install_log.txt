@@ -1,0 +1,11 @@
+URD install clock start (clone): 2026-11-24 18:47:39
+URD attempt 1 start (system R 4.5.2): 2026-11-24 18:58:22
+URD attempt 1 end: 2026-11-24 19:13:13
+attempt 1 stopped 2026-11-24 19:13:10 (failed): igraph 2.3.4 built but failed its load test, "libxml2.so.2: cannot open shared object file". Its configure found the user's conda base (~/miniconda3/bin/xml2-config, on the shell PATH) and compiled against that libxml2, which the system loader cannot find. No URD code was reached; the dependants of igraph (ggraph, tidygraph, URD) could not install. Log: results/benchmark/gate1b/urd/install_attempt1.log, install_attempt1_igraph.out.
+URD attempt 2 start (system R 4.5.2, clean env): 2026-11-24 19:14:05
+URD attempt 2 end: 2026-11-24 19:14:18
+attempt 2 first launch 19:14:05 stopped after 1.4 s by an error in install.R itself (the local cache lacked the src/contrib layout of a repository), before any package was built; the library stayed empty. install.R corrected and attempt 2 started again.
+URD attempt 2 start again: 2026-11-24 19:15:00
+URD attempt 2 end: 2026-11-24 19:24:22
+URD install done (attempt 2) 19:24:22; smoke check passed; run requested 2026-11-24 19:27:13
+URD run 19:27:13-19:57:13: exceeded 30 minutes (exit 124), stopped in flood 11 of 50 after calcDM took 1,462 s; peak RSS 5,560,496 kB. Outcome: results/benchmark/gate1b/urd/outcome.json

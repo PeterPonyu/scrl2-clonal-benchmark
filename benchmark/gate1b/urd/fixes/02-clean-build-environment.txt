@@ -1,0 +1,2 @@
+Build environment, not a package change: from attempt 2 the install runs under env -i with PATH=/usr/sbin:/usr/bin:/sbin:/bin (no ~/miniconda3/bin).
+Reason: in attempt 1, igraph's configure found the user's conda base (~/miniconda3/bin/xml2-config) on the shell PATH, built against that libxml2 and failed its load test (libxml2.so.2 not found by the system loader). igraph's libxml2 is optional and the system has no libxml2 headers, so igraph now builds without it (GraphML I/O, unused by URD).

@@ -1,0 +1,13 @@
+hi
+small run: exit 0
+Started t-ok.scope - python3 -c print('hi')
+t-ok.scope: memory cap held by the box shim (no systemd): Pss of the process tree polled every 0.25 s, MemoryMax=200M, swap not controlled
+t-ok.scope: Consumed 0.0s CPU time, 0.3M memory peak.
+t-ok.scope: wall 0.1s
+400 MB under a 100M cap: exit 137
+t-big.scope: Failed with result 'oom-kill'.
+t-big.scope: Consumed 0.1s CPU time, 119.9M memory peak.
+t-big.scope: wall 0.1s
+taskset stand-in: the wrapper's cores replaced by BOX_CPUS (0-1)
+orphan stopped with its run
+shim: as the wrapper expects

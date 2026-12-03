@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+manuscript_benchmark/build/
+manuscript_benchmark/latex/generated/
+manuscript_benchmark/output/
+manuscript_benchmark/release/

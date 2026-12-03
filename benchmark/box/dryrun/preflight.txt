@@ -1,0 +1,7 @@
+image_tag                          ok: ubuntu:noble-20261024.1 -> HTTP 200 (index and amd64 digests: sha256:fe81560990fae86dc4743202b2cb4d3df98d0bcf949173cecef15ce1127ef852 sha256:78d4744ead1f5b19b04d0df558ab182a5300903900755e515b2ca4d10eb2044d) 2026-11-25T22:47:14Z
+scripts                            ok: bash -n and py_compile pass for every script
+capsule                            ok: capsule-cd1552e7f1ec.tar.gz, 22485 kB, capsule of scrl2-paper: commit cd1552e7f1ecc8d51353967c403127ffe7b3be93 (cd1552e); built
+ssh_key                            ok: ~/.ssh/id_ed25519 present
+vastai_cli                         ok: 1.11.0
+inhibit                            ok: sleep, idle and the lid switch can be held (logind lists the lock)
+preflight: PASS (record: <scratch>/preflight.json)

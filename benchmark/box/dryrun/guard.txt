@@ -1,0 +1,32 @@
+mkdir: Permission denied
+~/Desktop/labs/active/scrl2-paper/benchmark/box/tests/test_guard.sh: line 41: 386042 Killed                     setsid sleep 300
+ok   hour cap: STOP-REASON names the hour cap
+ok   hour cap: the pipeline and the run session were killed
+ok   hour cap: the return manifest was written before the stop
+ok   hour cap: the stop requested, then confirmed by the API's state (SELFSTOP.confirmed)
+      [guard 2026-12-01T08:54:56Z] guard loop: caps $100 and 2 h at $1.0/h (+ $0/GB down, $0/GB up); every 0 s; margin 900 s; idle limit 120 min; never destroys
+      [guard 2026-12-01T08:54:56Z] hours 0.6000 cost $0.6000 (stop at $99.7500 or 1.7500 h) state running free_disk 19.0 GiB laptop_heartbeat_age_s none
+      [guard 2026-12-01T08:54:56Z] hours 1.2000 cost $1.2000 (stop at $99.7500 or 1.7500 h) state running free_disk 19.0 GiB laptop_heartbeat_age_s none
+      [guard 2026-12-01T08:54:56Z] hours 1.8000 cost $1.8000 (stop at $99.7500 or 1.7500 h) state running free_disk 19.0 GiB laptop_heartbeat_age_s none
+      [guard 2026-12-01T08:54:56Z] STOPPING: cap in hours: 1.8000 h reached the stop point 1.7500 h of the 2 h cap
+      [guard 2026-12-01T08:54:56Z] job stopped
+      [guard 2026-12-01T08:54:56Z] writing the return manifest
+      [guard 2026-12-01T08:54:56Z] stop request: accepted (success: true)
+ok   dollar cap: stopped at the dollar stop point (10 - (0 + 0 + 900 s)/3600 x 8 = $8)
+ok   success: false twice: not counted as stopped, asked again, confirmed only after an accepted request
+ok   the API never accepts: never marked stopped, still asking on every cycle
+ok   pipeline stopped, laptop silent: stopped
+ok   done, laptop away: stopped, not destroyed
+ok   done, laptop present: no stop
+ok   guard.sh never destroys (no DELETE, no vastai call; its one write is a stop)
+ok   STOP-REQUEST, laptop present: no stop before PULLED; an older PULLED ignored; stopped once PULLED is newer
+ok   STOP-REQUEST, laptop away: stopped once the grace has passed (0 min here)
+ok   idle limit, the job done, laptop present, no verified copy: stopped, RESULTS-KEPT-ON-DISK written
+ok   idle limit, a stop requested, laptop present, no verified copy: stopped (results kept on its disk)
+ok   before the idle limit (120 min), laptop present: no stop
+ok   disk below 10 GiB free: stopped before it fills
+ok   restart: an old container's PID not trusted; STOP-REQUEST written, the loop started, the box stopped
+ok   first start (no guard.conf): the hook does nothing
+ok   onstart deadline: a live guard, no request (0); no guard, stop requests (3) with the key on stdin only
+ok   start on a machine that is not a box: refused
+guard dry run: all checks passed

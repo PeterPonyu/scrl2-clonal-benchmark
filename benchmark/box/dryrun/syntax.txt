@@ -1,0 +1,37 @@
+bash -n ok   benchmark/box/capsule.sh
+bash -n ok   benchmark/box/create.sh
+bash -n ok   benchmark/box/crosscheck.sh
+bash -n ok   benchmark/box/fetch_data.sh
+bash -n ok   benchmark/box/finish_and_destroy.sh
+bash -n ok   benchmark/box/guard.sh
+bash -n ok   benchmark/box/onstart.sh
+bash -n ok   benchmark/box/preflight.sh
+bash -n ok   benchmark/box/pull.sh
+bash -n ok   benchmark/box/rehearsal_run.sh
+bash -n ok   benchmark/box/setup_box.sh
+bash -n ok   benchmark/box/up.sh
+bash -n ok   benchmark/box/watchdog_unit.sh
+bash -n ok   benchmark/box/shim/systemd-run
+bash -n ok   benchmark/box/shim/journalctl
+bash -n ok   benchmark/box/shim/taskset
+bash -n ok   benchmark/box/pins/make_pins.sh
+bash -n ok   benchmark/box/tests/run_dryruns.sh
+bash -n ok   benchmark/box/tests/test_guard.sh
+bash -n ok   benchmark/box/tests/test_job.sh
+bash -n ok   benchmark/box/tests/test_laptop.sh
+bash -n ok   benchmark/box/tests/test_survive.sh
+py_compile ok   benchmark/box/build_tier2.py
+py_compile ok   benchmark/box/complete.py
+py_compile ok   benchmark/box/crosscheck_compare.py
+py_compile ok   benchmark/box/import_names.py
+py_compile ok   benchmark/box/job.py
+py_compile ok   benchmark/box/manifest.py
+py_compile ok   benchmark/box/rental_approval.py
+py_compile ok   benchmark/box/rental_record.py
+py_compile ok   benchmark/box/vast_api.py
+py_compile ok   benchmark/box/watchdog.py
+py_compile ok   benchmark/box/shim/scope.py
+py_compile ok   benchmark/box/tests/fake_box_api.py
+py_compile ok   benchmark/box/tests/scrub_record.py
+py_compile ok   benchmark/box/tests/vastai_replay.py
+syntax: every script passes

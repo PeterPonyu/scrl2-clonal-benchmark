@@ -1,0 +1,13 @@
+cellrank             deterministic bit-identical=True max=0 mean=0 median=0 one-only=0
+palantir             deterministic bit-identical=True max=0 mean=0 median=0 one-only=0
+scrl                 deterministic bit-identical=True max=0 mean=0 median=0 one-only=0
+statot               deterministic bit-identical=True max=0 mean=0 median=0 one-only=0
+moscot               deterministic bit-identical=True max=0 mean=0 median=0 one-only=0
+slingshot            deterministic bit-identical=True max=0 mean=0 median=0 one-only=0
+lineageot            deterministic bit-identical=True max=0 mean=0 median=0 one-only=0
+stemnet              deterministic bit-identical=True max=0 mean=0 median=0 one-only=0
+pba                  deterministic bit-identical=True max=0 mean=0 median=0 one-only=0
+wot                  deterministic bit-identical=True max=0 mean=0 median=0 one-only=0
+fatecompass          stochastic    bit-identical=False max=1 mean=0.0239 median=0 one-only=3764
+fatecompass_seeded   deterministic bit-identical=True max=0 mean=0 median=0 one-only=0
+prescient            stochastic    bit-identical=False max=1 mean=0.0194 median=0 one-only=4729

@@ -1,0 +1,73 @@
+{
+ "cellrank": {
+  "runs": 43,
+  "finished": 28,
+  "share": 0.6512
+ },
+ "fatecompass": {
+  "runs": 20,
+  "finished": 20,
+  "share": 1.0
+ },
+ "floors": {
+  "runs": 33,
+  "finished": 33,
+  "share": 1.0
+ },
+ "lineageot": {
+  "runs": 2,
+  "finished": 1,
+  "share": 0.5
+ },
+ "moscot": {
+  "runs": 10,
+  "finished": 9,
+  "share": 0.9
+ },
+ "palantir": {
+  "runs": 95,
+  "finished": 88,
+  "share": 0.9263
+ },
+ "pba": {
+  "runs": 2,
+  "finished": 1,
+  "share": 0.5
+ },
+ "prescient": {
+  "runs": 4,
+  "finished": 4,
+  "share": 1.0
+ },
+ "scrl": {
+  "runs": 22,
+  "finished": 22,
+  "share": 1.0
+ },
+ "slingshot": {
+  "runs": 22,
+  "finished": 17,
+  "share": 0.7727
+ },
+ "statot": {
+  "runs": 4,
+  "finished": 3,
+  "share": 0.75
+ },
+ "stemnet": {
+  "runs": 15,
+  "finished": 15,
+  "share": 1.0
+ },
+ "wot": {
+  "runs": 10,
+  "finished": 9,
+  "share": 0.9
+ },
+ "_all": {
+  "runs": 282,
+  "finished": 250,
+  "share": 0.8865
+ },
+ "_note": "finished share of each entrant in the laptop records results/benchmark/stageb/dryrun/ and stagec/native/ (superseded, not-started and light-cap runs left out), 2026-11-25"
+}

@@ -1,0 +1,103 @@
+{
+ "setty": {
+  "file": "setty.h5ad",
+  "bytes": 388391976,
+  "n_cells": 5780,
+  "n_genes": 27876,
+  "cells_sha256": "06f5d4f0f8bc69aa116906532a469cb339d71a166f09d1aa66c2a45bb5957691",
+  "genes_sha256": "e64fd0a352bcef4adba0676be38634f356dc565fd7a9d39b37b32ae4cdb043ae",
+  "x_sum": 30553123.0,
+  "x_sumsq": 911361233.0,
+  "annotation_column": "clusters",
+  "annotation_present": true,
+  "state_cells": {
+   "HSC_1": 1118,
+   "HSC_2": 984,
+   "Ery_2": 265,
+   "Mono_2": 429,
+   "DCs": 303,
+   "CLP": 488,
+   "Mega": 61
+  }
+ },
+ "pancreas": {
+  "file": "endo.h5ad",
+  "bytes": 117526486,
+  "n_cells": 2531,
+  "n_genes": 27998,
+  "cells_sha256": "9f1292450eb3ce249b97213b7a628dadd14deb6d76875510d7252112b3f5f4ae",
+  "genes_sha256": "8b5166a04f498941c5b0ea1b0658a7bf29697025ddccd1f46bd51f5f6e4485cb",
+  "x_sum": 14891604.0,
+  "x_sumsq": 374669596.0,
+  "annotation_column": "clusters",
+  "annotation_present": true,
+  "state_cells": {
+   "Ngn3 low EP": 138,
+   "Alpha": 477,
+   "Beta": 591,
+   "Delta": 70,
+   "Epsilon": 139
+  }
+ },
+ "dentate": {
+  "file": "dentate.h5ad",
+  "bytes": 1013439592,
+  "n_cells": 18213,
+  "n_genes": 27998,
+  "cells_sha256": "1bbf7526b362a211b89bf8c82ef92998f16070c29a9833aec2fcafbab58eecec",
+  "genes_sha256": "31d4142e9cf07216e145608a1e1b281cdf3ee7b3d28db39cc8c2a07182f9d2dc",
+  "x_sum": 85185115.0,
+  "x_sumsq": 1173869907.0,
+  "annotation_column": "ClusterName",
+  "annotation_present": true,
+  "state_cells": {
+   "RadialGlia": 1043,
+   "RadialGlia2": 388,
+   "nIPC": 1230,
+   "Granule": 863,
+   "ImmAstro": 1788,
+   "OPC": 600
+  }
+ },
+ "lung": {
+  "file": "lung.h5ad",
+  "bytes": 493552378,
+  "n_cells": 24882,
+  "n_genes": 24051,
+  "cells_sha256": "fc8c61bfd8fd752d816afe5c34c1b8fc94021ac53983f7508bb929e2e9312fb2",
+  "genes_sha256": "b81c3d92dbdb1fbe10b4691e75b20ec05817cca8c6efe564499f1ecd9941626b",
+  "x_sum": 43264634.0,
+  "x_sumsq": 8089345590.0,
+  "annotation_column": "clusters",
+  "annotation_present": true,
+  "state_cells": {
+   "AT2": 3971,
+   "Club": 1567,
+   "AT1": 729,
+   "Ciliated": 1762,
+   "Goblet": 1116
+  }
+ },
+ "hemato": {
+  "file": "hemato.h5ad",
+  "bytes": 1056159722,
+  "n_cells": 22602,
+  "n_genes": 32288,
+  "cells_sha256": "40201d0908af82f9c9c514fd1ad48f6d2b6cfc0d001b92673db33e5ed60a9db4",
+  "genes_sha256": "141a504abb3d4376bbfe2f1eabc767d1a10ea8c1150d3069fb80d1cc752792c7",
+  "x_sum": 1020371089.0,
+  "x_sumsq": 118980081939.0,
+  "annotation_column": "Cell type",
+  "annotation_present": true,
+  "state_cells": {
+   "HSC": 189,
+   "Ery D": 785,
+   "GFP+ MkP": 832,
+   "Tom+ MkP": 434,
+   "GMP/Neut progenitor B": 2528,
+   "Lymphoid C": 417,
+   "DC progenitor": 22
+  }
+ },
+ "_note": "fingerprints of the workstation copies in /home/zeyufu/Desktop/data/datasets/DevelopmentDatasets (2026-11-25), for comparison only: the protocol builds tier 2 from the public records on the matrix machine"
+}

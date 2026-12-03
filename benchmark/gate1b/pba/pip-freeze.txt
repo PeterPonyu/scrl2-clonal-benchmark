@@ -1,0 +1,1 @@
+numpy @ file:///home/conda/feedstock_root/build_artifacts/numpy_1687808301083/work

@@ -1,0 +1,2 @@
+# pba: pip layer from benchmark/gate1b/pba/pip-freeze.txt (= pip freeze now). Lines conda installed (@ file:///home/conda/...) are
+# left to conda-explicit.txt; a +cpu build is in pip-torch-cpu.txt (PyTorch's CPU index).

@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Box only: the stand-in for `systemd-run --user --scope` that benchmark/stageb/run_capped.sh calls (see scope.py). If
+# this machine has a working user systemd after all, the real systemd-run is used instead.
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+real=$(PATH="${PATH//$HERE:/}" command -v systemd-run || true)
+if [ -n "$real" ] && [ "${BOX_FORCE_SHIM:-0}" != 1 ] && systemctl --user is-system-running >/dev/null 2>&1; then
+  exec "$real" "$@"
+fi
+exec python3 -I "$HERE/scope.py" "$@"

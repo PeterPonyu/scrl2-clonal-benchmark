@@ -1,0 +1,13 @@
+Reason: WOT issue #111 loader fix: anndata.read was removed in anndata 0.12; read_dataset calls anndata.read_h5ad instead (same reader). Apply in <env>/lib/python3.12/site-packages with: patch -p1 < anndata_read_h5ad.patch
+
+--- a/wot/io/io.py	2026-11-24 18:33:37.547042497 -0800
++++ b/wot/io/io.py	2026-11-24 18:33:37.548434956 -0800
+@@ -401,7 +401,7 @@
+         df = pd.read_csv(path, engine='python', header=0, sep=None, index_col=0)
+         adata = anndata.AnnData(X=df.values, obs=pd.DataFrame(index=df.index), var=pd.DataFrame(index=df.columns))
+     elif ext == '.h5ad':
+-        adata = anndata.read(path)
++        adata = anndata.read_h5ad(path)
+     elif ext == '.loom':
+         adata = anndata.read_loom(path)
+     elif ext == '.mtx':

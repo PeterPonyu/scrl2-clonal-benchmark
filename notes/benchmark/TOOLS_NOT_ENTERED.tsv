@@ -1,0 +1,14 @@
+# T14's source (DEVIATIONS A6): the tools that did not enter, with the stage at which they stopped, written from the protocol (section 3.2, its words for the reason) and the stage B include check and gate 1b notes (their words for where each stopped); each row names its source lines. Text, not computed.
+tool	stage at which it stopped	reason	source
+VIA 0.2.4	run, after three install attempts	fails to run: it passes a Python `zip` to a scipy constructor that rejects it since scipy 1.13.0, before VIA's release	notes/benchmark/PROTOCOL.md:398-399; notes/benchmark/B2_INCLUDE_CHECK.md:174
+FateID 0.2.2	run, at the 30-minute cap	over 30 minutes at its default of five trees per feature	notes/benchmark/PROTOCOL.md:399-400; notes/benchmark/B2_INCLUDE_CHECK.md:175
+URD 1.1.1	run, at the 30-minute cap	over 30 minutes	notes/benchmark/PROTOCOL.md:400; notes/benchmark/B2_INCLUDE_CHECK.md:170; notes/benchmark/GATE1B.md:102
+MultistageOT	run, at the 32 GB cap	over 32 GB	notes/benchmark/PROTOCOL.md:400; notes/benchmark/B2_INCLUDE_CHECK.md:171; notes/benchmark/GATE1B.md:103
+MARGARET	install, within the effort	does not install within the effort: its builds need an executable stack that the system refuses	notes/benchmark/PROTOCOL.md:400-401; notes/benchmark/B2_INCLUDE_CHECK.md:172; notes/benchmark/GATE1B.md:104
+scDiffEq 1.1.5	run, at the 30-minute cap	over 30 minutes	notes/benchmark/PROTOCOL.md:401-402; notes/benchmark/B2_INCLUDE_CHECK.md:173; notes/benchmark/GATE1B.md:107
+CoSpar 0.6.0 as a reference	run, at the 30-minute cap (install attempt 2)	over 30 minutes	notes/benchmark/PROTOCOL.md:402; notes/benchmark/B2_INCLUDE_CHECK.md:176
+LIFT	not installed	no release or declared requirements	notes/benchmark/PROTOCOL.md:402; notes/benchmark/B2_INCLUDE_CHECK.md:177
+MuTrans and STT	Assessed on paper and excluded by the inclusion rule	membership of attractors, not fates	notes/benchmark/PROTOCOL.md:402-403; notes/benchmark/A1_ENTRANTS.md:109-110
+GPfates	Assessed on paper and excluded by the inclusion rule	assignment to pseudotime trends, not fates; unmaintained dependencies	notes/benchmark/PROTOCOL.md:402-404; notes/benchmark/A1_ENTRANTS.md:111
+TIGON, MIOFlow, TrajectoryNet and scNODE	Assessed on paper and excluded by the inclusion rule	deterministic: each cell gets one end, not shares	notes/benchmark/PROTOCOL.md:402-405; notes/benchmark/A1_ENTRANTS.md:114
+DestinyNet and Deep Lineage	assessed as references and not installed	which use clone labels, were assessed as references and not installed (reasons in the entrant table)	notes/benchmark/PROTOCOL.md:406-407; notes/benchmark/A1_ENTRANTS.md:122-123

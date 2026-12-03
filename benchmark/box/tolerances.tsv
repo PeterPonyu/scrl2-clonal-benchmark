@@ -1,0 +1,13 @@
+tool	environment	mode	tol_max	tol_mean	tol_median	tol_one_only_frac	calibration
+cellrank	main	deterministic	1e-6	0	0	0	two laptop runs results/benchmark/stageb/include/cellrank and results/benchmark/stageb/dryrun/celltag/cellrank: bit-identical True (files identical True)
+palantir	main	deterministic	1e-6	0	0	0	two laptop runs results/benchmark/stageb/include/palantir and results/benchmark/stageb/dryrun/celltag/palantir: bit-identical True (files identical True)
+scrl	main	deterministic	1e-6	0	0	0	two laptop runs results/benchmark/stageb/include/scrl and results/benchmark/stageb/dryrun/celltag/scrl: bit-identical True (files identical True)
+statot	statot	deterministic	1e-6	0	0	0	two laptop runs results/benchmark/stageb/include/statot and results/benchmark/stageb/dryrun/celltag/statot: bit-identical True (files identical True)
+moscot	moscot	deterministic	1e-6	0	0	0	two laptop runs results/benchmark/stageb/include/moscot and results/benchmark/stageb/dryrun/celltag/moscot: bit-identical True (files identical True)
+slingshot	r-include	deterministic	1e-6	0	0	0	two laptop runs results/benchmark/stageb/include/slingshot and results/benchmark/stageb/dryrun/celltag/slingshot: bit-identical True (files identical True)
+stemnet	r-stemnet	deterministic	1e-6	0	0	0	two laptop runs results/benchmark/stageb/port_check/stemnet and results/benchmark/stageb/dryrun/celltag/stemnet: bit-identical True (files identical True)
+pba	pba	deterministic	1e-6	0	0	0	two laptop runs results/benchmark/stageb/port_check/pba and results/benchmark/stageb/dryrun/celltag/pba: bit-identical True (files identical True)
+wot	wot	deterministic	1e-6	0	0	0	two laptop runs results/benchmark/stageb/port_check/wot and results/benchmark/stageb/dryrun/celltag/wot: bit-identical True (files identical True)
+fatecompass	fatecompass	stochastic	1e-6	0.0239212	0	0.200181	two laptop runs results/benchmark/gate1b/fatecompass and results/benchmark/stageb/port_check/fatecompass: mean 0.02392, max 1, median 0, 3764 of 18803 cells estimated in one run only; seeded alike, two runs were bit-identical (yes); the current configuration (end nodes from the whole populations, seed 0) has one laptop run only
+lineageot	lineageot	deterministic	1e-6	0	0	0	two laptop runs results/benchmark/stageb/include/lineageot and results/benchmark/stageb/dryrun/celltag/lineageot: bit-identical True (files identical True)
+prescient	prescient	stochastic	1e-6	0.0194485	0	0.251502	two laptop runs results/benchmark/gate1b/prescient and results/benchmark/stageb/port_check/prescient: mean 0.01945, max 1, median 0, 4729 of 18803 cells estimated in one run only; GPU runs, kept on the laptop

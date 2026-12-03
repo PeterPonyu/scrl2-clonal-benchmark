@@ -1,0 +1,5 @@
+STEMNET attempt 1 start (conda R env): 2026-11-24 18:36:02
+attempt 1 R library build start: 2026-11-24 18:37:41
+attempt 1 R library build end: 2026-11-24 18:46:16
+STEMNET install done (attempt 1, no fixes): 2026-11-24 18:46:17; run requested 2026-11-24 18:47:31
+STEMNET run 18:50:28-18:50:45: finished in 16.5 s, peak RSS 1,358,960 kB, 18,803 x 2 shares, none missing. Outcome: results/benchmark/gate1b/stemnet/outcome.json

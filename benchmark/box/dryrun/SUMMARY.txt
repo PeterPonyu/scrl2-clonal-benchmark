@@ -1,0 +1,20 @@
+syntax                 exit 0  syntax: every script passes
+make_pins              exit 0  make_pins --dry-run: pins/ is up to date with the laptop's environments and locks
+setup_box              exit 0  [setup 2026-12-01T08:54:28Z] dry run done (outputs in <scratch>/tmp.KBx4MGJ7EM/out; nothing installed)
+setup_rehearsal        exit 0  [setup 2026-12-01T08:54:28Z] dry run done (outputs in <scratch>/tmp.MKngQPQPQl/out; nothing installed)
+fetch_data             exit 0  [fetch 2026-12-01T08:54:28Z] dry run done: nothing fetched
+fetch_rehearsal        exit 0  [fetch 2026-12-01T08:54:28Z] dry run done: nothing fetched
+capsule                exit 0    upload at the laptop's ~0.45 MB/s: about 58 s
+crosscheck             exit 0        prescient    stochastic     1e-6     0.0194485  0           0.251502
+xcheck_rehearsal       exit 0        prescient    stochastic     1e-6     0.0194485  0           0.251502
+crosscheck_compare     exit 0  cross-check PASSED | r = 1.0 over fatecompass, moscot, pba, prescient, slingshot, statot | PBA memory ratio 1.
+calibration            exit 0  prescient            stochastic    bit-identical=False max=1 mean=0.0194 median=0 one-only=4729
+tier2                  exit 0  an HTML page instead of the loom: left out - ValueError: not an HDF5 loom: 31 bytes beginning b'<html><b'
+query                  exit 0  units: cpu_ram 240 GB -> 240,000 MB, gpu_ram 16 GB -> 16,000 MB, amd64, 150 GB priced: ok
+survive                exit 0  survival test: all checks passed
+shim                   exit 0  shim: as the wrapper expects
+job                    exit 0  job dry run: all checks passed
+guard                  exit 0  guard dry run: all checks passed
+laptop                 exit 0  laptop dry run: all checks passed
+preflight_dryrun       exit 0  preflight: PASS (record: <scratch>/preflight-dry.json)
+saved in benchmark/box/dryrun/ (2026-12-01T08:57:50Z)

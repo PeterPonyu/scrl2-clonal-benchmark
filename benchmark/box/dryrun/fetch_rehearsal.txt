@@ -1,0 +1,4 @@
+datasets.tsv: 55 rows checked ok
+[fetch 2026-12-01T08:54:28Z] plan: 1 files to fetch (about 0 MB known; 1 without a published checksum, recorded at fetch), at most 4 connections; tier 2 built from its records; datasets: R1
+    would fetch R1 GSE255019_barcodes.tsv.gz from https://ftp.ncbi.nlm.nih.gov/geo/series/GSE255nnn/GSE255019/suppl/GSE255019_barcodes.tsv.gz -> /root/bench/data/rehearsal/GSE255019_barcodes.tsv.gz, check 115605 bytes, record size and sha256
+[fetch 2026-12-01T08:54:28Z] dry run done: nothing fetched

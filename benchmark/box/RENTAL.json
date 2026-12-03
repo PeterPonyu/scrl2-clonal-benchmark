@@ -1,0 +1,136 @@
+{
+ "_template": "benchmark/box/RENTAL.json: copy next to the results (up.sh does, into its record folder); fill each null. Rules, item 16. Ids, billing and driver logs stay local (item 18).",
+ "project": "scrl2-paper benchmark matrix (benchmark/box/, notes/benchmark/BOX_KIT.md)",
+ "status": null,
+ "offer_id": null,
+ "instance_id": null,
+ "machine_id": null,
+ "host_id": null,
+ "label": null,
+ "gpu": {
+  "model": null,
+  "count": null,
+  "vram_gb": null,
+  "driver": null,
+  "cuda": null,
+  "used": false
+ },
+ "cpu": {
+  "model": null,
+  "cores_effective": null,
+  "visible_threads": null,
+  "cgroup_quota_cpus": null,
+  "threads_per_core": null,
+  "avx512": null
+ },
+ "ram_gb": null,
+ "disk_gb": null,
+ "location": null,
+ "datacenter": null,
+ "verified": null,
+ "reliability": null,
+ "inet_down_mbps": null,
+ "inet_cost_usd_per_gb": {
+  "down": null,
+  "up": null
+ },
+ "image": "ubuntu:noble-20261024.1",
+ "image_digest": {
+  "index": "sha256:fe81560990fae86dc4743202b2cb4d3df98d0bcf949173cecef15ce1127ef852",
+  "amd64": "sha256:78d4744ead1f5b19b04d0df558ab182a5300903900755e515b2ca4d10eb2044d"
+ },
+ "image_check": {
+  "command": "curl -s -o /dev/null -w \"%{http_code}\" https://hub.docker.com/v2/repositories/library/ubuntu/tags/noble-20261024.1",
+  "http_code": null,
+  "checked_utc": null
+ },
+ "onstart": "(for i in $(seq 1 90); do chown root:root /root /root/.ssh /root/.ssh/authorized_keys; chmod go-w /root /root/.ssh /root/.ssh/authorized_keys; sleep 2; done) >/dev/null 2>&1 &",
+ "code": {
+  "commit": null,
+  "capsule": null,
+  "capsule_sha256": null,
+  "capsule_bytes": null,
+  "capsule_header": null
+ },
+ "price_per_hour_usd": {
+  "quoted": null,
+  "source": null,
+  "dph_total_api": null
+ },
+ "caps": {
+  "usd": null,
+  "hours": null,
+  "source": "the user's words (create.sh)",
+  "quoted_for_this_offer": {
+   "usd": null,
+   "hours": null
+  },
+  "credit_floor_usd": 1.0,
+  "enforced_by": "laptop watchdog.py (systemd-inhibit holds sleep and the lid switch for this rental) and the box's guard.sh; both stop, neither destroys"
+ },
+ "auto_destroy": {
+  "approved": null,
+  "approval_words": null,
+  "offer_named": null,
+  "rule": "the user's words, given before the create, name the offer and the caps and say auto-destroy; the destroy also needs RENTAL.json's instance id, the box's own container id and the label to agree",
+  "by": "finish_and_destroy.sh after a verified fetch and the strict completeness check"
+ },
+ "slots": {
+  "light_side_by_side": null,
+  "bench_slots": null
+ },
+ "times_utc": {
+  "create_requested": null,
+  "created": null,
+  "running": null,
+  "ssh_ok": null,
+  "capsule_uploaded": null,
+  "guard_started": null,
+  "setup_done": null,
+  "r_measured": null,
+  "job_start": null,
+  "finished": null,
+  "last_verified_pull": null,
+  "stopped": null,
+  "destroyed": null
+ },
+ "billing": {
+  "billed_hours": null,
+  "own_cost_usd": null,
+  "cost_source": null
+ },
+ "credit_usd": {
+  "before": null,
+  "before_utc": null,
+  "after": null,
+  "after_utc": null,
+  "note": "the account is shared with other sessions: the difference is not this rental's cost"
+ },
+ "checksums": {
+  "capsule_sha256": null,
+  "return_manifest_sha256": null,
+  "return_files": null,
+  "return_bytes": null,
+  "verified": null
+ },
+ "crosscheck": {
+  "passed": null,
+  "tools": null,
+  "median_time_ratio": null
+ },
+ "completeness": {
+  "planned": null,
+  "finished": null,
+  "with_cause": null,
+  "missing": null
+ },
+ "files_beside": [
+  "machine.json",
+  "nvidia-smi.txt (none: CPU box)",
+  "lscpu.txt",
+  "pip-freeze.txt (out/setup/<env>.pip-freeze.txt)",
+  "setup.log",
+  "driver.log (out/job/matrix/logs, out/pipeline.out)"
+ ],
+ "incidents": []
+}

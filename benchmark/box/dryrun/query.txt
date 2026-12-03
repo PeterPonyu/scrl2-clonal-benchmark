@@ -1,0 +1,5 @@
+the rehearsal's query: verified=true rentable=true reliability>=0.98 inet_down>=500 cpu_arch=amd64 cpu_cores_effective>=8 cpu_ram>=16 disk_space>=40 (--storage 40): offers [70000006, 70000008, 70000009, 70000004, 70000001, 70000003, 70000002]
+query: verified=true rentable=true datacenter=true reliability>=0.98 inet_down>=500 cpu_arch=amd64 cpu_cores_effective>=64 cpu_ram>=240 disk_space>=150 num_gpus>=1 gpu_ram>=16 (--storage 150)
+offers found among the synthetic ones: [70000001, 70000003, 70000002]
+the real CLI 1.11.0 parser sends: {"cpu_ram": {"gte": 240000.0}, "gpu_ram": {"gte": 16000.0}, "cpu_arch": {"eq": "amd64"}, "cpu_cores_effective": {"gte": "64"}, "disk_space": {"gte": "150"}, "datacenter": {"eq": true}, "verified": {"eq": true}, "reliability": {"gte": "0.98"}, "allocated_storage": 150.0, "type": "on-demand", "order": [["dph_total", "asc"]]}
+units: cpu_ram 240 GB -> 240,000 MB, gpu_ram 16 GB -> 16,000 MB, amd64, 150 GB priced: ok

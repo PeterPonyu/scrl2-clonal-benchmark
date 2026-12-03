@@ -1,0 +1,19 @@
+{
+  "departs": [],
+  "fault_found": false,
+  "rerun": false,
+  "test": null,
+  "date": "2026-11-30",
+  "by": "the coordinating session (ruling R8; DEVIATIONS, reading 18)",
+  "check": {
+    "source": "results/benchmark/confirm/claim3_check.txt: benchmark/confirm/claim3_check.py on results/benchmark/confirm/simulations.json, the scoring's first part at cf69257b (2026-11-30, 19:58)",
+    "level": "Wright-Fisher at s = 0, 45 seeds",
+    "k": 7,
+    "not_evaluable": [],
+    "bounded": ["pba", "statot", "stemnet"],
+    "neither": ["cellrank", "palantir", "fatecompass", "scrl"],
+    "passes": true,
+    "recomputed": "the coordinating session recomputed the check from claim3['hidden'] and claim3['seeds']['hidden'] alone, with its own code apart from decide.check_state: the same states, means, SEs and intervals"
+  },
+  "why": "No entrant departs in the check at the hidden level. A fault of our code is sought only for a departing entrant (section 9.3; decide.claim3_verdict), so none is sought, and the triplets are not rerun."
+}

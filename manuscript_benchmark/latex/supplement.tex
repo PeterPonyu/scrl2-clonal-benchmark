@@ -1,0 +1,66 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[left=14mm,right=14mm,top=17mm,bottom=17mm]{geometry}
+\usepackage[helvratio=0.92]{newtxtext}
+\usepackage{newtxmath}
+\renewcommand{\sfdefault}{qhv}
+\usepackage[scaled=0.90]{zi4}
+\usepackage{graphicx}
+\usepackage{booktabs,tabularx,longtable,array}
+\usepackage{placeins}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{microtype}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[colorlinks=true,linkcolor=black!65!blue,citecolor=black!65!blue,urlcolor=black!65!blue,bookmarksopen=true,bookmarksnumbered=false]{hyperref}
+
+\graphicspath{{figures/}}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\renewcommand{\arraystretch}{1.05}
+\raggedbottom
+\urlstyle{same}
+
+\definecolor{accent}{HTML}{163A52}
+\definecolor{rulecol}{HTML}{457388}
+\definecolor{notebox}{HTML}{F4F6F7}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{black!70} scRL2 / Clonal benchmark (Fu, 2026)}
+\fancyhead[R]{\small\sffamily\color{black!70} Supplementary Material}
+\fancyfoot[L]{\small\sffamily\color{black!65} Briefings in Bioinformatics}
+\fancyfoot[R]{\small\sffamily\color{black!65} \thepage\ / \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\begin{document}
+
+{\LARGE\bfseries\sffamily\color{accent} Supplementary Material: scRL2 Clonal Fate-Probability Benchmark\par}
+\vspace{3pt}
+{\small\sffamily\color{black!70} Zeyu Fu (ORCID: 0009-0001-8329-0108) $\cdot$ Army Medical University\par}
+\vspace{5pt}
+
+\noindent\colorbox{notebox}{%
+  \begin{minipage}{\dimexpr\textwidth-2\fboxsep\relax}
+    \footnotesize\sffamily
+    \textcolor{rulecol}{\textbf{Code and source data:}} Analysis code and Figure~1 schematic (\texttt{Fig1\_schematic.svg}/\texttt{.html}) are hosted at \url{https://github.com/PeterPonyu/scrl2-clonal-benchmark} (Zenodo: \href{https://doi.org/10.5281/zenodo.24773995}{doi:10.5281/zenodo.24773995}). Complete source tables (\texttt{scRL2-source-tables.zip}, 89 files + \texttt{CONTENTS.tsv}, also embedded in this PDF) and \texttt{Supplementary\_Source\_Data.xlsx} are archived on Figshare (\href{https://doi.org/10.6084/m9.figshare.35203654}{doi:10.6084/m9.figshare.35203654}). In the revised manuscript, \texttt{F1b} corresponds to main Fig.~2 (after the Fig.~1 overview schematic).
+  \end{minipage}%
+}
+\vspace{6pt}
+
+\setcounter{tocdepth}{1}
+\tableofcontents
+\vspace{4pt}
+\hrule
+\vspace{4pt}
+
+\input{generated/supp_body}
+
+\end{document}

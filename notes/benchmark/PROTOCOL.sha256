@@ -1,0 +1,6 @@
+# The fixed version of the benchmark's protocol (notes/benchmark/PROTOCOL.md, section 13; plan, section 36), fixed on
+# 2026-11-26 at commit e3d4be8d54daee7401ee65e6884b099696dc8dd1, whose benchmark/ tree is
+# 662f638d593871debddb3d115e33f387df589428. Check with: sha256sum -c notes/benchmark/PROTOCOL.sha256
+4d24f202757de963e1eb1d7cd29768ea697cb6954036631878e3e6cd2da815bf  notes/benchmark/PROTOCOL.md
+bc3f316dfb1feebe058ce0cfdf5ca69550966b6e96a5a4ab2d6616325e0ebe21  notes/benchmark/SETTINGS_GRID.md
+50462190f0c09be79154d2f5cbdb456266254a71e63e4d5ec020fed0fa5c862d  notes/benchmark/NATIVE_STEPS.md
