@@ -10,7 +10,7 @@ All sixteen real single-cell datasets analysed in the benchmark are publicly ava
 | C4 | 1 | Mouse fibroblast reprogramming, CellTag-multi iEP | scLTdb (doi:10.5281/zenodo.12176634) |
 | C5 | 1 | Mouse ventral midbrain, CREST | scLTdb (doi:10.5281/zenodo.12176634) |
 | C8 | 1 | Human cord blood, LARRY culture | GEO GSE276896; Figshare 27908142 |
-| C7 | beside 1 | Human lung-cancer Watermelon | scLTdb (doi:10.5281/zenodo.12176634) |
+| C7 | 1 (sorted) | Human lung-cancer Watermelon | scLTdb (doi:10.5281/zenodo.12176634) |
 | B1 | 1b | Mouse blood, LT-HSC transplant | scLTdb (doi:10.5281/zenodo.12176634) |
 | B2 | 1b | Mouse blood, DARLIN | scLTdb (doi:10.5281/zenodo.12176634) |
 | B6 | 1b | Zebrafish brain, scGESTALT | scLTdb (doi:10.5281/zenodo.12176634) |
@@ -21,4 +21,4 @@ All sixteen real single-cell datasets analysed in the benchmark are publicly ava
 | T4 | 2 | Mouse lung regeneration | GEO GSE141259; Figshare 25038224 |
 | T5 | 2 | Young and old mouse haematopoiesis | GEO GSE255019 |
 
-All derived numerical source tables (89 files + `CONTENTS.tsv`) and `Supplementary_Source_Data.xlsx` are deposited on Figshare (`doi:10.6084/m9.figshare.35203654`).
+All derived numerical source tables (97 files plus `CONTENTS.tsv` in `scRL2-source-tables.zip`) and `Supplementary_Source_Data.xlsx` are deposited on Figshare (`doi:10.6084/m9.figshare.35203654`).

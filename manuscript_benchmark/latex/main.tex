@@ -98,7 +98,7 @@ And the snapshot methods we could test in simulation do not separate abundance f
 \begin{figure*}[!tbp]
 \centering
 \figfile{Fig1_schematic}{0.46}
-\caption{Study design, method taxonomy, empirical benchmark verdicts and practitioner protocol. (a) Sixteen public datasets (Tier~1 longitudinal, Tier~1b single-harvest, Tier~2 non-clonal) and two clonal simulators evaluated on snapshots capped at 12,000 cells (larger snapshots up to 65,075 cells checked beside) with one quarter of clones held out and shared matched inputs. (b) Eleven fate-probability methods across four algorithmic classes scored against the terminal-abundance floor, clone-mean constant and cross-fitted $k$NN reference. (c) Summary verdicts across clonal skill, two-dimensional UMAP versus 50-PC subsampling stability, thinning versus propensity response in simulation, and clone-held-out calibration. (d) Four-step problem-solving protocol for users.\label{fig:overview}}
+\caption{Study design, method taxonomy, empirical benchmark verdicts and practitioner protocol. (a) Sixteen public datasets (Tier~1 longitudinal, Tier~1b single-harvest, Tier~2 non-clonal) and two clonal simulators evaluated on snapshots capped at 12,000 cells (larger snapshots up to 65,075 cells evaluated separately) with one quarter of clones held out and shared matched inputs. (b) Eleven fate-probability methods across four algorithmic classes scored against the terminal-abundance floor, clone-mean constant and cross-fitted $k$NN reference. (c) Summary verdicts across clonal skill, two-dimensional UMAP versus 50-PC subsampling stability, thinning versus propensity response in simulation, and clone-held-out calibration. (d) Four-step problem-solving protocol for users.\label{fig:overview}}
 \alttext{Four-panel schematic overview showing the benchmark's lineage-traced cohort tiers and shared snapshot inputs, eleven fate-probability methods grouped by class against three reference comparators, four colour-coded empirical verdict cards, and a four-step practitioner protocol.}
 \end{figure*}
 
@@ -109,7 +109,7 @@ And the snapshot methods we could test in simulation do not separate abundance f
 The benchmark scores each method's fate probabilities for early, progenitor-state cells against the composition of their clone's later end-state cells (Table~\ref{tab:datasets}).
 This target is the clone's sampled output, which sister cells share and which expansion, survival and capture shape as well as fate choice.
 Six tier-1 confirmation datasets have clones observed across time points (Table~\ref{tab:datasets}): the \emph{in vivo} and cytokine experiments of Weinreb et al.\ \citep{weinreb2020larry}, the LSK culture and fibroblast-to-iEP reprogramming of CellTag-multi \citep{jindal2024celltag}, CREST in the mouse ventral midbrain \citep{xie2023crest} and a human cord-blood culture \citep{gao2025clades}.
-A further dataset with sorted end states \citep{oren2021watermelon} is reported beside them.
+A further dataset with sorted end states \citep{oren2021watermelon} is evaluated separately.
 Five tier-1b datasets provide clone-mates at a single harvest for separate accuracy and calibration analyses, and their runs contribute timing measurements \citep{rodriguez2020lthsc,li2023darlin,raj2018scgestalt,ratz2022trex,he2022itracer}.
 Four datasets without clones \citep{setty2019palantir,bastidasponce2019pancreas,strunz2020lung,poscablo2024hemato} supply stability and depletion analyses.
 Each dataset is analysed as a snapshot of at most 12,000 cells.
@@ -129,7 +129,7 @@ C3 $\cdot$ 1 & Mouse blood, CellTag-multi LSK, days 2.5 and 5 & 61,695 & 460 / 2
 C4 $\cdot$ 1 & Mouse fibroblast reprogramming, CellTag-multi iEP, day 3 to days 12 and 21 & 226,614 & 311 / 111 & 668 / 240 & 0.569 & scLTdb \\
 C5 $\cdot$ 1 & Mouse ventral midbrain, CREST, E11.5 and seven-day sister organoids & 47,893 & 518 / 238 & 900 / 390 & 0.274 & scLTdb \\
 C8 $\cdot$ 1 & Human cord blood, LARRY culture, days 3, 10 and 17 & 24,885 & 97 / 46 & 81 / 66 & 0.735 & GEO GSE276896; figshare 27908142 \\
-C7 $\cdot$ beside~1 & Watermelon, human lung-cancer cells under treatment, sorted day-14 gates & 56,419 & 1,154 / 583 & 2,318 / 855 & 0.344 & scLTdb \\
+C7 $\cdot$ sorted~1 & Watermelon, human lung-cancer cells under treatment, sorted day-14 gates & 56,419 & 1,154 / 583 & 2,318 / 855 & 0.344 & scLTdb \\
 B1 $\cdot$ 1b & Mouse blood, transplanted LT-HSCs, harvest at 16--24 weeks & 32,196 & 196 / 118 & 5,998 / 144 & 0.140 & scLTdb \\
 B2 $\cdot$ 1b & Mouse blood, DARLIN, induced at E17 and read at 10 weeks & 10,802 & 137 / 51 & 293 / 102 & $-0.200$ & scLTdb \\
 B6 $\cdot$ 1b & Zebrafish brain, scGESTALT, juvenile harvest & 58,492 & 133 / 77 & 282 / 101 & $-0.187$ & scLTdb \\
@@ -144,7 +144,7 @@ T5 $\cdot$ 2 & Young and old mouse haematopoiesis & 22,602 & --- & --- & --- & G
 \end{table*}
 
 Eleven methods entered (Table~\ref{tab:methods}): CellRank, Palantir, population balance analysis (PBA), FateCompass, StationaryOT, STEMNET, Slingshot and scRL use one snapshot; moscot, Waddington-OT and PRESCIENT also use sampling times.
-Every method received the same shared inputs (expression on 2,000 variable genes, 50 principal components, a neighbour graph, a diffusion pseudotime, two- and three-dimensional UMAPs, and the start and end populations), so that differences reflect the methods rather than preprocessing; each method's own default preprocessing was run beside.
+Every method received the same shared inputs (expression on 2,000 variable genes, 50 principal components, a neighbour graph, a diffusion pseudotime, two- and three-dimensional UMAPs, and the start and end populations), so that differences reflect the methods rather than preprocessing; each method's own default preprocessing was run separately.
 
 \begin{table*}[!tbp]
 \centering
@@ -171,7 +171,7 @@ PRESCIENT 0.1.0 & Generative model & Sampling times & Accuracy only \\
 \end{table*}
 
 Accuracy is measured by the Brier score against the clonal composition, corrected for the sampling noise of the clone readout, and expressed as \emph{skill} relative to an \emph{abundance baseline} that gives every cell the end populations' relative sizes (skill 0) \citep{brier1950verification}.
-This baseline weights end cells, whereas scores weight clones equally, so a constant fitted to the clones' mean composition is reported beside it.
+This baseline weights end cells, whereas scores weight clones equally, so a constant fitted to the clones' mean composition is evaluated alongside it.
 A \emph{reference model} trained on the clones themselves is a cross-fitted nearest-neighbour regression from principal components to clonal composition.
 It shows how much information cell state carries about the target under this reference model.
 The protocol requires a positive lower interval bound for longitudinal cohorts to enter a verdict.
@@ -193,33 +193,14 @@ For the main descriptive accuracy comparison, we used the eight methods with est
 We selected this panel after scoring, once method availability was known.
 Their median skills at the benchmark cap were \(-0.475\) on LSK, \(-0.266\) on iEP, \(-1.107\) on CREST and \(-0.488\) on cord blood, each with a clone-bootstrap interval below zero.
 On cytokine the median was \(+0.014\) (95\% interval \(-0.055\) to \(+0.078\)).
-Table~\ref{tab:medians} gives the five cohort estimates and intervals.
-Supplementary Table~S10 compares all three method panels.
+Figure~\ref{fig:accuracy}b and Supplementary Table~S2 present the five cohort estimates across all three method panels alongside individual 95\% intervals in Supplementary Fig.~S1a.
 
 \begin{figure*}[!tbp]
 \centering
-\figfile{F1b}{0.64}
-\caption{Accuracy against sampled clonal output on snapshots capped at 12,000 cells. Skill is relative to terminal-cell abundance (dashed line at zero), with 95\% bootstrap intervals over clones. A reserved quarter of clones was excluded before scoring. The first square scores cross-fitted $k$NN on all analysed clones. The second scores those existing predictions on the analysed clones outside LineageOT's development half. On those test cells the green plus-shaped marker shows LineageOT, and the green star shows the separate $k$NN fit trained on exactly the same development clones as LineageOT. Other green marks show the clone-mean constant, nearest centroid and undirected absorption. Panel titles identify longitudinal, excluded, sorted and same-harvest cohorts. Crosses indicate missing estimates. Labels at the axis edge give off-scale values.\label{fig:accuracy}}
-\alttext{Twelve-panel point-and-interval plot showing Brier skill relative to terminal abundance across eleven methods and five reference comparators in longitudinal, excluded, sorted and single-harvest lineage-traced cohorts; most method medians fall below zero while the cross-fitted kNN reference lies above zero.}
+\figfile{Fig2_accuracy_cap}{0.63}
+\caption{Accuracy against sampled clonal output on snapshots capped at 12,000 cells. (a) Noise-corrected Brier skill relative to terminal-cell abundance across all eleven methods and twelve clonal cohorts; hatched grey tiles denote missing estimates, bullets mark the common-eight panel, single asterisks mark nominal 95\% clone-bootstrap intervals above zero (11/52) and double asterisks mark intervals above the clone-mean constant (6/52). Dagger ($\dagger$) marks C1, excluded after failing the clonal-reference skill gate; double dagger ($\ddagger$) marks C7 (Watermelon sorted end states). (b) Cohort median skill with 95\% paired clone-bootstrap intervals across the common-eight, all-available and $\ge$90\%-coverage panels. (c) Reference comparators across the five eligible longitudinal cohorts, including cross-fitted $k$NN, LineageOT trained on a balanced development half, an equal-training $k$NN fit on those same clones, the clone-mean constant, undirected graph absorption and off-scale nearest-centroid labels.\label{fig:accuracy}}
+\alttext{Three-panel figure combining a method-by-cohort Brier skill heatmap across twelve clonal datasets, cohort-level median skill comparisons across three method panels with 95 percent intervals, and reference-comparator intervals across the five eligible longitudinal cohorts.}
 \end{figure*}
-
-\begin{table*}[!tbp]
-\centering
-\caption{Median skill of the same eight methods against terminal-cell abundance. Each cohort is a snapshot capped at 12,000 cells. The eight methods were selected after scoring because all eight produced an estimate in every eligible longitudinal cohort. Within each cohort the interval uses 2,000 paired clone resamples. Positive skill indicates lower corrected Brier error than abundance. The eight entrants were CellRank, moscot, PBA, PRESCIENT, scRL, StationaryOT, STEMNET and Waddington-OT. Supplementary Table~S10 gives the sensitivity estimates for the available-method and high-coverage panels.\label{tab:medians}}
-\footnotesize
-\setlength{\tabcolsep}{8pt}
-\begin{tabular}{lrrr}
-\toprule
-Cohort & Analysed clones & Median skill & 95\% clone-bootstrap interval \\
-\midrule
-Cytokine & 622 & \(+0.014\) & \(-0.055\) to \(+0.078\) \\
-CellTag LSK & 337 & \(-0.475\) & \(-0.741\) to \(-0.266\) \\
-CellTag iEP & 240 & \(-0.266\) & \(-0.418\) to \(-0.078\) \\
-CREST & 390 & \(-1.107\) & \(-1.298\) to \(-0.967\) \\
-Cord blood & 66 & \(-0.488\) & \(-0.605\) to \(-0.236\) \\
-\bottomrule
-\end{tabular}
-\end{table*}
 
 Two sensitivities changed which methods were counted.
 Including every available method (11 in four cohorts, eight in CREST) gave five negative medians, including \(-0.086\) (\(-0.126\) to \(-0.014\)) on cytokine.
@@ -227,8 +208,7 @@ Restricting each cohort to methods covering at least 90\% of scored cells also g
 Of 52 available individual estimates, 14 were above zero and 11 had nominal intervals wholly above zero.
 StationaryOT cleared that interval criterion in four cohorts, Waddington-OT and scRL in two each, and STEMNET, Palantir and PBA in one each.
 Rankings varied across cohorts.
-Supplementary Table~S2 gives the higher clone-depth sensitivity.
-Its source tables include the separate same-harvest results.
+Supplementary Fig.~S1b--c shows the native-preprocessing contrast and the higher clone-depth sensitivity (\(\ge 5\) versus \(\ge 2\) descendants), and full four-arm numeric tables are archived in \nolinkurl{scRL2-source-tables.zip}.
 
 \textbf{Comparison with a constant fitted to the clones.}
 The constant reads no expression, and it is cross-fitted on the reference's folds.
@@ -238,37 +218,30 @@ The constant reads no expression, and it is cross-fitted on the reference's fold
 \item Only 6 of the 52 method--dataset pairs exceeded it with a 95\% interval above zero: Waddington-OT on the cytokine experiment, STEMNET and scRL on iEP, and Palantir, PBA and StationaryOT on cord blood.
 \end{itemize}
 
+\subsection{Larger snapshots and within-cohort clone calibration}
+
+We tested whether missing methods could change the sign of the eight-method median on matched larger snapshots (Fig.~\ref{fig:scaling}a--b).
+The 12,000-cell cap itself changed individual method skill in opposite directions over identical scored cells, truth and fates:
+\begin{itemize}
+\item from 12,000 to 49,116 cells on cytokine, CellRank gained 0.11 and STEMNET lost 0.14;
+\item at CREST's full size (47,893 cells), CellRank lost 2.69 while scRL gained 1.72;
+\item on cord blood (24,885 cells), scRL gained 0.39, moscot 0.38, and Palantir lost 0.16, while other scorable methods changed by at most 0.13;
+\item on full-size cytokine (65,075 cells), Palantir gained 0.54 (after excluding the quarter of its mass assigned to two full-size-only fates and renormalising, remaining below baseline at \(-0.14\)), CellRank gained 0.08, and PRESCIENT moved from \(-0.316\) to \(-0.131\) (gain 0.185, 95\% interval 0.104 to 0.267).
+\end{itemize}
+Assigning every missing eight-method score its most favourable possible rank still left the median below zero on LSK at 49,116 cells (five methods scored, upper rank bound \(-0.387\)), full-size CREST (six scored, \(-1.466\)) and full-size cord blood (six scored, \(-0.363\)), with one-sided 95\% clone-bootstrap upper limits of \(-0.231\), \(-1.322\) and \(-0.147\) (Fig.~\ref{fig:scaling}b and Supplementary Table~S2).
+On cytokine, the rank bounds crossed zero at 49,116 cells (\(-0.102\) to \(+0.050\)) and were unbounded by rank alone at 65,075 cells (four scored); iEP has no matched larger-snapshot comparison.
+
 \textbf{Calibration with labelled clones.}
-On the original five-fold split, shrinking the released predictions toward the training clones' mean composition reduced raw Brier error for 50 of 52 method--cohort pairs.
-Against an equally trained constant the calibrated predictions improved in 39 pairs, tied in eight and worsened in five.
-Of the 39 gains, 33 persisted under all 21 overlapping fold assignments.
-The median gain over the constant ranged from 0.00002 on CREST to 0.0533 on cytokine.
-These fold assignments reuse the same clones.
-They assess sensitivity to the choice of training folds within a cohort, and external transfer remains untested (Supplementary Table~S11).
+On the original five-fold split, linearly mixing each method's released predictions with the training clones' mean composition reduced raw Brier error for 50 of 52 method--cohort pairs (Fig.~\ref{fig:scaling}c).
+Against an equally trained constant the calibrated predictions improved in 39 pairs, tied in eight and worsened in five, with 33 of the 39 gains persisting across all 21 overlapping five-fold assignments (median gain over constant from 0.00002 on CREST to 0.0533 on cytokine; Supplementary Table~S5).
+Because these splits reuse clones within a cohort, cross-laboratory calibration transfer remains untested.
 
-\textbf{The protocol's other references.}
-The centroid and undirected walk use the shared snapshot.
-\begin{itemize}
-\item The nearest end-population centroid in principal-component space scored below zero on 11 of 12 datasets with clones.
-\item Undirected absorption on the shared graph was above zero only on the cytokine experiment (0.06) and on iEP (0.33).
-\item We trained LineageOT \citep{forrow2021lineageot} and a separate nearest-neighbour model on the same development clones.
-On the other analysed clones, LineageOT scored 0.20 to 0.81 lower in the five included cohorts, with every paired interval below zero.
-On CellTag LSK, 160 clones supplied training labels and 177 supplied test outcomes.
-LineageOT scored \(-0.126\), equal-training $k$NN \(+0.141\) and the original cross-fitted reference \(+0.175\) on the same test cells (Fig.~\ref{fig:accuracy} and Supplementary Table~S7).
-\end{itemize}
-
-\textbf{Outputs.}
-\begin{itemize}
-\item Twenty-two runs returned rows that do not sum to one (Palantir's fallback on scGESTALT summed to 0.05 to 2.6), and four PBA runs returned negative values.
-\item FateCompass covered fewer than half of the scored cells in most runs, the rest receiving the baseline's shares.
-On the cytokine experiment it covered 6\% of them, scoring \(-0.09\) with the baseline's shares filled in and \(-1.41\) over the cells it covered.
-\item With its own preprocessing instead of the shared inputs, a method could score very differently.
-For example, scRL scored \(+0.40\) on iEP with the shared inputs and \(-2.09\) with its own.
-\item On 457 cytokine clones eligible at both horizons, moscot's skill improved from \(-0.788\) against the pooled later outcome to \(-0.748\) against the last time point.
-The paired gain was \(+0.040\) (95\% interval \(+0.005\) to \(+0.074\)).
-Its last-time skill remained below abundance on cytokine, iEP (\(-0.52\)) and cord blood (\(-0.83\)).
-The largest horizon gain was \(+0.12\) for PBA on iEP (Supplementary Table~S7).
-\end{itemize}
+\begin{figure*}[!tbp]
+\centering
+\figfile{Fig3_scaling_calibration}{0.61}
+\caption{Larger snapshots up to 65,075 cells and within-cohort clone-held-out calibration. (a) Paired skill at the 12,000-cell cap (open circles) versus larger snapshots (filled circles) over identical scored cells and fates; outer orange rings mark coverage below 50\%, and labels mark out-of-memory (OOM), timeout (\(>\)30~min) or unstarted runs (N/R). (b) Post hoc eight-method median rank-bound intervals (rectangles) across missing-method placements, with paired medians and one-sided 95\% clone-bootstrap upper limits (orange triangles). (c) Raw Brier error reduction of clone-calibrated predictions over an equally trained clone constant across all 52 method--cohort pairs, grouped by persistence across all 21 five-fold splits.\label{fig:scaling}}
+\alttext{Three-panel figure showing paired dumbbell shifts between 12,000-cell and larger snapshots, post hoc eight-method rank-bound intervals with negative upper limits for LSK, CREST and cord blood, and within-cohort clone-calibration Brier error gains across 52 method-cohort pairs.}
+\end{figure*}
 
 \subsection{Subsampling changed predictions more on two-dimensional UMAP in the capped benchmark}
 
@@ -277,27 +250,27 @@ For each method and subsample we took the change on the UMAP over the change on 
 \(L\) was positive on all seven eligible datasets, from 0.60 on the cytokine experiment to 1.42 on the lung dataset (Fig.~\ref{fig:embedding}a).
 Its mean, 1.04 (95\% interval 0.77 to 1.30; \(P = 4.0 \times 10^{-5}\), or \(1.2 \times 10^{-4}\) Holm-adjusted across the three claims), means that the same method's probabilities moved 2.8-fold (2.2 to 3.7) more on the UMAP.
 Grouping the seven datasets by study and weighting the six study means equally gave a 2.87-fold change (two-sided 95\% \(t\) interval 2.11--3.90, \(\mathrm{df} = 5\), one-sided \(P = 1.6 \times 10^{-4}\)).
-Omitting each study in turn gave ratios of 2.67--3.14 (Supplementary Table~S4).
-The direction also held on three-dimensional UMAP (\(L = 0.53\) to 1.97 on four datasets), and in LineageSim simulations (mean \(L = 1.44\) over 24 of 30 seeds, \(P = 3 \times 10^{-14}\)); in Wright--Fisher simulations too few seeds had a value to evaluate it.
+Omitting each study in turn gave ratios of 2.67--3.14 (Supplementary Table~S3).
+The direction also held on three-dimensional UMAP (\(L = 0.53\) to 1.97 on four datasets; Fig.~\ref{fig:embedding}a), and in LineageSim simulations (mean \(L = 1.44\) over 24 of 30 seeds, \(P = 3 \times 10^{-14}\); Fig.~\ref{fig:embedding}c); in Wright--Fisher simulations too few seeds had a value to evaluate it.
 The contrast rebuilds the graph and the pseudotime on the embedding, as a user would.
 It concerns stability, not accuracy.
 
 \begin{figure*}[!tbp]
 \centering
-\figfile{F2}{0.65}
-\caption{Sensitivity to a two-dimensional embedding. (a) The mean log ratio of scaled probability change on two-dimensional UMAP versus 50 principal components ($L$), its draws, interval and three-dimensional counterpart. Filled points indicate eligibility. (b) Ratios on paired method--draw combinations. (c) Simulation results by seed. Supplementary Fig.~S1 compares two-dimensional PCA with UMAP and extends the number of draws.\label{fig:embedding}}
-\alttext{Multi-panel forest and strip plots comparing scaled probability shifts under 90 percent subsampling on two-dimensional UMAP against 50 principal components across real datasets and simulations, showing consistently positive log ratios around a 2.8-fold increase on UMAP.}
+\figfile{Fig4_embedding_stability}{0.59}
+\caption{Embedding sensitivity and cross-perturbation instability budget. (a) Mean log ratio of scaled probability shift under 90\% subsampling on 2-D UMAP, 3-D UMAP and 2-D PCA relative to 50 principal components (\(L\)), showing individual subsample draws, dataset means and the seven-cohort 95\% confidence band. (b) Paired method--draw shift ratios for the four methods running in both spaces. (c) Simulation check across LineageSim and Wright--Fisher seeds alongside 10- versus 20-draw checks on three cohorts. (d) Median scaled probability shift across eight perturbation types, spanning 0.27 for 90\% PC subsampling to 0.86 for alternate pseudotime.\label{fig:embedding}}
+\alttext{Four-panel figure comparing 2-D UMAP, 3-D UMAP and 2-D PCA subsampling shift log ratios across seven real datasets, paired method ratios, simulator and 20-draw sensitivity checks, and an overall perturbation instability budget.}
 \end{figure*}
 
-With the graph and pseudotime rebuilt on the first two principal components, \(L\) was near or below zero on all six qualifying datasets (\(-0.60\) to 0.12, Supplementary Fig.~S1a).
+With the graph and pseudotime rebuilt on the first two principal components, \(L\) was near or below zero on all six qualifying datasets (\(-0.60\) to 0.12, Fig.~\ref{fig:embedding}a).
 Only two methods qualified on cord blood.
 These data compare complete embedding pipelines, including the reconstructed graph and pseudotime.
-With twenty draws instead of ten (Supplementary Fig.~S1b) on iEP and on the lung and blood-ageing datasets, \(L\) kept its sign (1.59, 1.30 and 1.07, against 1.11, 1.42 and 1.19), with more draws defined (11, 14 and 15).
+With twenty draws instead of ten (Fig.~\ref{fig:embedding}c) on iEP and on the lung and blood-ageing datasets, \(L\) kept its sign (1.59, 1.30 and 1.07, against 1.11, 1.42 and 1.19), with more draws defined (11, 14 and 15).
 Three or four methods could be run in both spaces on each dataset (CellRank, Palantir, PBA and StationaryOT), so claim~1 rests on them.
 On identical method--draw pairs, \(L\) on the UMAP exceeded \(L\) on the first two principal components by 0.67 to 2.52 across the six eligible datasets.
 The descriptive difference on cord blood was 0.96.
 
-Across all perturbations (Supplementary Fig.~S4), the median method's scaled change was 0.27 for a 90\% subsample on principal components and 0.82 for the same subsample on the UMAP, 0.51 for the UMAP's random seed alone, 0.75 for a different root cell and 0.32 for the method's own random seed.
+Across all perturbations (Fig.~\ref{fig:embedding}d, Supplementary Fig.~S2 and Supplementary Table~S6), the median method's scaled change was 0.27 for a 90\% subsample on principal components and 0.82 for the same subsample on the UMAP, 0.51 for the UMAP's random seed alone, 0.75 for a different root cell and 0.32 for the method's own random seed.
 The choice of embedding was thus among the largest sources of instability, larger than the method's own randomness.
 
 \subsection{Six snapshot methods missed the joint abundance and propensity criterion in simulation}
@@ -307,9 +280,9 @@ We built simulated triplets in two generators (Wright--Fisher and LineageSim), e
 For each method, \(R_P\) is its response to the propensity shift and \(R_B\) its response to thinning, each relative to the true change.
 A method that follows propensity and ignores sampling would have \(R_P\) near 1 and \(R_B\) near 0; we called a method \emph{steady} if its mean \(|R_B|\) was at most 0.2 and \emph{responsive} if its mean \(R_P\) was at least 0.5.
 
-None of the six snapshot methods evaluable in both generators was both (Fig.~\ref{fig:propensity}, \(P = 4.0 \times 10^{-5}\), Holm-adjusted \(1.2 \times 10^{-4}\)).
+None of the six snapshot methods evaluable in both generators was both (Fig.~\ref{fig:propensity}a--b, \(P = 4.0 \times 10^{-5}\), Holm-adjusted \(1.2 \times 10^{-4}\)).
 The verdict applies to these six methods under the stated thresholds in the two simulators.
-The region can be reached from progenitor state alone: the protocol's reader of the true state lands inside it in both families (mean \(|R_B| = 0\), mean \(R_P = 0.65\) in Wright--Fisher and 1.56 in LineageSim; Fig.~\ref{fig:propensity}, green marks), so the methods' failure is not an unattainable target.
+The region can be reached from progenitor state alone: the protocol's reader of the true state lands inside it in both families (mean \(|R_B| = 0\), mean \(R_P = 0.65\) in Wright--Fisher and 1.56 in LineageSim; Fig.~\ref{fig:propensity}a--b, green stars), so the methods' failure is not an unattainable target.
 Every one of them responded to thinning with a mean \(|R_B|\) between 0.46 and 1.84 in Wright--Fisher and between 0.57 and 1.40 in LineageSim, that is, by about half to nearly twice the size of a true propensity change.
 STEMNET came closest (mean \(|R_B| = 0.46\), \(R_P = 0.69\) in Wright--Fisher).
 A control at zero visibility of propensity bounded three methods near zero; the other four were inconclusive, and none departed.
@@ -317,68 +290,49 @@ On real data, where a sampling-only change can be made by depleting an end popul
 
 \begin{figure*}[!tbp]
 \centering
-\figfile{F4b}{0.42}
-\caption{Sampling abundance and fate propensity. Mean absolute response to thinning ($|R_B|$) against mean response to changed propensity ($R_P$) for each entrant in Wright--Fisher (a) and LineageSim (b). The shaded region meets both prespecified thresholds. Marker shapes give the zero-visibility result. Additional markers locate the true-state reader, the state-only transfer reference and the reference trained on each member's clones. (c) Responses to depletion in real datasets. The timing non-verdict and its simulation evidence appear in Results and Supplementary Fig.~S3.\label{fig:propensity}}
-\alttext{Three-panel scatter and strip plot showing mean thinning response against propensity response in Wright-Fisher and LineageSim simulations, with all six evaluable snapshot methods outside the prespecified target region, alongside real-dataset depletion responses.}
+\figfile{Fig5_propensity_timing}{0.59}
+\caption{Sampling abundance versus fate propensity and commitment timing. Mean absolute thinning response (\(|R_B|\)) against mean propensity shift response (\(R_P\)) in Wright--Fisher (a) and LineageSim (b) simulators; shaded green bands denote the prespecified steady and responsive target zone, marker shapes denote zero-visibility checks, and reference symbols mark the true-state reader, state-only transfer model and own-clone reference. (c) End-population depletion responses (\(R_B\)) across real datasets. (d) Commitment timing statistics \(D\) and \(E\) across eligible cohorts, matched-input versus native workflows and 49,116-cell snapshots; Claim~2 remained unresolved because the early clone reference passed simulation validation on only 7 of 30 seeds.\label{fig:propensity}}
+\alttext{Four-panel figure showing thinning versus propensity responses in Wright-Fisher and LineageSim simulations where all six snapshot methods miss the target zone, real-dataset depletion responses, and inconclusive commitment timing separation statistics across cohorts.}
 \end{figure*}
-
-\textbf{Worked cytokine example.}
-CellRank returned estimates for every scored cell in full cocktail (292 cells, 203 clones) and G-CSF (211 cells, 142 clones).
-From cocktail to G-CSF, the observed clone-weighted neutrophil share rose from 0.158 to 0.540.
-CellRank predicted 0.155 and 0.392.
-The abundance baseline assigned 0.174 and 0.429.
-CellRank's skill against abundance was \(-0.214\) and \(+0.066\), and its pooled calibration slopes within the two media were 0.603 and 0.665.
-A clone-mean constant fitted on separate clones within each medium scored \(+0.044\) and \(+0.031\) against abundance (Supplementary Table~S9).
-The label-assisted calibration in Supplementary Table~S11 instead used the whole C2 cohort.
-
-The medium summaries include different sets of clones.
-The paired cocktail/G-CSF comparison had 21 eligible early cells from 12 shared clones.
-CellRank's response slope was 0.046 and every estimable entrant slope had a 95\% interval unbounded in both directions.
-The neutrophil shares describe a shift in the sampled output.
-These paired data cannot establish its magnitude from the predicted changes.
-The other medium pairs reuse some clones, so their slopes also describe dependent comparisons (Supplementary Fig.~S2).
 
 \subsection{Whether methods commit later than clones cannot be decided}
 
 Claim~2 asked whether methods separate the fates later along differentiation than the clones do.
-On the four eligible datasets the estimates pointed that way but were not significant (\(D = 0.37\), 95\% interval \(-0.38\) to 1.13; \(E = 0.21\), \(-0.67\) to 1.10, Supplementary Fig.~S3), and differed between datasets, from strong compression on CREST (\(D = 0.99\)) to the opposite direction on the CellTag-multi LSK culture (\(D = -0.16\)).
-The protocol required the estimator to be validated in simulations with known probabilities, and there the reference trained on clones carried too little fate information in the earliest cells (7 of 30 usable seeds in each generator), so no verdict can be given.
-A further simulation, beside the verdicts, varied the early signal from hidden to calibrated and the clone depth from half to twice.
+On the four eligible datasets the estimates pointed that way but were not significant (\(D = 0.37\), 95\% interval \(-0.38\) to 1.13; \(E = 0.21\), \(-0.67\) to 1.10, Fig.~\ref{fig:propensity}d), and differed between datasets, from strong compression on CREST (\(D = 0.99\)) to the opposite direction on the CellTag-multi LSK culture (\(D = -0.16\)).
+The protocol required the estimator to be validated in simulations with known probabilities, and there the reference trained on clones carried too little fate information in the earliest cells (7 of 30 usable seeds in each generator; Supplementary Fig.~S3a--b), so no verdict can be given.
+A further simulation, evaluated separately, varied the early signal from hidden to calibrated and the clone depth from half to twice.
 Claim~2 stayed unreadable throughout, also with the number of clones held equal.
 The reference trained on clones had no skill in the earliest third in any setting (\(-0.20\) to \(-0.01\)), so the bottleneck is the clone reference in the earliest cells, not the methods.
 
-\subsection{Cost and scalability}
+\subsection{Cost, scalability and worked cytokine-medium example}
 
-At 12,000 cells median wall time across isolated, finished runs ranged from 11 seconds for CellRank to 279 seconds for PBA, including both input arms and recorded solver remedies on eight cores (Supplementary Table~S6 and Fig.~S5).
-We also ran four datasets at up to 49,116 cells: the \emph{in vitro} culture and CREST (47,893 cells) at full size, and 49,116-cell subsamples of the cytokine and LSK experiments.
+At 12,000 cells median wall time across isolated, finished runs ranged from 11 seconds for CellRank to 279 seconds for PBA, including both input arms and recorded solver remedies on eight cores (Fig.~\ref{fig:scalability}a--b and Supplementary Table~S6).
+We also ran four datasets at up to 49,116 cells: cord blood (24,885 cells) and CREST (47,893 cells) at full size, and 49,116-cell subsamples of the cytokine and LSK experiments.
 \begin{itemize}
 \item PBA and StationaryOT exceeded 32~GB of memory on all four, and Slingshot exceeded 30 minutes on all four.
 \item CellRank's default solver failed on all four; a direct solver finished where it was run.
 \item STEMNET exceeded 30 minutes on one.
 \item Palantir, FateCompass, scRL, moscot, Waddington-OT and PRESCIENT finished.
+\item On full-size cytokine (65,075 cells), moscot reached the 30-minute limit when run alone, and both Slingshot attempts reached that limit on a shared machine.
 \end{itemize}
 These resource measurements apply to the stated hardware, settings and cell counts.
 
-The 12,000-cell cap itself changed skill, differently by method.
-Over the same scored cells, truth and fates:
-\begin{itemize}
-\item from 12,000 to 49,116 cells of the cytokine experiment, CellRank gained 0.11 and STEMNET lost 0.14;
-\item at CREST's full size, CellRank lost 2.69 while scRL gained 1.72.
-\end{itemize}
+\textbf{Worked cytokine example.}
+Within the C2 cytokine cohort, CellRank returned estimates for every scored cell in full cocktail (292 cells, 203 clones) and G-CSF (211 cells, 142 clones; Fig.~\ref{fig:scalability}c--d).
+From full cocktail to G-CSF, the observed clone-weighted neutrophil share rose from 0.158 to 0.540.
+CellRank predicted 0.155 and 0.392.
+The abundance baseline assigned 0.174 and 0.429.
+CellRank's skill against abundance was \(-0.214\) and \(+0.066\), and its pooled calibration slopes within the two media were 0.603 and 0.665 (Fig.~\ref{fig:scalability}c--d).
+A clone-mean constant fitted on separate clones within each medium scored \(+0.044\) and \(+0.031\) against abundance (Supplementary Table~S5).
+The paired cocktail/G-CSF comparison had 21 eligible early cells from 12 shared clones; CellRank's response slope was 0.046 and every estimable entrant slope had a 95\% interval unbounded in both directions (Supplementary Fig.~S3c--d).
+Thus single-medium summaries reflect separate clone sets, and the small shared-clone pair cannot bound the magnitude of the predicted shift.
 
-At full size:
-\begin{itemize}
-\item on cord blood (24,885 cells), scRL gained 0.39, moscot 0.38, and Palantir lost 0.16; other methods with a full-size estimate changed by at most 0.13;
-\item on the cytokine experiment (65,075 cells), Palantir gained 0.54 and CellRank 0.08. Palantir's gain is computed after removing the quarter of its shares that went to two fates present only at full size and renormalising, and it remained below the baseline (\(-0.14\)). PRESCIENT moved from \(-0.316\) at 12,000 cells to \(-0.131\) at 65,075, a gain of 0.185 (95\% interval 0.104 to 0.267), and remained below the abundance baseline.
-\item On cytokine, moscot reached the 30-minute limit when run alone. Both Slingshot attempts reached that limit on a shared machine. Its isolated runtime remains unresolved.
-\end{itemize}
-
-We asked whether the missing methods could change the sign of the larger-snapshot median for the eight methods in Table~\ref{tab:medians}.
-Even assigning every missing score the highest rank left the median below zero on LSK at 49,116 cells (five methods scored, upper rank bound \(-0.387\)), full-size CREST (six scored, \(-1.466\)) and full-size cord blood (six scored, \(-0.363\)).
-The corresponding one-sided 95\% clone-bootstrap upper limits on those bounds were \(-0.231\), \(-1.322\) and \(-0.147\).
-On cytokine, the rank bounds crossed zero at 49,116 cells and were unbounded by rank alone at 65,075 cells, where only four methods scored.
-There was no matched larger-snapshot comparison for iEP.
-These post hoc results concern the scored clones and snapshots in each comparison (Supplementary Fig.~S6 and Table~S8).
+\begin{figure*}[!tbp]
+\centering
+\figfile{Fig6_scalability_cytokine}{0.59}
+\caption{Computational scalability and worked cytokine-medium comparison. Isolated median wall-clock runtime (a) and peak resident memory in GiB (b) from 10,802 to 65,075 cells across all eleven methods, with 30-minute timeout and 32-GiB memory caps marked. (c) Observed clone-weighted, abundance-baseline and CellRank-predicted neutrophil shares in full cocktail versus G-CSF (left), alongside per-method Brier skill across five cytokine media (right; green ticks give each medium's clone constant; Epo and SCF had under 50 clones). (d) Within-medium pooled calibration slopes across snapshot methods.\label{fig:scalability}}
+\alttext{Four-panel figure showing runtime and memory scaling curves up to 65,075 cells alongside worked cytokine neutrophil shares, per-medium Brier skill and calibration slopes across seven snapshot methods.}
+\end{figure*}
 
 \section{Discussion}
 
@@ -430,7 +384,7 @@ In the matched-input arm every method received the shared inputs computed once p
 Native runs used each method's own preprocessing.
 The primary arm used defaults.
 Tuning used development data only.
-The settings grid was also evaluated on three confirmation cohorts (cytokine, LSK and CREST) for sensitivity to the settings (Supplementary Table~S5).
+The settings grid was also evaluated on three confirmation cohorts (cytokine, LSK and CREST) for sensitivity to the settings (Supplementary Table~S6).
 
 \subsection{Scores}
 
@@ -443,12 +397,12 @@ The reference trained on clones is a 15-nearest-neighbour regression from princi
 For a lineage-traced dataset to enter a verdict, this reference's skill interval must lie above zero.
 Datasets without clones can enter the stability analysis under its separate eligibility rules.
 
-The references reported beside the methods are:
+Additional reference comparators evaluated alongside the methods are:
 \begin{itemize}
 \item a constant, the mean composition of the other folds' clones (each clone once), cross-fitted on the reference's folds;
 \item the nearest end-population centroid in principal-component space;
 \item undirected absorption on the shared graph;
-\item LineageOT and the equal-training $k$NN, both fitted on the development half selected after removing the reserved quarter and scored on the remaining analysed clones. Restricting the original cross-fitted reference to those same test cells yields the second square in Fig.~\ref{fig:accuracy}.
+\item LineageOT and the equal-training $k$NN, both fitted on the development half selected after removing the reserved quarter and scored on the remaining analysed clones; restricting the original cross-fitted reference to those test cells matches the equal-training $k$NN comparator shown in Fig.~\ref{fig:accuracy}c.
 \end{itemize}
 
 Differences between two scores are paired over the same bootstrap draws.
@@ -456,9 +410,9 @@ Intervals for single method--dataset pairs are descriptive and lie outside the c
 The common-eight comparison is a post hoc descriptive summary.
 It fixes the entrant set across cohorts.
 The available-method and \(\ge 90\%\)-coverage panels are sensitivities.
-For Supplementary Table~S10, each of 2,000 draws resampled the same clones for every entrant and the abundance denominator.
+For Supplementary Table~S2, each of 2,000 draws resampled the same clones for every entrant and the abundance denominator.
 We recomputed each method's skill and the panel median on each draw.
-For Supplementary Table~S11, each training fold fitted one coefficient between zero and one to mix a method's original prediction with the training clones' mean composition, minimising clone-weighted raw Brier error.
+For Supplementary Table~S5 and Fig.~\ref{fig:scaling}c, each training fold fitted one coefficient between zero and one to mix a method's original prediction with the training clones' mean composition, minimising clone-weighted raw Brier error.
 Missing predictions received the original abundance fill.
 Each test clone was scored once per five-fold assignment.
 Seeds 0--20 reassigned the same clones.
@@ -482,7 +436,7 @@ The three claims share one Holm procedure at 0.05 \citep{holm1979simple}, and ad
 The decision record lists the sensitivity analyses applicable to each claim.
 Claim~1 had zero native-arm perturbation comparisons.
 The primary matched-input analysis supplied its embedding verdict.
-Supplementary Table~S4 gives the available native, minimum-depth, source and sorted-cohort comparisons.
+Supplementary Table~S3 gives the available native, minimum-depth, source and sorted-cohort comparisons.
 
 \subsection{Simulations}
 
@@ -499,7 +453,7 @@ Timing summaries use the recorded isolation status.
 
 \section{Key Points}
 \begin{itemize}
-\item The benchmark evaluates eleven fate-probability methods against sampled clonal output on snapshots capped at 12,000 cells, with larger snapshots up to 65,075 cells checked beside.
+\item The benchmark evaluates eleven fate-probability methods against sampled clonal output on snapshots capped at 12,000 cells, with larger snapshots up to 65,075 cells evaluated separately.
 \item Eight methods scored in every eligible longitudinal cohort; their median fell below terminal abundance in four cohorts (compatible with abundance in cytokine), and missing methods cannot reverse the negative median on three larger snapshots (LSK, CREST and cord blood).
 \item Across six equally weighted study sources, 90\% subsampling changed predictions 2.87-fold more on two-dimensional UMAP than on 50 principal components.
 \item None of six evaluable snapshot methods met both prespecified simulation criteria for insensitivity to terminal thinning and sensitivity to true propensity shifts.
@@ -510,16 +464,16 @@ Timing summaries use the recorded isolation status.
 
 {\sloppy
 All sixteen single-cell datasets analysed are public (Table~\ref{tab:datasets}): GEO GSM4185643, GSM4185644, GSE276896, GSE132188, GSE141259 and GSE255019; Figshare records 27908142, 35826944, 25060877 and 25038224; and processed lineage-traced cohorts from scLTdb \citep{jiang2025scltdb} (\href{https://doi.org/10.5281/zenodo.12176634}{\nolinkurl{doi:10.5281/zenodo.12176634}}).
-The derived numerical source tables (89 checksum-indexed files in \nolinkurl{scRL2-source-tables.zip}) and the supplementary workbook (\nolinkurl{Supplementary_Source_Data.xlsx}) are archived as source data on Figshare (\href{https://doi.org/10.6084/m9.figshare.35203654}{\nolinkurl{doi:10.6084/m9.figshare.35203654}}) \citep{fu2026scrl2data}.\par}
+The derived numerical source tables, archived full-resolution tables, and figure provenance records (\nolinkurl{scRL2-source-tables.zip}; indexed in Supplementary Table~S7) and the supplementary workbook (\nolinkurl{Supplementary_Source_Data.xlsx}) are archived as source data on Figshare (\href{https://doi.org/10.6084/m9.figshare.35203654}{\nolinkurl{doi:10.6084/m9.figshare.35203654}}) \citep{fu2026scrl2data}.\par}
 
 \section{Supplementary data}
 
-{\sloppy Supplementary data are available at \textit{Briefings in Bioinformatics} online: Supplementary Notes~1--2, Supplementary Figs~S1--S6 and Supplementary Tables~S1--S11 (\nolinkurl{scRL2-supplement.pdf}), together with the source tables and figure provenance spreadsheet archived on Figshare (Data availability).\par}
+{\sloppy Supplementary data are available at \textit{Briefings in Bioinformatics} online: Supplementary Notes~1--2, Supplementary Figs~S1--S3 and Supplementary Tables~S1--S7 (\nolinkurl{scRL2-supplement.pdf}), together with the complete source tables and figure provenance spreadsheet archived on Figshare (Data availability).\par}
 
 \section{Code availability}
 
 {\sloppy
-The benchmark harness, method adapters, simulation runners, review analysis scripts, frozen protocol and LaTeX/SVG figure sources are available at \url{https://github.com/PeterPonyu/scrl2-clonal-benchmark} under the MIT licence and archived on Zenodo (\href{https://doi.org/10.5281/zenodo.24773995}{\nolinkurl{doi:10.5281/zenodo.24773995}}) \citep{fu2026scrl2code}.
+The benchmark harness, method adapters, simulation runners, review analysis scripts, frozen protocol, vector SVG figures (\nolinkurl{Fig*.svg} and single-file \nolinkurl{scRL2-figures.html}) and LaTeX sources are available at \url{https://github.com/PeterPonyu/scrl2-clonal-benchmark} under the MIT licence and archived on Zenodo (\href{https://doi.org/10.5281/zenodo.24773995}{\nolinkurl{doi:10.5281/zenodo.24773995}}) \citep{fu2026scrl2code}.
 The benchmarked \texttt{scRL} package (version 2.0.0) is available at \url{https://github.com/PeterPonyu/scRL} and archived on Zenodo (\href{https://doi.org/10.5281/zenodo.24485926}{\nolinkurl{doi:10.5281/zenodo.24485926}}) \citep{scrl2software}.\par}
 
 \section{Conflicts of interest}

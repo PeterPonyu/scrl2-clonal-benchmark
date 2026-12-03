@@ -1,0 +1,113 @@
+panel	series	item	value	ci_or_extra	source
+a	C2_49,116	cellrank	-0.0863->0.0242	delta=0.111	results/benchmark/beside/report/S-sizes.tsv
+a	C2_49,116	palantir	-0.6790->-0.5730	delta=0.106	results/benchmark/beside/report/S-sizes.tsv
+a	C2_49,116_missing	pba	0.00351->NA	pba: killed by the memory limit (journal: OOM at the cap)	results/benchmark/beside/report/S-sizes.tsv
+a	C2_49,116	fatecompass	-0.0875->-0.0905	delta=-0.003	results/benchmark/beside/report/S-sizes.tsv
+a	C2_49,116_missing	statot	0.109->NA	statot: killed by the memory limit (journal: OOM at the cap)	results/benchmark/beside/report/S-sizes.tsv
+a	C2_49,116	stemnet	0.0235->-0.1190	delta=-0.142	results/benchmark/beside/report/S-sizes.tsv
+a	C2_49,116_missing	slingshot	-0.612->NA	slingshot: exceeded 30 minutes	results/benchmark/beside/report/S-sizes.tsv
+a	C2_49,116	scrl	0.0996->0.0755	delta=-0.0242	results/benchmark/beside/report/S-sizes.tsv
+a	C2_49,116	moscot	-0.6200->-0.6360	delta=-0.0167	results/benchmark/beside/report/S-sizes.tsv
+a	C2_49,116	wot	0.1690->0.2020	delta=0.0326	results/benchmark/beside/report/S-sizes.tsv
+a	C2_49,116	prescient	-0.3160->-0.0854	delta=0.23	results/benchmark/beside/report/S-sizes.tsv
+a	C2_65,075	cellrank	-0.0863->-0.0069	delta=0.0795	results/benchmark/beside/report/S-sizes.tsv
+a	C2_65,075	palantir	-0.6790->-0.1430	delta=0.536	results/benchmark/beside/report/S-sizes.tsv
+a	C2_65,075_missing	pba	0.00351->NA	not a result: results/benchmark/beside/truesize/runs/C2/pba: not yet made (not started: a run under the 32 GiB cap outside a window named by the author); not a result yet, so the scorer does not read it (section 8.3; finding F1)	results/benchmark/beside/report/S-sizes.tsv
+a	C2_65,075	fatecompass	-0.0875->-0.0706	delta=0.0168	results/benchmark/beside/report/S-sizes.tsv
+a	C2_65,075_missing	statot	0.109->NA	not a result: results/benchmark/beside/truesize/runs/C2/statot: not yet made (not started: a run under the 32 GiB cap outside a window named by the author); not a result yet, so the scorer does not read it (section 8.3; finding F1)	results/benchmark/beside/report/S-sizes.tsv
+a	C2_65,075	stemnet	0.0235->0.0034	delta=-0.0201	results/benchmark/beside/report/S-sizes.tsv
+a	C2_65,075_missing	slingshot	-0.612->NA	not a result: results/benchmark/beside/truesize/runs/C2/slingshot: exceeded 30 minutes, while sharing the machine: repeated alone first (correction C11); not a result yet, so the scorer does not read it (section 8.3; finding F1)	results/benchmark/beside/report/S-sizes.tsv
+a	C2_65,075	scrl	0.0996->0.0466	delta=-0.053	results/benchmark/beside/report/S-sizes.tsv
+a	C2_65,075_missing	moscot	-0.62->NA	moscot: exceeded 30 minutes	results/benchmark/beside/report/S-sizes.tsv
+a	C2_65,075_missing	wot	0.169->NA	not a result: results/benchmark/beside/truesize/runs/C2/wot: not yet made (not started: a run under the 32 GiB cap outside a window named by the author); not a result yet, so the scorer does not read it (section 8.3; finding F1)	results/benchmark/beside/report/S-sizes.tsv
+a	C2_65,075	prescient	-0.3160->-0.1310	delta=0.185	results/benchmark/beside/report/S-sizes.tsv
+a	C3_49,116	cellrank	-0.5370->-0.2890	delta=0.248	results/benchmark/beside/report/S-sizes.tsv
+a	C3_49,116	palantir	-2.6400->-4.8300	delta=-2.19	results/benchmark/beside/report/S-sizes.tsv
+a	C3_49,116_missing	pba	-0.228->NA	pba: killed by the memory limit (journal: OOM at the cap)	results/benchmark/beside/report/S-sizes.tsv
+a	C3_49,116	fatecompass	-1.1200->-0.0871	delta=1.03	results/benchmark/beside/report/S-sizes.tsv
+a	C3_49,116_missing	statot	-0.346->NA	statot: killed by the memory limit (journal: OOM at the cap)	results/benchmark/beside/report/S-sizes.tsv
+a	C3_49,116_missing	stemnet	-0.109->NA	stemnet: exceeded 30 minutes	results/benchmark/beside/report/S-sizes.tsv
+a	C3_49,116_missing	slingshot	-2.09->NA	slingshot: exceeded 30 minutes	results/benchmark/beside/report/S-sizes.tsv
+a	C3_49,116	scrl	-0.6870->-1.1700	delta=-0.48	results/benchmark/beside/report/S-sizes.tsv
+a	C3_49,116	moscot	-2.2200->-2.4300	delta=-0.201	results/benchmark/beside/report/S-sizes.tsv
+a	C3_49,116	wot	-0.4120->-0.4850	delta=-0.0727	results/benchmark/beside/report/S-sizes.tsv
+a	C3_49,116	prescient	-0.5570->-0.7510	delta=-0.194	results/benchmark/beside/report/S-sizes.tsv
+a	C5_47,893	cellrank	-0.4790->-3.1700	delta=-2.69	results/benchmark/beside/report/S-sizes.tsv
+a	C5_47,893_missing	palantir	NA->NA	palantir: finished; no estimate for any scored cell; palantir_fallback: finished; no estimate for any scored cell	results/benchmark/beside/report/S-sizes.tsv
+a	C5_47,893_missing	pba	-0.409->NA	pba: killed by the memory limit (journal: OOM at the cap)	results/benchmark/beside/report/S-sizes.tsv
+a	C5_47,893_missing	fatecompass	NA->NA	fatecompass: finished; no estimate for any scored cell	results/benchmark/beside/report/S-sizes.tsv
+a	C5_47,893_missing	statot	0.0258->NA	statot: killed by the memory limit (journal: OOM at the cap)	results/benchmark/beside/report/S-sizes.tsv
+a	C5_47,893	stemnet	-1.9900->-2.2900	delta=-0.306	results/benchmark/beside/report/S-sizes.tsv
+a	C5_47,893_missing	slingshot	NA->NA	slingshot: exceeded 30 minutes	results/benchmark/beside/report/S-sizes.tsv
+a	C5_47,893	scrl	-2.9800->-1.2600	delta=1.72	results/benchmark/beside/report/S-sizes.tsv
+a	C5_47,893	moscot	-1.7300->-1.6700	delta=0.0618	results/benchmark/beside/report/S-sizes.tsv
+a	C5_47,893	wot	0.0308->0.0308	delta=8.29e-06	results/benchmark/beside/report/S-sizes.tsv
+a	C5_47,893	prescient	-2.5800->-1.8200	delta=0.76	results/benchmark/beside/report/S-sizes.tsv
+a	C8_24,885	cellrank	-0.6700->-0.6950	delta=-0.0244	results/benchmark/beside/report/S-sizes.tsv
+a	C8_24,885	palantir	0.4280->0.2660	delta=-0.161	results/benchmark/beside/report/S-sizes.tsv
+a	C8_24,885_missing	pba	0.547->NA	not a result: results/benchmark/beside/truesize/runs/C8/pba: not yet made (not started: a run under the 32 GiB cap outside a window named by the author); not a result yet, so the scorer does not read it (section 8.3; finding F1)	results/benchmark/beside/report/S-sizes.tsv
+a	C8_24,885	fatecompass	-0.9580->-0.8490	delta=0.109	results/benchmark/beside/report/S-sizes.tsv
+a	C8_24,885_missing	statot	0.443->NA	not a result: results/benchmark/beside/truesize/runs/C8/statot: not yet made (not started: a run under the 32 GiB cap outside a window named by the author); not a result yet, so the scorer does not read it (section 8.3; finding F1)	results/benchmark/beside/report/S-sizes.tsv
+a	C8_24,885	stemnet	-1.3200->-1.3300	delta=-0.00734	results/benchmark/beside/report/S-sizes.tsv
+a	C8_24,885	slingshot	-0.2860->-0.2860	delta=0	results/benchmark/beside/report/S-sizes.tsv
+a	C8_24,885	scrl	-1.4800->-1.0900	delta=0.393	results/benchmark/beside/report/S-sizes.tsv
+a	C8_24,885	moscot	-0.7680->-0.3840	delta=0.384	results/benchmark/beside/report/S-sizes.tsv
+a	C8_24,885	wot	-0.3060->-0.3420	delta=-0.0358	results/benchmark/beside/report/S-sizes.tsv
+a	C8_24,885	prescient	0.0700->-0.0597	delta=-0.13	results/benchmark/beside/report/S-sizes.tsv
+b	rank_bounds_8	C2_49116	[-0.10204409386667768, 0.049854938739591514]	u95=0.10234965545557867; paired=-0.0314->-0.0306	manuscript_benchmark/reviews/round3_2026_12_02/size_medians.json
+b	rank_bounds_8	C2_65075	[None, None]	u95=None; paired=-0.0314->-0.0017	manuscript_benchmark/reviews/round3_2026_12_02/size_medians.json
+b	rank_bounds_8	C3_49116	[-1.796202828537411, -0.3872645564388939]	u95=-0.23121603741908778; paired=-0.5571->-0.7511	manuscript_benchmark/reviews/round3_2026_12_02/size_medians.json
+b	rank_bounds_8	C5_47893	[-2.0551025773674243, -1.4657742642842566]	u95=-1.3217424826090323; paired=-1.8604->-1.7455	manuscript_benchmark/reviews/round3_2026_12_02/size_medians.json
+b	rank_bounds_8	C8_24885	[-0.8915415732964707, -0.3627570812849441]	u95=-0.1466569434543353; paired=-0.7193->-0.5393	manuscript_benchmark/reviews/round3_2026_12_02/size_medians.json
+c	improved_all21	C2:cellrank	0.045668	all21=True	manuscript_benchmark/reviews/round3_2026_12_02/calibration.json
+c	improved_all21	C2:palantir	0.001364	all21=True	manuscript_benchmark/reviews/round3_2026_12_02/calibration.json
+c	improved_all21	C2:pba	0.066623	all21=True	manuscript_benchmark/reviews/round3_2026_12_02/calibration.json
+c	improved_all21	C2:fatecompass	0.000460	all21=True	manuscript_benchmark/reviews/round3_2026_12_02/calibration.json
+c	improved_all21	C2:statot	0.085821	all21=True	manuscript_benchmark/reviews/round3_2026_12_02/calibration.json
+c	improved_all21	C2:stemnet	0.053316	all21=True	manuscript_benchmark/reviews/round3_2026_12_02/calibration.json
+c	tied	C2:slingshot	0.000000	all21=False	manuscript_benchmark/reviews/round3_2026_12_02/calibration.json
+c	improved_all21	C2:scrl	0.072309	all21=True	manuscript_benchmark/reviews/round3_2026_12_02/calibration.json
+c	improved_all21	C2:moscot	0.044392	all21=True	manuscript_benchmark/reviews/round3_2026_12_02/calibration.json
+c	improved_all21	C2:wot	0.079921	all21=True	manuscript_benchmark/reviews/round3_2026_12_02/calibration.json
+c	improved_all21	C2:prescient	0.065597	all21=True	manuscript_benchmark/reviews/round3_2026_12_02/calibration.json
+c	improved_all21	C3:cellrank	0.010894	all21=True	manuscript_benchmark/reviews/round3_2026_12_02/calibration.json
+c	tied	C3:palantir	0.000000	all21=False	manuscript_benchmark/reviews/round3_2026_12_02/calibration.json
+c	improved_seed0	C3:pba	0.000043	all21=False	manuscript_benchmark/reviews/round3_2026_12_02/calibration.json
+c	improved_seed0	C3:fatecompass	0.000155	all21=False	manuscript_benchmark/reviews/round3_2026_12_02/calibration.json
+c	improved_all21	C3:statot	0.006408	all21=True	manuscript_benchmark/reviews/round3_2026_12_02/calibration.json
+c	improved_all21	C3:stemnet	0.016970	all21=True	manuscript_benchmark/reviews/round3_2026_12_02/calibration.json
+c	tied	C3:slingshot	0.000000	all21=False	manuscript_benchmark/reviews/round3_2026_12_02/calibration.json
+c	improved_all21	C3:scrl	0.006660	all21=True	manuscript_benchmark/reviews/round3_2026_12_02/calibration.json
+c	improved_all21	C3:moscot	0.001447	all21=True	manuscript_benchmark/reviews/round3_2026_12_02/calibration.json
+c	improved_all21	C3:wot	0.003392	all21=True	manuscript_benchmark/reviews/round3_2026_12_02/calibration.json
+c	improved_all21	C3:prescient	0.021284	all21=True	manuscript_benchmark/reviews/round3_2026_12_02/calibration.json
+c	improved_all21	C4:cellrank	0.009824	all21=True	manuscript_benchmark/reviews/round3_2026_12_02/calibration.json
+c	worse	C4:palantir	-0.000159	all21=False	manuscript_benchmark/reviews/round3_2026_12_02/calibration.json
+c	improved_all21	C4:pba	0.002792	all21=True	manuscript_benchmark/reviews/round3_2026_12_02/calibration.json
+c	tied	C4:fatecompass	0.000000	all21=False	manuscript_benchmark/reviews/round3_2026_12_02/calibration.json
+c	improved_all21	C4:statot	0.102062	all21=True	manuscript_benchmark/reviews/round3_2026_12_02/calibration.json
+c	improved_all21	C4:stemnet	0.142454	all21=True	manuscript_benchmark/reviews/round3_2026_12_02/calibration.json
+c	tied	C4:slingshot	0.000000	all21=False	manuscript_benchmark/reviews/round3_2026_12_02/calibration.json
+c	improved_all21	C4:scrl	0.102895	all21=True	manuscript_benchmark/reviews/round3_2026_12_02/calibration.json
+c	improved_all21	C4:moscot	0.047340	all21=True	manuscript_benchmark/reviews/round3_2026_12_02/calibration.json
+c	improved_all21	C4:wot	0.048825	all21=True	manuscript_benchmark/reviews/round3_2026_12_02/calibration.json
+c	improved_all21	C4:prescient	0.050543	all21=True	manuscript_benchmark/reviews/round3_2026_12_02/calibration.json
+c	worse	C5:cellrank	-0.000011	all21=False	manuscript_benchmark/reviews/round3_2026_12_02/calibration.json
+c	improved_seed0	C5:pba	0.000002	all21=False	manuscript_benchmark/reviews/round3_2026_12_02/calibration.json
+c	improved_all21	C5:statot	0.007165	all21=True	manuscript_benchmark/reviews/round3_2026_12_02/calibration.json
+c	improved_seed0	C5:stemnet	0.000053	all21=False	manuscript_benchmark/reviews/round3_2026_12_02/calibration.json
+c	tied	C5:scrl	0.000000	all21=False	manuscript_benchmark/reviews/round3_2026_12_02/calibration.json
+c	improved_seed0	C5:moscot	0.000039	all21=False	manuscript_benchmark/reviews/round3_2026_12_02/calibration.json
+c	improved_all21	C5:wot	0.005859	all21=True	manuscript_benchmark/reviews/round3_2026_12_02/calibration.json
+c	tied	C5:prescient	0.000000	all21=False	manuscript_benchmark/reviews/round3_2026_12_02/calibration.json
+c	improved_all21	C8:cellrank	0.009558	all21=True	manuscript_benchmark/reviews/round3_2026_12_02/calibration.json
+c	improved_all21	C8:palantir	0.196923	all21=True	manuscript_benchmark/reviews/round3_2026_12_02/calibration.json
+c	improved_all21	C8:pba	0.249428	all21=True	manuscript_benchmark/reviews/round3_2026_12_02/calibration.json
+c	worse	C8:fatecompass	-0.006227	all21=False	manuscript_benchmark/reviews/round3_2026_12_02/calibration.json
+c	improved_all21	C8:statot	0.202649	all21=True	manuscript_benchmark/reviews/round3_2026_12_02/calibration.json
+c	worse	C8:stemnet	-0.001181	all21=False	manuscript_benchmark/reviews/round3_2026_12_02/calibration.json
+c	tied	C8:slingshot	0.000000	all21=False	manuscript_benchmark/reviews/round3_2026_12_02/calibration.json
+c	worse	C8:scrl	-0.000470	all21=False	manuscript_benchmark/reviews/round3_2026_12_02/calibration.json
+c	improved_seed0	C8:moscot	0.003476	all21=False	manuscript_benchmark/reviews/round3_2026_12_02/calibration.json
+c	improved_all21	C8:wot	0.007750	all21=True	manuscript_benchmark/reviews/round3_2026_12_02/calibration.json
+c	improved_all21	C8:prescient	0.095769	all21=True	manuscript_benchmark/reviews/round3_2026_12_02/calibration.json

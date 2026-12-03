@@ -1,0 +1,60 @@
+panel	series	item	value	ci_or_extra	source
+a	sim_wf_D	D	n_def=7;n_undef=23	vals=[1.0, 0.919, 1.0, 1.309, 1.0, 1.0, -0.017]	results/benchmark/confirm/figures/F3.provenance.tsv
+a	sim_wf_E	E	n_def=7;n_undef=23	vals=[0.923, 0.829, 0.881, 0.814, 0.79, 0.933, 0.696]	results/benchmark/confirm/figures/F3.provenance.tsv
+b	sim_diffusion_D	D	n_def=7;n_undef=23	vals=[-9.583, -1.082, 0.394, -0.019, 3.071, 5.752, 0.534]	results/benchmark/confirm/figures/F3.provenance.tsv
+b	sim_diffusion_E	E	n_def=7;n_undef=23	vals=[-1.19, -1.36, 0.061, 0.098, -0.18, -0.72, 0.113]	results/benchmark/confirm/figures/F3.provenance.tsv
+c	pair_full cocktail | G-csf	cellrank	0.0465	−∞ to +∞	results/benchmark/beside/round2/cytokine/table.tsv
+c	pair_full cocktail | M-csf	cellrank	0.0106	-0.0556 to +0.507	results/benchmark/beside/round2/cytokine/table.tsv
+c	pair_G-csf | M-csf	cellrank	0.0690	+0.0413 to +0.117	results/benchmark/beside/round2/cytokine/table.tsv
+c	pair_full cocktail | G-csf	palantir	-0.1200	−∞ to +∞	results/benchmark/beside/round2/cytokine/table.tsv
+c	pair_full cocktail | M-csf	palantir	0.3160	-0.292 to +10.1	results/benchmark/beside/round2/cytokine/table.tsv
+c	pair_G-csf | M-csf	palantir	0.2350	+0.164 to +0.401	results/benchmark/beside/round2/cytokine/table.tsv
+c	pair_full cocktail | G-csf	pba	-0.1960	−∞ to +∞	results/benchmark/beside/round2/cytokine/table.tsv
+c	pair_full cocktail | M-csf	pba	0.1350	-0.134 to +5.53	results/benchmark/beside/round2/cytokine/table.tsv
+c	pair_G-csf | M-csf	pba	0.8670	+0.624 to +1.44	results/benchmark/beside/round2/cytokine/table.tsv
+c	pair_full cocktail | G-csf	fatecompass	0.0522	−∞ to +∞	results/benchmark/beside/round2/cytokine/table.tsv
+c	pair_G-csf | M-csf	fatecompass	0.2180	−∞ to +∞	results/benchmark/beside/round2/cytokine/table.tsv
+c	pair_full cocktail | G-csf	statot	0.2180	−∞ to +∞	results/benchmark/beside/round2/cytokine/table.tsv
+c	pair_full cocktail | M-csf	statot	0.3320	+0.0828 to +9.14	results/benchmark/beside/round2/cytokine/table.tsv
+c	pair_G-csf | M-csf	statot	0.5590	+0.284 to +1.06	results/benchmark/beside/round2/cytokine/table.tsv
+c	pair_full cocktail | G-csf	stemnet	0.0569	−∞ to +∞	results/benchmark/beside/round2/cytokine/table.tsv
+c	pair_full cocktail | M-csf	stemnet	0.2450	-0.399 to +6.97	results/benchmark/beside/round2/cytokine/table.tsv
+c	pair_G-csf | M-csf	stemnet	0.1520	+0.0437 to +0.322	results/benchmark/beside/round2/cytokine/table.tsv
+c	pair_full cocktail | G-csf	scrl	-0.0587	−∞ to +∞	results/benchmark/beside/round2/cytokine/table.tsv
+c	pair_full cocktail | M-csf	scrl	-0.2220	-0.933 to +0.365	results/benchmark/beside/round2/cytokine/table.tsv
+c	pair_G-csf | M-csf	scrl	-0.0798	-0.166 to -0.038	results/benchmark/beside/round2/cytokine/table.tsv
+d	coverage_full cocktail	cellrank	100.0%		results/benchmark/beside/round2/cytokine/table.tsv
+d	coverage_G-csf	cellrank	100.0%		results/benchmark/beside/round2/cytokine/table.tsv
+d	coverage_M-csf	cellrank	100.0%		results/benchmark/beside/round2/cytokine/table.tsv
+d	coverage_Epo	cellrank	100.0%		results/benchmark/beside/round2/cytokine/table.tsv
+d	coverage_SCF	cellrank	100.0%		results/benchmark/beside/round2/cytokine/table.tsv
+d	coverage_full cocktail	palantir	100.0%		results/benchmark/beside/round2/cytokine/table.tsv
+d	coverage_G-csf	palantir	100.0%		results/benchmark/beside/round2/cytokine/table.tsv
+d	coverage_M-csf	palantir	100.0%		results/benchmark/beside/round2/cytokine/table.tsv
+d	coverage_Epo	palantir	100.0%		results/benchmark/beside/round2/cytokine/table.tsv
+d	coverage_SCF	palantir	100.0%		results/benchmark/beside/round2/cytokine/table.tsv
+d	coverage_full cocktail	pba	100.0%		results/benchmark/beside/round2/cytokine/table.tsv
+d	coverage_G-csf	pba	100.0%		results/benchmark/beside/round2/cytokine/table.tsv
+d	coverage_M-csf	pba	100.0%		results/benchmark/beside/round2/cytokine/table.tsv
+d	coverage_Epo	pba	100.0%		results/benchmark/beside/round2/cytokine/table.tsv
+d	coverage_SCF	pba	100.0%		results/benchmark/beside/round2/cytokine/table.tsv
+d	coverage_full cocktail	fatecompass	5.5%		results/benchmark/beside/round2/cytokine/table.tsv
+d	coverage_G-csf	fatecompass	14.7%		results/benchmark/beside/round2/cytokine/table.tsv
+d	coverage_M-csf	fatecompass	14.8%		results/benchmark/beside/round2/cytokine/table.tsv
+d	coverage_Epo	fatecompass	20.0%		results/benchmark/beside/round2/cytokine/table.tsv
+d	coverage_SCF	fatecompass	9.5%		results/benchmark/beside/round2/cytokine/table.tsv
+d	coverage_full cocktail	statot	100.0%		results/benchmark/beside/round2/cytokine/table.tsv
+d	coverage_G-csf	statot	100.0%		results/benchmark/beside/round2/cytokine/table.tsv
+d	coverage_M-csf	statot	100.0%		results/benchmark/beside/round2/cytokine/table.tsv
+d	coverage_Epo	statot	100.0%		results/benchmark/beside/round2/cytokine/table.tsv
+d	coverage_SCF	statot	100.0%		results/benchmark/beside/round2/cytokine/table.tsv
+d	coverage_full cocktail	stemnet	100.0%		results/benchmark/beside/round2/cytokine/table.tsv
+d	coverage_G-csf	stemnet	100.0%		results/benchmark/beside/round2/cytokine/table.tsv
+d	coverage_M-csf	stemnet	100.0%		results/benchmark/beside/round2/cytokine/table.tsv
+d	coverage_Epo	stemnet	100.0%		results/benchmark/beside/round2/cytokine/table.tsv
+d	coverage_SCF	stemnet	100.0%		results/benchmark/beside/round2/cytokine/table.tsv
+d	coverage_full cocktail	scrl	100.0%		results/benchmark/beside/round2/cytokine/table.tsv
+d	coverage_G-csf	scrl	100.0%		results/benchmark/beside/round2/cytokine/table.tsv
+d	coverage_M-csf	scrl	100.0%		results/benchmark/beside/round2/cytokine/table.tsv
+d	coverage_Epo	scrl	100.0%		results/benchmark/beside/round2/cytokine/table.tsv
+d	coverage_SCF	scrl	100.0%		results/benchmark/beside/round2/cytokine/table.tsv

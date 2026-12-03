@@ -116,8 +116,8 @@ def build_excel_from_supplement(xlsx_path: Path) -> None:
     ws0.append(["Item", "Description"])
     ws0.append(["Study", "Predicting sampled clonal output from single-cell snapshots of up to 12,000 cells with eleven fate-probability methods"])
     ws0.append(["Author", "Zeyu Fu (ORCID: 0009-0001-8329-0108), Army Medical University"])
-    ws0.append(["Contents", "Tables S1-S11 extracted from SUPPLEMENT.md plus figure provenance sheets where available."])
-    ws0.append(["Companion archive", "scRL2-source-tables.zip holds all 89 raw TSV/JSON/MD source records and CONTENTS.tsv."])
+    ws0.append(["Contents", "Tables S1-S7 from SUPPLEMENT.md, complete raw archived TSVs, and per-figure provenance sheets."])
+    ws0.append(["Companion archive", "scRL2-source-tables.zip holds the full verified numerical source tables, protocols, and provenance TSVs with CONTENTS.tsv."])
 
     lines = (MANUSCRIPT_DIR / "SUPPLEMENT.md").read_text().splitlines()
     sec = "Intro"
@@ -133,7 +133,7 @@ def build_excel_from_supplement(xlsx_path: Path) -> None:
         if line.strip().startswith("|") and i + 1 < len(lines) and "---" in lines[i + 1]:
             tbl_num += 1
             m = re.match(r"Supplementary Table (S\d+)", sec)
-            base = f"Table_{m.group(1)}" if m else f"Sec_{len(wb.sheetnames)}"
+            base = f"Table_{m.group(1)}" if m else ("Supp_Figs_Index" if "figures" in sec.lower() else f"Sec_{len(wb.sheetnames)}")
             sheet_name = f"{base}_{tbl_num}" if tbl_num > 1 else base
             ws = wb.create_sheet(sheet_name[:31])
             hdr = [c.strip() for c in line.strip().strip("|").split("|")]
@@ -148,10 +148,23 @@ def build_excel_from_supplement(xlsx_path: Path) -> None:
 
     # Add Figure provenance TSVs if present
     prov_files = [
-        ("Fig_F1b_prov", REPO_ROOT / "results/benchmark/beside/report/F1b.provenance.tsv"),
-        ("Fig_F2_prov", REPO_ROOT / "results/benchmark/confirm/figures/F2.provenance.tsv"),
-        ("Fig_F4b_prov", REPO_ROOT / "results/benchmark/beside/report/F4b.provenance.tsv"),
-        ("Fig_FS_sizes_prov", REPO_ROOT / "results/benchmark/beside/report/FS-sizes.provenance.tsv"),
+        ("T1_datasets", REPO_ROOT / "results/benchmark/confirm/tables/T1.tsv"),
+        ("T2_min2", REPO_ROOT / "results/benchmark/confirm/tables/T2.tsv"),
+        ("T2_min5", REPO_ROOT / "results/benchmark/confirm/tables/T2b.tsv"),
+        ("T3_native_min2", REPO_ROOT / "results/benchmark/confirm/tables/T3.tsv"),
+        ("T5_perturbations", REPO_ROOT / "results/benchmark/confirm/tables/T5.tsv"),
+        ("T10_settings", REPO_ROOT / "results/benchmark/confirm/tables/T10.tsv"),
+        ("T13_runtime", REPO_ROOT / "results/benchmark/confirm/tables/T13.tsv"),
+        ("S_sizes_full", REPO_ROOT / "results/benchmark/beside/report/S-sizes.tsv"),
+        ("Cytokine_media_full", REPO_ROOT / "results/benchmark/beside/round2/cytokine/table.tsv"),
+        ("Fig2_prov", MANUSCRIPT_DIR / "figures/Fig2_accuracy_cap.provenance.tsv"),
+        ("Fig3_prov", MANUSCRIPT_DIR / "figures/Fig3_scaling_calibration.provenance.tsv"),
+        ("Fig4_prov", MANUSCRIPT_DIR / "figures/Fig4_embedding_stability.provenance.tsv"),
+        ("Fig5_prov", MANUSCRIPT_DIR / "figures/Fig5_propensity_timing.provenance.tsv"),
+        ("Fig6_prov", MANUSCRIPT_DIR / "figures/Fig6_scalability_cytokine.provenance.tsv"),
+        ("FigS1_prov", MANUSCRIPT_DIR / "figures/FigS1_accuracy_sensitivities.provenance.tsv"),
+        ("FigS2_prov", MANUSCRIPT_DIR / "figures/FigS2_perturbation_heatmaps.provenance.tsv"),
+        ("FigS3_prov", MANUSCRIPT_DIR / "figures/FigS3_commitment_cytokine_detail.provenance.tsv"),
     ]
     for sname, p in prov_files:
         if p.exists():
@@ -199,10 +212,18 @@ def stage() -> None:
         if p.exists():
             shutil.copy2(p, notes_dst / fn)
 
-    # 3. Copy manuscript_benchmark scripts, markdown, review scripts, and LaTeX source
+    # 3. Copy manuscript_benchmark scripts, markdown, verification, vector figures, and LaTeX source
     mb_dst = GH_DIR / "manuscript_benchmark"
     mb_dst.mkdir(parents=True, exist_ok=True)
-    for fn in ("DRAFT_v1.md", "SUPPLEMENT.md", "build_supplement.py", "build_latex.py", "CURRENT.md", "release_tools.py"):
+    for fn in (
+        "DRAFT_v1.md",
+        "SUPPLEMENT.md",
+        "build_supplement.py",
+        "build_latex.py",
+        "verify_numbers.py",
+        "CURRENT.md",
+        "release_tools.py",
+    ):
         p = MANUSCRIPT_DIR / fn
         if p.exists():
             shutil.copy2(p, mb_dst / fn)
@@ -215,33 +236,60 @@ def stage() -> None:
         if p.exists():
             shutil.copy2(p, rev_dst / fn)
 
-    copy_clean_tree(MANUSCRIPT_DIR / "latex", mb_dst / "latex")
+    copy_clean_tree(
+        MANUSCRIPT_DIR / "figures",
+        mb_dst / "figures",
+        exclude_exts=(".pyc", ".pyo", ".png", ".pdf"),
+        max_bytes=1_300_000,
+    )
+    copy_clean_tree(
+        MANUSCRIPT_DIR / "latex",
+        mb_dst / "latex",
+        exclude_exts=(".pyc", ".pyo", ".png", ".svg"),
+        max_bytes=600_000,
+    )
+
+    src_zip = MANUSCRIPT_DIR / "output" / "scRL2-source-tables.zip"
+    assert src_zip.exists(), f"Missing {src_zip}; run build_latex.py first"
+    with zipfile.ZipFile(src_zip) as zf:
+        n_src_files = sum(1 for n in zf.namelist() if n != "CONTENTS.tsv")
 
     z_doi = dois["zenodo_doi"] or "(reserved on deposit)"
     f_doi = dois["figshare_doi"] or "(reserved on deposit)"
 
     readme_text = f"""# scRL2 Clonal Fate-Probability Benchmark
 
-Code, protocols, analysis scripts, and LaTeX manuscript sources for:
+Reproducible code, frozen protocols, independent verification scripts, vector figures, and LaTeX manuscript sources for:
 
 > **Predicting sampled clonal output from single-cell snapshots of up to 12,000 cells with eleven fate-probability methods**  
 > Zeyu Fu (ORCID: 0009-0001-8329-0108), Army Medical University
 
-## Repository scope (code only)
+## Overview
 
-To keep this code repository lightweight and reproducible, raw single-cell datasets (`*.h5ad`) and large precomputed result archives are **not** stored here:
+Across five longitudinal lineage-traced cohorts capped at 12,000 cells, eight methods scored in every cohort show negative median Brier skill relative to the terminal-abundance baseline in four cohorts (and compatibility with abundance in cytokine); missing methods cannot reverse negative medians on larger snapshots (up to 65,075 cells) in three cohorts. Subsampling predictions change nearly threefold more on 2-D UMAP than on 50 principal components (`P = 1.2e-4`), none of six evaluable snapshot methods satisfies both simulation criteria for invariance to terminal thinning and sensitivity to progenitor propensity, and clone-held-out calibration improves forecasts within cohorts across most method-cohort pairs.
 
-- **GitHub (code & LaTeX sources):** {GITHUB_URL}
-- **Zenodo (archived code & analysis scripts):** https://doi.org/{z_doi}
-- **Figshare (source data, numerical result tables & supplementary workbook):** https://doi.org/{f_doi}
+## Archives & DOIs
+
+To keep this code repository compact and fast to clone, raw single-cell datasets (`*.h5ad`) and large precomputed result tables live outside Git:
+
+- **GitHub (code, verification & LaTeX sources):** {GITHUB_URL}
+- **Zenodo (versioned code & interactive figure archive):** https://doi.org/{z_doi}
+- **Figshare (source data archive `scRL2-source-tables.zip` & workbook `Supplementary_Source_Data.xlsx`):** https://doi.org/{f_doi}
 - **scRL software (v2.0.0):** https://github.com/PeterPonyu/scRL (Zenodo: https://doi.org/10.5281/zenodo.24485926)
 
-## Contents
+## Repository structure
 
-- `benchmark/` — Benchmark harness, method entrants, simulation runners, scoring, and unit tests.
-- `notes/benchmark/` — Frozen confirmation protocol (`PROTOCOL.md`, `PROTOCOL.sha256`), deviation ledger (`DEVIATIONS.md`), and external eligibility screens.
-- `manuscript_benchmark/` — Manuscript text (`DRAFT_v1.md`), supplement generator (`build_supplement.py`), LaTeX sources (`latex/`), Figure 1 vector schematic (`latex/figures/Fig1_schematic.svg`, `Fig1_schematic.html`), and canonical LaTeX builder (`build_latex.py`).
-- `DATA_RECORD.md` — Public accession list (GEO, Figshare, scLTdb) for all 16 benchmark datasets.
+- `benchmark/` — Benchmark harness, method adapters, simulation generators, scoring rules, post-hoc evaluations, and unit tests.
+- `notes/benchmark/` — Frozen confirmation protocol (`PROTOCOL.md`, `PROTOCOL.sha256`), deviation ledger (`DEVIATIONS.md`), and external dataset eligibility records.
+- `manuscript_benchmark/` — Manuscript text (`DRAFT_v1.md`), LaTeX sources (`latex/`), concise supplement builder (`build_supplement.py`, Notes `1–2`, `Figs S1–S3`, `Tables S1–S7`), numerical verifier (`verify_numbers.py`), standalone vector SVGs and interactive HTML viewer (`figures/*.svg`, `figures/scRL2-figures.html`, `latex/figures/Fig1_schematic.html`), and canonical LaTeX builder (`build_latex.py`).
+- `DATA_RECORD.md` — Public accessions (GEO, Figshare, scLTdb) for all 16 single-cell cohorts.
+
+## Quick verification
+
+```sh
+python3 manuscript_benchmark/verify_numbers.py
+python3 manuscript_benchmark/build_latex.py
+```
 
 ## License
 
@@ -260,7 +308,7 @@ All sixteen real single-cell datasets analysed in the benchmark are publicly ava
 | C4 | 1 | Mouse fibroblast reprogramming, CellTag-multi iEP | scLTdb (doi:10.5281/zenodo.12176634) |
 | C5 | 1 | Mouse ventral midbrain, CREST | scLTdb (doi:10.5281/zenodo.12176634) |
 | C8 | 1 | Human cord blood, LARRY culture | GEO GSE276896; Figshare 27908142 |
-| C7 | beside 1 | Human lung-cancer Watermelon | scLTdb (doi:10.5281/zenodo.12176634) |
+| C7 | 1 (sorted) | Human lung-cancer Watermelon | scLTdb (doi:10.5281/zenodo.12176634) |
 | B1 | 1b | Mouse blood, LT-HSC transplant | scLTdb (doi:10.5281/zenodo.12176634) |
 | B2 | 1b | Mouse blood, DARLIN | scLTdb (doi:10.5281/zenodo.12176634) |
 | B6 | 1b | Zebrafish brain, scGESTALT | scLTdb (doi:10.5281/zenodo.12176634) |
@@ -271,7 +319,7 @@ All sixteen real single-cell datasets analysed in the benchmark are publicly ava
 | T4 | 2 | Mouse lung regeneration | GEO GSE141259; Figshare 25038224 |
 | T5 | 2 | Young and old mouse haematopoiesis | GEO GSE255019 |
 
-All derived numerical source tables (89 files + `CONTENTS.tsv`) and `Supplementary_Source_Data.xlsx` are deposited on Figshare (`doi:{f_doi}`).
+All derived numerical source tables ({n_src_files} files plus `CONTENTS.tsv` in `scRL2-source-tables.zip`) and `Supplementary_Source_Data.xlsx` are deposited on Figshare (`doi:{f_doi}`).
 """
 
     (GH_DIR / "README.md").write_text(readme_text)
@@ -279,12 +327,12 @@ All derived numerical source tables (89 files + `CONTENTS.tsv`) and `Supplementa
     (GH_DIR / "LICENSE").write_text(MIT_LICENSE)
     (GH_DIR / ".gitignore").write_text("__pycache__/\n*.pyc\nmanuscript_benchmark/build/\nmanuscript_benchmark/latex/generated/\nmanuscript_benchmark/output/\nmanuscript_benchmark/release/\n")
 
-    # Sanity check: lean repo sizes
+    # Sanity check: lean repo sizes (keep large data/tables on Figshare)
     all_gh_files = [p for p in GH_DIR.rglob("*") if p.is_file() and ".git" not in p.parts]
     total_bytes = sum(p.stat().st_size for p in all_gh_files)
     max_file = max(all_gh_files, key=lambda p: p.stat().st_size)
     assert total_bytes < 15_000_000, f"GitHub repo too large: {total_bytes} bytes"
-    assert max_file.stat().st_size < 650_000, f"Single file too large for code repo: {max_file}"
+    assert max_file.stat().st_size < 1_300_000, f"Single file too large for code repo: {max_file}"
 
     # 4. Stage Zenodo code deposit (lean code archive only)
     if ZENODO_DIR.exists():
@@ -316,11 +364,11 @@ Author: Zeyu Fu (ORCID: 0009-0001-8329-0108), Army Medical University
 
 ## Files
 
-- `scRL2-source-tables.zip` — Complete 89-file archive of frozen benchmark tables, review JSONs, protocols, and figure provenance TSVs with `CONTENTS.tsv` SHA-256 manifest.
-- `Supplementary_Source_Data.xlsx` — Multi-sheet spreadsheet containing Supplementary Tables S1–S11 and figure provenance tables.
+- `scRL2-source-tables.zip` — Complete {n_src_files}-file archive of frozen benchmark tables (`T1–T14`, `S-sizes`, cytokine media), review JSONs, protocols, and mark-level figure provenance TSVs with `CONTENTS.tsv` SHA-256 manifest.
+- `Supplementary_Source_Data.xlsx` — Multi-sheet spreadsheet containing Supplementary Tables S1–S7, full raw benchmark TSVs, and per-figure provenance sheets for Figures 2–6 and S1–S3.
 - `MANIFEST.tsv` — Byte sizes, MD5, and SHA-256 checksums for this deposit.
 
-Code and LaTeX manuscript sources are archived separately on GitHub ({GITHUB_URL}) and Zenodo (doi:{z_doi}).
+Code, verification scripts, standalone vector SVGs (`Fig*.svg`, `scRL2-figures.html`), and LaTeX manuscript sources are archived separately on GitHub ({GITHUB_URL}) and Zenodo (doi:{z_doi}).
 """
     (FIGSHARE_DIR / "README.md").write_text(fig_readme)
     m_rows = ["filename\tbytes\tmd5\tsha256"]
@@ -366,10 +414,12 @@ def sync_zenodo_draft() -> str:
             "title": "Analysis code and benchmark harness for: Predicting sampled clonal output from single-cell snapshots of up to 12,000 cells with eleven fate-probability methods",
             "creators": [{"name": "Fu, Zeyu", "affiliation": "Army Medical University", "orcid": "0009-0001-8329-0108"}],
             "description": (
-                "<p>Benchmark harness, method entrant adapters, simulation runners, review analysis scripts, "
-                "protocols, and LaTeX manuscript sources for the scRL2 eleven-method clonal fate-probability benchmark. "
-                "Large derived numerical tables and spreadsheets are archived separately on Figshare; raw single-cell "
-                "datasets are public and listed in DATA_RECORD.md.</p>"
+                "<p>Reproducible benchmark harness, method adapters, simulation runners, "
+                "protocols, independent mathematical verification scripts, standalone vector figures "
+                "(SVG and self-contained HTML), and LaTeX manuscript sources for the scRL2 "
+                "eleven-method clonal fate-probability benchmark. Complete numerical result tables "
+                "and multi-sheet source workbooks are archived separately on Figshare; raw "
+                "single-cell datasets are public and listed in DATA_RECORD.md.</p>"
             ),
             "access_right": "open",
             "license": "mit",
@@ -435,11 +485,18 @@ def sync_figshare_private() -> tuple[str, str]:
     headers = {"Authorization": f"token {tok}"}
     state = json.loads(FIGSHARE_STATE.read_text()) if FIGSHARE_STATE.exists() else {}
 
+    src_zip = MANUSCRIPT_DIR / "output" / "scRL2-source-tables.zip"
+    with zipfile.ZipFile(src_zip) as zf:
+        n_src_files = sum(1 for n in zf.namelist() if n != "CONTENTS.tsv")
+
     title = "Source data and numerical result tables for: Predicting sampled clonal output from single-cell snapshots of up to 12,000 cells with eleven fate-probability methods"
     desc = (
-        "Complete verified source tables (89 files + CONTENTS.tsv in scRL2-source-tables.zip) and "
-        "Supplementary_Source_Data.xlsx for the scRL2 clonal fate-probability benchmark. "
-        f"Analysis code and protocols are hosted at {GITHUB_URL}."
+        f"<p>Verified numerical source data package ({n_src_files} files plus CONTENTS.tsv SHA-256 "
+        "manifest in <code>scRL2-source-tables.zip</code>) and <code>Supplementary_Source_Data.xlsx</code> "
+        "(Supplementary Tables S1–S7, full archived benchmark TSVs, and mark-level figure provenance) "
+        "for the scRL2 eleven-method clonal fate-probability benchmark.</p>"
+        f"<p>Analysis code, protocols, standalone vector figures, and LaTeX manuscript sources are hosted at "
+        f'<a href="{GITHUB_URL}">{GITHUB_URL}</a>.</p>'
     )
 
     if "id" not in state:
@@ -461,6 +518,17 @@ def sync_figshare_private() -> tuple[str, str]:
         }
         FIGSHARE_STATE.write_text(json.dumps(state, indent=2) + "\n")
         print(f"Created Figshare private item {aid} (reserved DOI: {state['reserved_doi']})")
+    else:
+        art_chk = _req("GET", f"{FIGSHARE_API}/account/articles/{state['id']}", headers=headers).json()
+        assert not art_chk.get("is_public") and art_chk.get("status") != "public", "Figshare item is already public!"
+        _req(
+            "PUT",
+            f"{FIGSHARE_API}/account/articles/{state['id']}",
+            headers=headers,
+            json={"title": title, "description": desc},
+        )
+        state["title"] = title
+        FIGSHARE_STATE.write_text(json.dumps(state, indent=2) + "\n")
 
     art = _req("GET", f"{FIGSHARE_API}/account/articles/{state['id']}", headers=headers).json()
     assert not art.get("is_public") and art.get("status") != "public", "Figshare item is already public!"
@@ -513,22 +581,17 @@ def sync_figshare_private() -> tuple[str, str]:
 
 
 def push_github(commit_msg: str) -> None:
-    # Ensure remote repo exists (public)
+    repo_desc = "Reproducible code, protocols, vector figures, verification scripts, and LaTeX sources for the scRL2 clonal fate-probability benchmark"
+    # Ensure remote repo exists (public) and description stays synced
     chk = subprocess.run(["gh", "repo", "view", GITHUB_REPO], text=True, capture_output=True)
     if chk.returncode != 0:
         subprocess.run(
-            [
-                "gh",
-                "repo",
-                "create",
-                GITHUB_REPO,
-                "--public",
-                "--description",
-                "Code, protocols, and LaTeX sources for the scRL2 clonal fate-probability benchmark",
-            ],
+            ["gh", "repo", "create", GITHUB_REPO, "--public", "--description", repo_desc],
             check=True,
         )
         print(f"Created public GitHub repo {GITHUB_URL}")
+    else:
+        subprocess.run(["gh", "repo", "edit", GITHUB_REPO, "--description", repo_desc], check=True)
 
     if not (GH_DIR / ".git").exists():
         subprocess.run(["git", "init", "-b", "main"], cwd=GH_DIR, check=True)
@@ -546,7 +609,7 @@ def push_github(commit_msg: str) -> None:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("cmd", choices=("stage", "draft-deposit", "push-github", "all"))
-    ap.add_argument("--message", default="Sync lean scRL2 benchmark code, protocols, and manuscript sources")
+    ap.add_argument("--message", default="Update lean scRL2 benchmark code, vector figures, verification scripts, and manuscript sources")
     args = ap.parse_args()
 
     if args.cmd in ("stage", "all"):
