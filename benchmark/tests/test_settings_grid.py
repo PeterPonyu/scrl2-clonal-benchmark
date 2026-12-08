@@ -24,7 +24,7 @@ import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TREE = os.path.abspath(os.path.join(HERE, '..', '..'))            # the tree under test (the runners and shared.py)
-MAIN = '/home/zeyufu/Desktop/labs/active/scrl2-paper'               # the environments and the inputs
+MAIN = '.'               # the environments and the inputs
 INPUTS = os.path.join(MAIN, 'results', 'benchmark', 'confirm', 'inputs', 'C3_12000')
 PY = {k: os.path.join(MAIN, 'env', k, 'bin', 'python') for k in ('bench-main', 'bench-statot', 'bench-moscot',
                                                                   'bench-pba', 'bench-wot', 'bench-fatecompass',

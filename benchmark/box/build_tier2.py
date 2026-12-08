@@ -32,7 +32,7 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
-LAPTOP_DD = '/home/zeyufu/Desktop/data/datasets/DevelopmentDatasets'
+LAPTOP_DD = '~/Desktop/data/datasets/DevelopmentDatasets'
 # protocol, section 14 (tier 2): annotation column, start states, end states; checked against PROTOCOL.md (--dry-run)
 PROTOCOL = {
     'setty': ('clusters', ['HSC_1', 'HSC_2'], ['Ery_2', 'Mono_2', 'DCs', 'CLP', 'Mega']),

@@ -34,8 +34,8 @@ import scipy.sparse as sp
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
-SRC = '/home/zeyufu/Desktop/data/datasets/LineageTraced/larry_invitro_cospar/LARRY_adata_preprocessed.h5ad'
-GEO = '/home/zeyufu/Desktop/data/datasets/LineageTraced/weinreb2020_invitro_metadata_geo/GSM4185642_stateFate_inVitro'
+SRC = '~/Desktop/data/datasets/LineageTraced/larry_invitro_cospar/LARRY_adata_preprocessed.h5ad'
+GEO = '~/Desktop/data/datasets/LineageTraced/weinreb2020_invitro_metadata_geo/GSM4185642_stateFate_inVitro'
 OUT = os.path.join(ROOT, 'results', 'benchmark', 'stageb', 'inputs', 'larry')
 ENDS = ('Baso', 'Erythroid', 'Lymphoid', 'Mast', 'Meg', 'Monocyte', 'Neutrophil')
 START = 'undiff'

@@ -4,8 +4,8 @@
 #   bash benchmark/stageb/install/r_include/install.sh <attempt>
 # Log: results/benchmark/stageb/install/r_include/install_attempt<attempt>.log
 set -uo pipefail
-ROOT=/home/zeyufu/Desktop/labs/active/scrl2-paper
-CONDA=/home/zeyufu/miniconda3/bin/conda
+ROOT=.
+CONDA=~/miniconda3/bin/conda
 ATT=$1
 P=$ROOT/env/bench-r-conda/include
 REC=$ROOT/benchmark/stageb/install/r_include

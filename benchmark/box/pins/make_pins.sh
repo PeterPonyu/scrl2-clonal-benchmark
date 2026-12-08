@@ -13,7 +13,7 @@
 set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(cd "$HERE/../../.." && pwd)"
-CONDA="${CONDA:-/home/zeyufu/miniconda3/bin/conda}"
+CONDA="${CONDA:-~/miniconda3/bin/conda}"
 DRY=0; [ "${1:-}" = "--dry-run" ] && DRY=1
 if [ "$DRY" = 1 ]; then OUT="$(mktemp -d)"; DIFF="$(mktemp)"; trap 'rm -rf "$OUT" "$DIFF"' EXIT; else OUT="$HERE"; fi
 B="$ROOT/benchmark"
@@ -168,7 +168,7 @@ name=matrix
 kind=uv
 prefix=env/matrix
 python=$(cat "$D/python.txt")
-laptop_base=/home/zeyufu/miniconda3/envs/dl (Python $(cat "$D/python.txt") packaged by Anaconda; venv with system site packages)
+laptop_base=~/miniconda3/envs/dl (Python $(cat "$D/python.txt") packaged by Anaconda; venv with system site packages)
 imports=numpy scipy pandas anndata scanpy sklearn h5py leidenalg igraph umap pynndescent palantir cellrank pytest
 tools=harness (prepare.py, truth.py, scores.py, stats.py, heavy.py, drivers' helpers)
 pip_packages=$(grep -vc '^#' "$D/requirements.txt")

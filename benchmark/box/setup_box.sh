@@ -7,7 +7,7 @@
 #                            PRESCIENT; a reserve of 4 GiB for a small host)
 #   bash benchmark/box/setup_box.sh --dry-run      (laptop: prints every step and checks the pins; no network, no box)
 # Layout on the box: the capsule at $BOX/capsule (the benchmark's ROOT, also reachable at the laptop path
-# /home/zeyufu/Desktop/labs/active/scrl2-paper, which the R runners hard-code); environments in $BOX/capsule/env/ at the
+# ., which the R runners hard-code); environments in $BOX/capsule/env/ at the
 # laptop's relative paths (the drivers call env/bench-*/bin/python); data under $BOX/data, linked at the laptop paths;
 # tools (miniforge, uv, caches) in $BOX/tools.
 # Per environment: conda from the explicit file (exact conda-forge URLs, MD5-checked), the pip layer with uv from the
@@ -46,8 +46,8 @@ require_box() { if [ "$(id -u)" != 0 ] || [ ! -f "$BOX/out/.box" ]; then
 PINS="$HERE/pins"
 MINIFORGE_VER=26.1.1-3
 UV_VER=0.11.3
-LAPTOP_ROOT=/home/zeyufu/Desktop/labs/active/scrl2-paper
-LAPTOP_DATA=/home/zeyufu/Desktop/data/datasets
+LAPTOP_ROOT=.
+LAPTOP_DATA=~/Desktop/data/datasets
 CONDA_ENVS="main pba fatecompass statot moscot wot lineageot"; R_ENVS="r-include r-stemnet"; SOURCES="pba fatecompass stemnet"
 [ "$PRESCIENT" = 1 ] && CONDA_ENVS="$CONDA_ENVS prescient"
 if [ "$REH" = 1 ]; then CONDA_ENVS="fatecompass"; R_ENVS=""; SOURCES="fatecompass"; RESERVE_GIB=4; PRESCIENT=0; fi

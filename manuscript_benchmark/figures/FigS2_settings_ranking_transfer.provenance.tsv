@@ -1,0 +1,106 @@
+panel	series	item	value	ci_or_extra	source
+a	settings_range	C2:cellrank	0.262	low=CR-3; -0.244; high=CR-4; 0.0175; settings with a skill 5/5	results/benchmark/confirm/tables/T10.tsv
+a	settings_range	C3:cellrank	0.298	low=CR-3; -0.832; high=CR-2; -0.534; settings with a skill 5/5	results/benchmark/confirm/tables/T10.tsv
+a	settings_range	C5:cellrank	0.231	low=CR-2; -0.71; high=CR-1; -0.479; settings with a skill 4/5	results/benchmark/confirm/tables/T10.tsv
+a	settings_range	C2:palantir	0.748	low=PAL-5; -1.31; high=PAL-4; -0.562; settings with a skill 4/5	results/benchmark/confirm/tables/T10.tsv
+a	settings_range	C3:palantir	2.97	low=PAL-4; -5.61; high=PAL-1; -2.64; settings with a skill 5/5	results/benchmark/confirm/tables/T10.tsv
+a	settings_range	C2:pba	0.312	low=PBA-A2; -0.203; high=PBA-A1; 0.109; settings with a skill 3/3	results/benchmark/confirm/tables/T10.tsv
+a	settings_range	C3:pba	0.0128	low=PBA-A1; -0.235; high=PBA-A2; -0.222; settings with a skill 3/3	results/benchmark/confirm/tables/T10.tsv
+a	settings_range	C5:pba	0.294	low=PBA-A2; -0.561; high=PBA-A1; -0.267; settings with a skill 3/3	results/benchmark/confirm/tables/T10.tsv
+a	settings_range	C2:fatecompass	0.0708	low=FC-2; -0.158; high=FC-1; -0.0875; settings with a skill 2/2	results/benchmark/confirm/tables/T10.tsv
+a	settings_range	C3:fatecompass	0.446	low=FC-1; -1.12; high=FC-2; -0.67; settings with a skill 2/2	results/benchmark/confirm/tables/T10.tsv
+a	settings_range	C2:statot	0.544	low=STOT-2; -0.381; high=STOT-A2; 0.163; settings with a skill 5/5	results/benchmark/confirm/tables/T10.tsv
+a	settings_range	C3:statot	0.661	low=STOT-2; -0.957; high=STOT-A2; -0.297; settings with a skill 5/5	results/benchmark/confirm/tables/T10.tsv
+a	settings_range	C5:statot	0.0191	low=STOT-A1; 0.00667; high=STOT-1; 0.0258; settings with a skill 4/5	results/benchmark/confirm/tables/T10.tsv
+a	settings_range	C2:stemnet	0.0983	low=STEM-3; -0.0748; high=STEM-1; 0.0235; settings with a skill 3/3	results/benchmark/confirm/tables/T10.tsv
+a	settings_range	C3:stemnet	0.134	low=STEM-2; -0.243; high=STEM-1; -0.109; settings with a skill 3/3	results/benchmark/confirm/tables/T10.tsv
+a	settings_range	C5:stemnet	0.426	low=STEM-3; -2.03; high=STEM-2; -1.6; settings with a skill 3/3	results/benchmark/confirm/tables/T10.tsv
+a	settings_range	C2:slingshot	0	low=SL-1; -0.612; high=SL-1; -0.612; settings with a skill 8/9	results/benchmark/confirm/tables/T10.tsv
+a	settings_range	C3:slingshot	0	low=SL-1; -2.09; high=SL-1; -2.09; settings with a skill 8/9	results/benchmark/confirm/tables/T10.tsv
+a	settings_range	C2:scrl	0.136	low=SCRL-4; -0.0364; high=SCRL-1; 0.0996; settings with a skill 5/5	results/benchmark/confirm/tables/T10.tsv
+a	settings_range	C3:scrl	0.526	low=SCRL-2; -1.09; high=SCRL-3; -0.568; settings with a skill 5/5	results/benchmark/confirm/tables/T10.tsv
+a	settings_range	C5:scrl	0	low=SCRL-1; -2.98; high=SCRL-1; -2.98; settings with a skill 4/5	results/benchmark/confirm/tables/T10.tsv
+a	settings_range	C2:moscot	1.64	low=MOS-5; -1.98; high=MOS-2; -0.344; settings with a skill 8/8	results/benchmark/confirm/tables/T10.tsv
+a	settings_range	C3:moscot	2.27	low=MOS-6; -4.49; high=MOS-1; -2.22; settings with a skill 8/8	results/benchmark/confirm/tables/T10.tsv
+a	settings_range	C5:moscot	1.73	low=MOS-1; -1.73; high=MOS-4; -0.00825; settings with a skill 8/8	results/benchmark/confirm/tables/T10.tsv
+a	settings_range	C2:wot	0.136	low=WOT-4; 0.0713; high=WOT-5; 0.207; settings with a skill 5/5	results/benchmark/confirm/tables/T10.tsv
+a	settings_range	C3:wot	0.678	low=WOT-4; -0.853; high=WOT-5; -0.175; settings with a skill 5/5	results/benchmark/confirm/tables/T10.tsv
+a	settings_range	C5:wot	0.0494	low=WOT-4; -0.0099; high=WOT-2; 0.0395; settings with a skill 5/5	results/benchmark/confirm/tables/T10.tsv
+a	settings_range	C2:prescient	0.244	low=PRE-1; -0.316; high=PRE-2; -0.0718; settings with a skill 3/3	results/benchmark/confirm/tables/T10.tsv
+a	settings_range	C3:prescient	0.492	low=PRE-2; -0.913; high=PRE-3; -0.421; settings with a skill 3/3	results/benchmark/confirm/tables/T10.tsv
+a	settings_range	C5:prescient	0.24	low=PRE-1; -2.58; high=PRE-2; -2.34; settings with a skill 3/3	results/benchmark/confirm/tables/T10.tsv
+Fig. S2 a	absent	C5:palantir	NA	no estimate: no estimate: no setting had a skill (0 of 5)	results/benchmark/confirm/tables/T10.tsv
+Fig. S2 a	absent	C5:fatecompass	NA	no estimate: no estimate: no setting had a skill (0 of 2)	results/benchmark/confirm/tables/T10.tsv
+Fig. S2 a	absent	C5:slingshot	NA	no estimate: no estimate: no setting had a skill (0 of 9)	results/benchmark/confirm/tables/T10.tsv
+b	rank_correlation	C2:cellrank	0.2894	[0.2581, 0.3184]	manuscript_benchmark/reviews/round5_2026_12_06/a5_discrimination.json
+b	rank_correlation	C2:palantir	0.2343	[0.2040, 0.2630]	manuscript_benchmark/reviews/round5_2026_12_06/a5_discrimination.json
+b	rank_correlation	C2:pba	0.2527	[0.2213, 0.2818]	manuscript_benchmark/reviews/round5_2026_12_06/a5_discrimination.json
+b	rank_correlation	C2:fatecompass	0.0447	[0.0213, 0.0671]	manuscript_benchmark/reviews/round5_2026_12_06/a5_discrimination.json
+b	rank_correlation	C2:statot	0.2517	[0.2200, 0.2817]	manuscript_benchmark/reviews/round5_2026_12_06/a5_discrimination.json
+b	rank_correlation	C2:stemnet	0.2665	[0.2360, 0.2948]	manuscript_benchmark/reviews/round5_2026_12_06/a5_discrimination.json
+b	rank_correlation	C2:slingshot	0.0000	[0.0000, 0.0000]	manuscript_benchmark/reviews/round5_2026_12_06/a5_discrimination.json
+b	rank_correlation	C2:scrl	0.2832	[0.2524, 0.3119]	manuscript_benchmark/reviews/round5_2026_12_06/a5_discrimination.json
+b	rank_correlation	C2:moscot	0.2132	[0.1801, 0.2452]	manuscript_benchmark/reviews/round5_2026_12_06/a5_discrimination.json
+b	rank_correlation	C2:wot	0.2497	[0.2168, 0.2799]	manuscript_benchmark/reviews/round5_2026_12_06/a5_discrimination.json
+b	rank_correlation	C2:prescient	0.2827	[0.2359, 0.3264]	manuscript_benchmark/reviews/round5_2026_12_06/a5_discrimination.json
+b	reference_rank_correlation	C2	0.3685	[0.3309, 0.4031]	manuscript_benchmark/reviews/round5_2026_12_06/a5_discrimination.json
+b	rank_correlation	C3:cellrank	0.1952	[0.1562, 0.2636]	manuscript_benchmark/reviews/round5_2026_12_06/a5_discrimination.json
+b	rank_correlation	C3:palantir	0.0152	[-0.0136, 0.0514]	manuscript_benchmark/reviews/round5_2026_12_06/a5_discrimination.json
+b	rank_correlation	C3:pba	0.1478	[0.1053, 0.2195]	manuscript_benchmark/reviews/round5_2026_12_06/a5_discrimination.json
+b	rank_correlation	C3:fatecompass	-0.0097	[-0.0414, 0.0225]	manuscript_benchmark/reviews/round5_2026_12_06/a5_discrimination.json
+b	rank_correlation	C3:statot	0.1689	[0.1275, 0.2342]	manuscript_benchmark/reviews/round5_2026_12_06/a5_discrimination.json
+b	rank_correlation	C3:stemnet	0.1735	[0.1318, 0.2301]	manuscript_benchmark/reviews/round5_2026_12_06/a5_discrimination.json
+b	rank_correlation	C3:slingshot	0.0000	[0.0000, 0.0000]	manuscript_benchmark/reviews/round5_2026_12_06/a5_discrimination.json
+b	rank_correlation	C3:scrl	0.1910	[0.1526, 0.2268]	manuscript_benchmark/reviews/round5_2026_12_06/a5_discrimination.json
+b	rank_correlation	C3:moscot	0.0932	[0.0513, 0.1457]	manuscript_benchmark/reviews/round5_2026_12_06/a5_discrimination.json
+b	rank_correlation	C3:wot	0.1221	[0.0796, 0.1728]	manuscript_benchmark/reviews/round5_2026_12_06/a5_discrimination.json
+b	rank_correlation	C3:prescient	0.2185	[0.1471, 0.2847]	manuscript_benchmark/reviews/round5_2026_12_06/a5_discrimination.json
+b	reference_rank_correlation	C3	0.2716	[0.2304, 0.3480]	manuscript_benchmark/reviews/round5_2026_12_06/a5_discrimination.json
+b	rank_correlation	C4:cellrank	0.5104	[0.4180, 0.5985]	manuscript_benchmark/reviews/round5_2026_12_06/a5_discrimination.json
+b	rank_correlation	C4:palantir	0.3165	[0.1839, 0.4395]	manuscript_benchmark/reviews/round5_2026_12_06/a5_discrimination.json
+b	rank_correlation	C4:pba	0.5735	[0.4898, 0.6500]	manuscript_benchmark/reviews/round5_2026_12_06/a5_discrimination.json
+b	rank_correlation	C4:fatecompass	-0.1399	[-0.2393, -0.0374]	manuscript_benchmark/reviews/round5_2026_12_06/a5_discrimination.json
+b	rank_correlation	C4:statot	0.6147	[0.5349, 0.6882]	manuscript_benchmark/reviews/round5_2026_12_06/a5_discrimination.json
+b	rank_correlation	C4:stemnet	0.6048	[0.5170, 0.6804]	manuscript_benchmark/reviews/round5_2026_12_06/a5_discrimination.json
+b	rank_correlation	C4:slingshot	0.0000	[0.0000, 0.0000]	manuscript_benchmark/reviews/round5_2026_12_06/a5_discrimination.json
+b	rank_correlation	C4:scrl	0.4446	[0.3394, 0.5425]	manuscript_benchmark/reviews/round5_2026_12_06/a5_discrimination.json
+b	rank_correlation	C4:moscot	0.5051	[0.4155, 0.5868]	manuscript_benchmark/reviews/round5_2026_12_06/a5_discrimination.json
+b	rank_correlation	C4:wot	0.5991	[0.5122, 0.6756]	manuscript_benchmark/reviews/round5_2026_12_06/a5_discrimination.json
+b	rank_correlation	C4:prescient	0.5013	[0.4161, 0.5848]	manuscript_benchmark/reviews/round5_2026_12_06/a5_discrimination.json
+b	reference_rank_correlation	C4	0.6236	[0.5485, 0.6934]	manuscript_benchmark/reviews/round5_2026_12_06/a5_discrimination.json
+b	rank_correlation	C5:cellrank	0.0178	[-0.0114, 0.0456]	manuscript_benchmark/reviews/round5_2026_12_06/a5_discrimination.json
+b	rank_correlation	C5:pba	-0.0094	[-0.0397, 0.0221]	manuscript_benchmark/reviews/round5_2026_12_06/a5_discrimination.json
+b	rank_correlation	C5:statot	0.1708	[0.1411, 0.2000]	manuscript_benchmark/reviews/round5_2026_12_06/a5_discrimination.json
+b	rank_correlation	C5:stemnet	0.1350	[0.1141, 0.1569]	manuscript_benchmark/reviews/round5_2026_12_06/a5_discrimination.json
+b	rank_correlation	C5:scrl	0.0000	[0.0000, 0.0000]	manuscript_benchmark/reviews/round5_2026_12_06/a5_discrimination.json
+b	rank_correlation	C5:moscot	0.0712	[0.0441, 0.0985]	manuscript_benchmark/reviews/round5_2026_12_06/a5_discrimination.json
+b	rank_correlation	C5:wot	0.2013	[0.1711, 0.2305]	manuscript_benchmark/reviews/round5_2026_12_06/a5_discrimination.json
+b	rank_correlation	C5:prescient	0.0020	[-0.0210, 0.0264]	manuscript_benchmark/reviews/round5_2026_12_06/a5_discrimination.json
+b	reference_rank_correlation	C5	0.3134	[0.2865, 0.3391]	manuscript_benchmark/reviews/round5_2026_12_06/a5_discrimination.json
+b	rank_correlation	C8:cellrank	0.6236	[0.5190, 0.7110]	manuscript_benchmark/reviews/round5_2026_12_06/a5_discrimination.json
+b	rank_correlation	C8:palantir	0.4468	[0.3535, 0.5252]	manuscript_benchmark/reviews/round5_2026_12_06/a5_discrimination.json
+b	rank_correlation	C8:pba	0.6231	[0.5143, 0.7165]	manuscript_benchmark/reviews/round5_2026_12_06/a5_discrimination.json
+b	rank_correlation	C8:fatecompass	0.0029	[-0.1932, 0.1781]	manuscript_benchmark/reviews/round5_2026_12_06/a5_discrimination.json
+b	rank_correlation	C8:statot	0.6754	[0.5842, 0.7505]	manuscript_benchmark/reviews/round5_2026_12_06/a5_discrimination.json
+b	rank_correlation	C8:stemnet	0.6084	[0.5071, 0.6912]	manuscript_benchmark/reviews/round5_2026_12_06/a5_discrimination.json
+b	rank_correlation	C8:slingshot	0.0000	[0.0000, 0.0000]	manuscript_benchmark/reviews/round5_2026_12_06/a5_discrimination.json
+b	rank_correlation	C8:scrl	0.5439	[0.4508, 0.6214]	manuscript_benchmark/reviews/round5_2026_12_06/a5_discrimination.json
+b	rank_correlation	C8:moscot	0.3512	[0.2077, 0.4844]	manuscript_benchmark/reviews/round5_2026_12_06/a5_discrimination.json
+b	rank_correlation	C8:wot	0.5940	[0.4819, 0.6849]	manuscript_benchmark/reviews/round5_2026_12_06/a5_discrimination.json
+b	rank_correlation	C8:prescient	0.4284	[0.2943, 0.5627]	manuscript_benchmark/reviews/round5_2026_12_06/a5_discrimination.json
+b	reference_rank_correlation	C8	0.6290	[0.5088, 0.7240]	manuscript_benchmark/reviews/round5_2026_12_06/a5_discrimination.json
+c	transfer	C2->C3	beat abundance 0/11	beat raw 11; median gain -0.00273; fitted in target 2	results/benchmark/beside/calibration_transfer/calibration_transfer.json
+c	transfer	C2->C8	beat abundance 3/11	beat raw 7; median gain 0.00000; fitted in target 4	results/benchmark/beside/calibration_transfer/calibration_transfer.json
+c	transfer	C2->C4	beat abundance 5/11	beat raw 8; median gain 0.01648; fitted in target 7	results/benchmark/beside/calibration_transfer/calibration_transfer.json
+c	transfer	C2->C5	beat abundance 2/8	beat raw 6; median gain -0.02941; fitted in target 2	results/benchmark/beside/calibration_transfer/calibration_transfer.json
+c	transfer	C3->C2	beat abundance 8/11	beat raw 7; median gain 0.02770; fitted in target 8	results/benchmark/beside/calibration_transfer/calibration_transfer.json
+c	transfer	C3->C8	beat abundance 3/11	beat raw 7; median gain 0.00141; fitted in target 4	results/benchmark/beside/calibration_transfer/calibration_transfer.json
+c	transfer	C3->C4	beat abundance 6/11	beat raw 7; median gain 0.01383; fitted in target 7	results/benchmark/beside/calibration_transfer/calibration_transfer.json
+c	transfer	C3->C5	beat abundance 2/8	beat raw 6; median gain -0.00398; fitted in target 2	results/benchmark/beside/calibration_transfer/calibration_transfer.json
+c	transfer	C8->C2	beat abundance 8/11	beat raw 7; median gain 0.01777; fitted in target 8	results/benchmark/beside/calibration_transfer/calibration_transfer.json
+c	transfer	C8->C3	beat abundance 2/11	beat raw 9; median gain 0.00181; fitted in target 2	results/benchmark/beside/calibration_transfer/calibration_transfer.json
+c	transfer	C8->C4	beat abundance 5/11	beat raw 8; median gain 0.00964; fitted in target 7	results/benchmark/beside/calibration_transfer/calibration_transfer.json
+c	transfer	C8->C5	beat abundance 2/8	beat raw 6; median gain -0.00180; fitted in target 2	results/benchmark/beside/calibration_transfer/calibration_transfer.json
+d	moscot_horizon	C2	-0.7879->-0.7480	gain 0.0399 [0.0053, 0.0743]; clones 457	results/benchmark/beside/round2/horizons/C2.json
+d	moscot_horizon	C4	-0.6180->-0.5206	gain 0.0974 [0.0309, 0.1748]; clones 171	results/benchmark/beside/round2/horizons/C4.json
+d	moscot_horizon	C8	-0.8288->-0.8263	gain 0.0025 [-0.0237, 0.0283]; clones 49	results/benchmark/beside/round2/horizons/C8.json

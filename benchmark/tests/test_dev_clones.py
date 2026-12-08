@@ -28,7 +28,7 @@ import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
-MAIN = '/home/zeyufu/Desktop/labs/active/scrl2-paper'           # the data (a worktree has none)
+MAIN = '.'           # the data (a worktree has none)
 sys.path.insert(0, os.path.join(ROOT, 'benchmark', 'stageb', 'include'))
 sys.path.insert(0, os.path.join(ROOT, 'benchmark', 'confirm'))
 import dev_clones as DC  # noqa: E402

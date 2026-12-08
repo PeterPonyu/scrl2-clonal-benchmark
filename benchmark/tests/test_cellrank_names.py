@@ -30,7 +30,7 @@ import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TREE = os.path.abspath(os.path.join(HERE, '..', '..'))            # the tree under test (the two runners)
-MAIN = '/home/zeyufu/Desktop/labs/active/scrl2-paper'               # the environments
+MAIN = '.'               # the environments
 PY = os.path.join(MAIN, 'env', 'bench-main', 'bin', 'python')
 RUNNERS = {'matched': 'benchmark/stageb/include/cellrank/run.py', 'native': 'benchmark/stagec/native/cellrank/run.py'}
 COMMA = ['Granule cells', 'Granule cells, Glut+', 'Hyp', 'Hyp, Gaba+']

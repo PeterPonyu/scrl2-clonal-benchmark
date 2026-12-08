@@ -1,38 +1,25 @@
-# Supplement to the scRL2 clonal benchmark
+# Supplementary Material
 
-## Supplementary Note 1. Prespecified protocol and deviations
+## Supplementary Note 1. Protocol and deviations
 
-All confirmation rules were locked before confirmation scoring on 26 November. The protocol fixes cohort inclusion, the 25% reserved clone split, shared 12,000-cell inputs, noise-corrected Brier skill, simulator checks, and Holm adjustment across the three formal claims. Two minor implementation deviations left all hypotheses, rules, and primary cohorts unchanged; full records live in `Protocol/` inside `scRL2-source-tables.zip`.
+The protocol (`Protocol/PROTOCOL.md` in `scRL2-source-tables.zip`) was fixed on two development datasets before any confirmation dataset was scored. It fixes cohort eligibility, the reserved quarter of clones, the shared 12,000-cell inputs, the noise-corrected Brier skill, the simulator checks and one Holm procedure over the three claims. Eight deviations from its rules were decided before the values they affect existed (`Protocol/DEVIATIONS.md`); only deviation 7 changed a scored estimate.
 
-## Supplementary Note 2. Post hoc and sensitivity analyses
+| No. | Protocol section | Change | Effect on results |
+|---|---|---|---|
+| 1 | 8.3 | Runs identified after the initial compute batch were completed in a further batch under the same resource caps | None |
+| 2 | 2.5 | Files whose stored values the storage rule did not foresee were classified from their values before any run | Inputs of C5, C8 (one logarithm) and B1 (one total) |
+| 3 | 2.8, 3.2 | Time-tier methods received the simulator's samples as time points (LineageSim: depths 0–6 early, 7–17 later) | Time-tier runs on LineageSim; no claim verdict |
+| 4 | 8.3 | Perturbed runs could precede the default run; if the default failed they were set aside unread | None |
+| 5 | 2.2, 6 | The time tier ran on tier-2 data only where sampling times exist (lung) | No time-tier runs on T1, T2, T5 |
+| 6 | 6.3 | The mixing-ratio comparison was redefined for C1, whose scored cells come from one starting population | Mixing ratio on C1 only |
+| 7 | 3.7, 5.4 | An output row that is zero for every fate counts as no estimate | Palantir has no estimate on C5 (900 of 900 rows zero), which removed it from the common-eight panel |
+| 8 | 6.3 | A cell whose baseline share lies outside [0, 1] has no reference in the depletion response index | Such cells are not covered in that index |
 
-All post hoc evaluations—the common-eight summary, clone-mean constant, equal-training LineageOT comparison, forecast horizons, matched larger snapshots, rank bounds, clone-held-out calibration, and 2-D PCA/20-draw embedding checks—used analysed clones or simulations outside the reserved quarter. They are descriptive sensitivities and do not alter the locked claim tests.
-
-## Supplementary figures
-
-| Figure | Scope | Provenance file (in archive) |
-|---|---|---|
-| S1 | Per-method 95% intervals at 12,000 cells, matched-versus-native preprocessing, and clone-depth sensitivity (≥2 vs ≥5 descendants). | `manuscript_benchmark/figures/FigS1_accuracy_sensitivities.provenance.tsv` |
-| S2 | Scaled probability changes across all eight perturbations, eleven cohorts, and evaluable methods. | `manuscript_benchmark/figures/FigS2_perturbation_heatmaps.provenance.tsv` |
-| S3 | Commitment-timing simulation seeds (D and E) and cytokine paired-medium response slopes and coverage. | `manuscript_benchmark/figures/FigS3_commitment_cytokine_detail.provenance.tsv` |
-
-Complete vector SVGs for Figures 1–6 and S1–S3 are bundled in the self-contained HTML viewer `scRL2-figures.html` (GitHub and Zenodo code archive).
-
-### Figure S1. Per-method 95% intervals at 12,000 cells, matched-versus-native preprocessing, and clone-depth sensitivity (≥2 vs ≥5 descendants).
-
-![Figure S1](figures/FigS1_accuracy_sensitivities.png)
-
-### Figure S2. Scaled probability changes across all eight perturbations, eleven cohorts, and evaluable methods.
-
-![Figure S2](figures/FigS2_perturbation_heatmaps.png)
-
-### Figure S3. Commitment-timing simulation seeds (D and E) and cytokine paired-medium response slopes and coverage.
-
-![Figure S3](figures/FigS3_commitment_cytokine_detail.png)
+Scoring details. A sampling stratum with one cell takes the clone's pooled correction (main text, Scores); this applied to 758 of the 933 scored cells on cytokine, 300 of 668 on iEP, 60 of 395 on LSK, 25 of 81 on cord blood and none on CREST. Of the 52 runs scored on the eligible cohorts, five had rows whose sums departed from one by more than 10⁻⁶ (sums 0.983 to 1.000; Palantir on cytokine and LSK, CellRank on LSK, iEP and cord blood) and none had an entry below −10⁻⁶.
 
 ## Supplementary Table S1. Candidate tools excluded before scoring
 
-Twelve public methods failed the fixed installation or resource screen prior to confirmation scoring (`S1/results/benchmark/confirm/tables/T14.tsv`). Included tools appear in main Table 2.
+Candidates that failed the installation or resource screen on the smallest development dataset, or that the inclusion rule excluded on paper, with the recorded reason (`T14.tsv`). VIA was run post hoc in an environment with scipy 1.12 (Supplementary Fig. S5c). CoSpar was run post hoc without clonal labels, and trained on the reference's clones (Supplementary Note 2).
 
 | Tool | Stage stopped | Recorded reason |
 | --- | --- | --- |
@@ -44,136 +31,82 @@ Twelve public methods failed the fixed installation or resource screen prior to 
 | scDiffEq 1.1.5 | run, at the 30-minute cap | over 30 minutes |
 | CoSpar 0.6.0 as a reference | run, at the 30-minute cap (install attempt 2) | over 30 minutes |
 | LIFT | not installed | no release or declared requirements |
-| MuTrans and STT | Assessed on paper and excluded by the inclusion rule | membership of attractors, not fates |
-| GPfates | Assessed on paper and excluded by the inclusion rule | assignment to pseudotime trends, not fates; unmaintained dependencies |
-| TIGON, MIOFlow, TrajectoryNet and scNODE | Assessed on paper and excluded by the inclusion rule | deterministic: each cell gets one end, not shares |
-| DestinyNet and Deep Lineage | assessed as references and not installed | which use clone labels, were assessed as references and not installed (reasons in the entrant table) |
+| MuTrans and STT | assessed on paper; excluded by the inclusion rule | membership of attractors, not fates |
+| GPfates | assessed on paper; excluded by the inclusion rule | assignment to pseudotime trends, not fates; unmaintained dependencies |
+| TIGON, MIOFlow, TrajectoryNet and scNODE | assessed on paper; excluded by the inclusion rule | deterministic: each cell gets one end, not shares |
+| DestinyNet and Deep Lineage | assessed as clone-trained references; not installed | use clone labels |
 
-## Supplementary Table S2. Cohort median skill across method panels and larger snapshots
+## Supplementary Note 2. Post hoc analyses
 
-Panel medians compare Common-8, All-available, and ≥90%-coverage sets at 12,000 cells (2,000 paired clone resamples). Full four-arm per-method tables (`T1.tsv`–`T4.tsv`, `T11.tsv`) and per-method size rows (`S-sizes.tsv`) are archived in `scRL2-source-tables.zip` on Figshare and plotted in main Figs 2–3.
+These analyses were specified after confirmation results were known, except LineageOT, which the protocol specified but which ran only after the first reading. They use analysed clones or simulations, never the reserved quarter, and stay outside the Holm procedure.
 
-| Cohort (12k cap) | Common-8 median [95% CI] | All available: median [95% CI] | ≥90% cov.: median |
-| --- | --- | --- | --- |
-| Cytokine (C2) | +0.014 [−0.055, +0.078] | 11: −0.086 [−0.126, −0.014] | 10: −0.041 |
-| CellTag LSK (C3) | −0.475 [−0.741, −0.266] | 11: −0.557 [−0.976, −0.331] | 10: −0.547 |
-| CellTag iEP (C4) | −0.266 [−0.418, −0.078] | 11: −0.115 [−0.298, −0.032] | 10: −0.088 |
-| CREST (C5) | −1.107 [−1.298, −0.967] | 8: −1.107 [−1.298, −0.967] | 7: −0.479 |
-| Cord blood (C8) | −0.488 [−0.605, −0.236] | 11: −0.306 [−0.471, −0.204] | 10: −0.296 |
+- Accuracy: the common-eight and ≥90%-coverage panels; the clone-mean constant; LineageOT and an equal-training nearest-neighbour model on a development half of the clones; outcomes rebuilt from descendants outside the input snapshot (Fig. 2b–c); moscot's forecast horizon (Supplementary Fig. S2d). Dropping any single available method kept every cohort median negative, and placing the three missing CREST methods at extreme ranks bounded CREST's 11-method median between −1.986 and −0.409. With CellRank's documented CytoTRACE kernel in place of its pseudotime kernel the cytokine all-available median would be +0.004 (Supplementary Fig. S5).
+- Clonal output as the target: the same 52 runs scored, without the noise correction, against three further truths built from each clone's later counts n over the fates, each normalised over the fates: log(1 + n), fate presence 1[n ≥ 1], and n divided by each fate's mean count among the clones that reached it. Under every truth the common-eight median stayed below zero with an interval below zero on LSK, iEP, CREST and cord blood (cytokine −0.014 to +0.008, intervals spanning zero) and the all-available median was negative in all five cohorts; 10, 7 and 9 of 52 runs had intervals above zero (11 for the composition scored the same way) and 6 beat the cross-fitted constant on each truth. 40 of the 52 runs ranked clones by whether they reached each fate above chance (macro AUROC interval above 0.5).
+- Size and draw: matched larger snapshots up to 65,075 cells and rank bounds of the eight-method median (Fig. 3a–b). From 12,000 to 49,116 cells on cytokine, CellRank gained 0.11 and STEMNET lost 0.14. At CREST's full size (47,893 cells) CellRank lost 2.69 while scRL gained 1.72. On full cord blood (24,885 cells) PBA lost 0.80 and Palantir 0.16 while scRL gained 0.39 and moscot 0.38, with other methods within 0.13. On full cytokine (65,075 cells) Palantir gained 0.54 but stayed below abundance (−0.14) after excluding the quarter of its mass assigned to two fates present only at full size. PRESCIENT rose there from −0.316 to −0.131 (gain 0.185; 95% interval 0.104 to 0.267). The cap keeps every scored cell, which raised the scored cells' share of their time point from 0.059 to 0.267 on cytokine, from 0.077 to 0.294 on LSK, from 0.007 to 0.114 on iEP, from 0.066 to 0.230 on CREST and from 0.012 to 0.025 on cord blood (2.0- to 17.5-fold), the early time point's share of all cells 1.02- to 1.34-fold, and end-population shares by at most 0.024. In the full-size snapshots, which keep every cell, moscot, Waddington-OT and PRESCIENT gained (interval above zero) in 4 of 9 comparisons and lost in 1, against 4 and 6 of 17 for the snapshot methods; over all six larger snapshots, 6 and 3 of 18, against 10 and 11 of 33. Full cytokine ran PBA, StationaryOT, Slingshot, moscot and Waddington-OT, and full cord blood PBA and StationaryOT, on the server (`run_status.json` in folder `S13/`), where PBA on full cytokine stopped at its 20,952 s limit (peak 157.1 GiB) and Slingshot at 30 minutes. Four further 12,000-cell snapshots redrew the unscored background with the same scored cells, clones and fates (Supplementary Fig. S1a, d–e); run again on the server, the analysed draw reproduced its skill within 0.01 in 38 of 51 method–cohort pairs (largest change +0.28, scRL on cord blood), and CellRank on CREST gave no estimate in that run. Of the other 13 pairs, 10 moved with the server's slightly different principal components, which changed a few neighbour edges, and 3 with PRESCIENT's own random draws.
+- Longer limits: runs stopped at 30 minutes were repeated with an 8-hour limit, and runs of PBA and StationaryOT stopped at 32 GiB with a 200-GiB cap, mostly on the server beside other runs (Figs 2a, 3a–b, 6a–b; Supplementary Fig. S1). Slingshot finished on CREST at 12,000 cells (−0.146 [−0.192, −0.104]) and in all five larger snapshots of cytokine, LSK, iEP and CREST, and stopped at 8 hours on scGESTALT; STEMNET finished on scGESTALT (−2.159) and on LSK at 49,116 cells (−0.188); StationaryOT finished on all six snapshots of about 49,000 cells in 6–35 minutes with peaks of 86–90 GiB (cytokine +0.101, LSK −0.551, iEP +0.129, CREST +0.016). PBA's pseudo-inverse step stopped with a segmentation fault in all six snapshots of 47,893 to 65,075 cells (peaks 86–158 GiB). CellRank's absorption stayed undefined on scGESTALT and TREX, where states unreachable from the end populations leave I − Q singular and four iterative solvers failed.
+- Larger snapshots with these runs (Fig. 3a–b): Slingshot gave the scored cells the same shares at both sizes on LSK, iEP and CREST, and an iEP snapshot of 49,116 cells gave estimates for ten of the 11 methods (PBA not run). With the post hoc runs added, the common-eight medians were cytokine at 49,116 cells +0.024 (7 of 8; bounds −0.031 to +0.050); LSK at 49,116 cells −0.551 (7 of 8; bounds −0.651 to −0.518); iEP at 49,116 cells −0.054 (7 of 8; bounds −0.102 to +0.038); CREST at 47,893 cells −1.673 (7 of 8; bounds −1.745 to −1.466).
+- Calibration and ranking: linear recalibration toward the training clones' mean composition over 21 fold assignments, with a control that replaces each covered prediction by the training fold's mean prediction (recalibration beat it in 40 of 52 pairs at seed 0 and 39 on all assignments; Fig. 3c); within-fate rank correlations of the 52 default runs with clonal composition, and skill after projecting each output onto the probability simplex (Supplementary Fig. S2b); a mixing weight toward abundance fitted on one cohort's clones and applied to another cohort (Supplementary Fig. S2c); and recalibration fitted on three quarters of the analysed clones and scored on the fourth, which beat the clone constant with an interval above zero in 14 of 52 pairs (7 after Holm adjustment). The fitted weight on the method's prediction had a median of 0.18 (quartiles 0.02 and 0.45) over the 260 fold fits at seed 0 and was 0 in 46 of them; on the held-out quarter its median was 0.19. A temperature-and-bias recalibration, q ∝ exp(β log p + b), fitted on the same folds (median β 0.48; below 1, which softens predictions, in 34 of 52 pairs) beat the constant in 40 pairs at seed 0 and in 36 on all 21 assignments (linear mix: 39 and 33), beat the linear mix in 39, and raised every cohort's median gain (cytokine 0.0533 to 0.0911, LSK 0.0034 to 0.0137, iEP 0.0473 to 0.0921, CREST 0.00002 to 0.0047, cord blood 0.0078 to 0.2304).
+- Embedding: graphs and pseudotime rebuilt on two principal components; 20 instead of 10 subsamples; ratios without spread scaling and after projecting outputs onto the probability simplex; equal weights for the six source studies (Supplementary Fig. S3b); and stability blocks on tier-2 datasets that the protocol did not schedule (Supplementary Fig. S3a). In 173 of the 688 runs that claim 1 reads some predictions lay off the probability simplex, by at most 0.034 in row sum except in four Palantir runs on iEP, one of which (on the two-dimensional UMAP) had row sums from 0.02 to 21.0 over all 516 scored cells. CellRank ran on the principal components but failed on the UMAP of iEP, CREST, cord blood and bone marrow, and PBA on that of CREST; the protocol leaves such a method out of the dataset's median, which makes the claim-1 test conservative.
+- Commitment timing: simulations with later cells sampled at one, four and eight times the calibrated depth, at calibrated and full early signal, in both generators (20 new seeds per setting, with equal numbers of scored clones across depths; the seven snapshot methods of claim 2). A criterion fixed beforehand for testing deeper sampling on real data (reference interval above zero in at least 16 of 20 seeds and at least 80% of readings readable) was met in no setting, so no real-data test was run (Supplementary Fig. S4c). In the stored timing simulation (240 members), the reference's earliest-third skill ranged from −0.20 to −0.01 by setting; the simulated cells' true fate probabilities scored −0.02 to +0.05 there and explained −9% to +4% of the variance of their clones' later composition, whereas that composition predicted the readout almost exactly (skill +0.84 to +1.11). The reference with noise-free neighbour labels (−0.22 to +0.01) and a ridge reference (−0.29 to +0.01) also lacked skill, and the sampling noise carried by the 15-neighbour average (0.006 to 0.011) was small beside that variance (0.22 to 0.30): a clone's later output was decided mostly after the early sample.
+- Propensity: LineageSim responses divided by the generative rather than the realised change (family P 6.0×10⁻¹¹, against 3.9×10⁻¹¹). STEMNET refitted with balanced class weights, each end population given equal total weight in its glmnet fits, had a mean absolute thinning response of 0.18 in Wright–Fisher and 0.12 in LineageSim (default 0.46 and 0.64) and a mean propensity response of 0.43 and 0.67 (default 0.69 and 1.23): steady in both generators but responsive in LineageSim only, with an absolute thinning response above 0.2 on 14 and 9 of the 45 seeds.
+- Growth rates, CellRank kernels and VIA (Supplementary Fig. S5): growth rates from proliferation and apoptosis gene scores entered moscot, Waddington-OT and PRESCIENT, and CellRank's real-time kernel ran on moscot's couplings, balanced and with growth. CellRank's CytoTRACE kernel ran by its documented path, on expression imputed with CellMapper 0.3.0 from the shared principal components, in a copy of the CellRank environment with that one package added; two proxies without CellMapper ran as exploratory settings. Its velocity kernel needs spliced and unspliced counts, which no clonal cohort stores. No growth-informed or real-time setting gave an interval above zero where the default's was not. The documented CytoTRACE kernel did, on cytokine (+0.092, interval +0.035 to +0.147) and iEP (+0.303, interval +0.184 to +0.415), and exploratory settings did (both CytoTRACE proxies on cytokine and iEP and the real-time kernel with unbalanced growth on iEP and cord blood); with the documented CytoTRACE kernel in CellRank's place the cytokine all-available median would move from −0.086 to +0.004. VIA 0.2.4 with 15 neighbours, as in the shared graph, scored cytokine −0.821, iEP +0.198, cord blood −1.394 and gave no estimate on LSK and CREST, where two end populations shared a VIA cluster (CREST also with its default 30 neighbours).
+- CoSpar: CoSpar 0.6.0 without clonal labels, its state-only map from every earlier day to the last, with fate probabilities summed over each end population and renormalised, scored cytokine +0.147 [+0.069, +0.222], LSK −0.760 [−1.206, −0.442], iEP −0.708 [−0.944, −0.471], CREST −0.414 [−0.518, −0.326] and cord blood −0.021 [−0.323, +0.277]. It was above abundance on cytokine only and below the reference trained on clones in every cohort, and ranked second on cytokine of the 12 methods with an estimate (CoSpar included), eighth on LSK, eleventh on iEP, fourth of 9 on CREST and fifth on cord blood. With CoSpar's default read-out, which first normalises each fate over the earlier cells, it was above abundance in no cohort (cytokine −0.377 [−0.478, −0.286]). Trained on the reference's training clones in its five folds and read on the held-out clones, CoSpar scored cytokine +0.056, LSK +0.180, iEP +0.155, CREST +0.277 and cord blood +0.568 (intervals above zero except on cytokine), against the reference's +0.377, +0.159, +0.569, +0.274 and +0.735; the paired interval lay below zero on cytokine, iEP and cord blood and spanned zero on LSK and CREST.
 
-Dropping any single available method kept every cohort median negative; placing the three missing CREST methods at extreme ranks bounded CREST’s 11-method median between −1.986 and −0.409.
+## Supplementary figures
 
-| Larger snapshot | Cells | Paired | Cap median | Larger median | Eight-method rank bounds | 95% UL on UB |
-| --- | --- | --- | --- | --- | --- | --- |
-| Cytokine (C2) | 49,116 | 6/8 | −0.031 | −0.031 | −0.102 to +0.050 | +0.102 |
-| Cytokine (C2) | 65,075 | 4/8 | −0.031 | −0.002 | Unbounded | — |
-| CellTag LSK (C3) | 49,116 | 5/8 | −0.557 | −0.751 | −1.796 to −0.387 | −0.231 |
-| CREST (C5) | 47,893 | 6/8 | −1.860 | −1.745 | −2.055 to −1.466 | −1.322 |
-| Cord blood (C8) | 24,885 | 6/8 | −0.719 | −0.539 | −0.892 to −0.363 | −0.147 |
+### Figure S1. Accuracy sensitivities. (a) Skill of each method with 95% clone-bootstrap intervals at 12,000 cells and in four snapshots that redraw the unscored background (open dots; triangles mark values beyond the axis); diamonds, post hoc runs with an 8-hour limit; crosses, no estimate. (b) Matched-input against native-preprocessing skill. (c) Skill with at least two against at least five later cells per clone. (d) Common-eight and all-available medians in the analysed draw (open) and the four redrawn snapshots (filled); bars give rank bounds where a draw lacks panel methods; small diamonds, CREST's nine-method median with the post hoc runs. (e) Standard deviation of each method's skill over five server draws divided by its clone-bootstrap standard error in draw 0; digits mark the cohorts (C2–C8).
 
-Rank bounds place all missing common-8 methods worst then best; the last column gives the one-sided 95% clone-bootstrap upper limit on the best-case bound (2,000 draws). CellTag iEP has no larger matched snapshot.
+![Figure S1](figures/FigS1_accuracy_sensitivities.png)
 
-## Supplementary Table S3. Claim verdicts and study-level embedding sensitivity
+### Figure S2. Settings, rank correlation, recalibration carried between cohorts and moscot's forecast horizon. (a) Best minus worst skill over each method's settings grid on cytokine, LSK and CREST; no est., no setting gave a skill. (b) Clone-weighted Spearman correlation of predicted with clonal shares within each fate, averaged over fates, for each method (filled, 95% interval above zero) and the cross-fitted reference (squares with 95% intervals; 2,000 clone resamples). (c) A weight toward abundance fitted on the source cohort's clones and applied unchanged to the same method in the target cohort: methods that beat the target's abundance with a 95% interval above zero, of those evaluated, and in brackets the count with the weight fitted on the target's own clones; colour, median gain over abundance. (d) moscot's skill with forecasts pooled over the later sampling times and to the last time alone, on the clones scored both ways, with the gain and its 95% clone-bootstrap interval.
 
-Across the three Holm-adjusted protocol claims: (1) 90% subsampling increased scaled change 2.8-fold on 2-D UMAP versus 50 PCs (mean L = 1.04, 95% CI 0.77–1.30; Holm P = 1.2×10⁻⁴); (2) commitment timing was unresolved because the early clone reference failed the simulation check (7/30 usable seeds); (3) 0 of 6 snapshot methods satisfied both simulator criteria (Holm P = 1.2×10⁻⁴). Weighting the six studies equally gives fold change 2.87 (95% t interval 2.11–3.90, df = 5).
+![Figure S2](figures/FigS2_settings_ranking_transfer.png)
 
-| Study source | Mean log ratio (L) | Fold change (exp L) | Fold change without study |
-| --- | --- | --- | --- |
-| Weinreb (C2) | 0.603 | 1.83 | 3.14 |
-| Jindal (C3, C4) | 0.930 | 2.54 | 2.94 |
-| Gao & Barile (C8) | 1.266 | 3.55 | 2.75 |
-| Setty (T1) | 0.921 | 2.51 | 2.95 |
-| Strunz (T4) | 1.416 | 4.12 | 2.67 |
-| Poscablo (T5) | 1.188 | 3.28 | 2.79 |
+### Figure S3. Perturbations and the embedding effect by study. (a) Scaled probability change for eight perturbations, eleven cohorts and the methods that enter claim 1's perturbations (colour, log scale; text, value; k, ×10³); hatched, no estimate; dotted, not applicable (no sampling times, deviation 5); framed, post hoc runs of tier-2 blocks that the protocol did not schedule. (b) Claim 1's fold change by source study (circles) and over the other five studies (diamonds); line and band, the six-study fold change and its two-sided 95% t interval.
 
-## Supplementary Table S4. Equal-training LineageOT comparator, forecast horizons, and output flags
+![Figure S3](figures/FigS3_perturbation_embedding.png)
 
-LineageOT and an equal-training 15-kNN model were fitted on identical development clones and evaluated on the remaining non-reserved test clones. Across all 12k-cap runs, 22 had row sums differing from one and four PBA runs contained negative values; FateCompass covered 6% of scored cells on cytokine.
+### Figure S4. Commitment timing and the cytokine example. (a, b) Timing statistics D and E on the simulation seeds where they are defined (bars, medians). (c) Skill of the clone-trained reference in the earliest third of pseudotime with later cells sampled at one, four and eight times the calibrated depth, at calibrated and full early signal (means of 20 seeds with 95% t-intervals). (d) Paired-medium response slopes in the cytokine cohort (dotted arrows, unbounded intervals). (e) Per-medium coverage of scored cells.
 
-| Cohort | Train clones | Test clones | LineageOT | Equal-train kNN | LineageOT − equal kNN [95% CI] | Cross-fit kNN |
-| --- | --- | --- | --- | --- | --- | --- |
-| Cytokine (C2) | 324 | 298 | +0.190 | +0.388 | −0.198 [−0.250, −0.148] | +0.390 |
-| CellTag LSK (C3) | 160 | 177 | −0.126 | +0.141 | −0.267 [−0.383, −0.166] | +0.175 |
-| CellTag iEP (C4) | 123 | 117 | −0.224 | +0.571 | −0.795 [−1.060, −0.534] | +0.561 |
-| CREST (C5) | 192 | 198 | +0.035 | +0.271 | −0.236 [−0.303, −0.170] | +0.254 |
-| Cord blood (C8) | 32 | 34 | −0.181 | +0.630 | −0.811 [−1.210, −0.344] | +0.786 |
+![Figure S4](figures/FigS4_commitment_cytokine_detail.png)
 
-| moscot horizon comparison | Paired clones | Pooled skill | Last-time skill | Gain [95% CI] |
-| --- | --- | --- | --- | --- |
-| Cytokine (C2) | 457 | −0.788 | −0.748 | +0.040 [+0.005, +0.074] |
-| CellTag iEP (C4) | 171 | −0.618 | −0.521 | +0.097 [+0.031, +0.175] |
-| Cord blood (C8) | 49 | −0.829 | −0.826 | +0.002 [−0.024, +0.028] |
+### Figure S5. Growth rates, CellRank kernels and VIA (post hoc, beside the panels). (a) moscot, Waddington-OT and PRESCIENT at their defaults (grey), with growth rates from proliferation and apoptosis gene scores (black) and a companion setting (open: unbalanced moscot; three growth iterations in Waddington-OT); rings, coverage below 50%. (b) CellRank's pseudotime kernel (default), its real-time kernel on moscot's couplings, balanced and with growth, and its CytoTRACE kernel by the documented path, on expression imputed with CellMapper (hexagons), all in black; and exploratory settings: the real-time kernel with unbalanced growth and two CytoTRACE-score proxies from neighbour-averaged and raw expression; asterisks, interval above zero where the default's was not. (c) VIA 0.2.4 with 15 neighbours, as in the shared graph (filled), and with its default 30 (open); bars, the all-available median at 12,000 cells; no est., two end populations shared a VIA cluster. Intervals: 95% clone bootstrap.
 
-## Supplementary Table S5. Worked cytokine example and clone-held-out calibration
+![Figure S5](figures/FigS5_growth_kernels_via.png)
 
-Each cytokine medium uses its own snapshot, abundance floor, and five-fold clone constant. Epo (47 clones) and SCF (33 clones) fell below the 50-clone minimum; full per-method values live in `S9/results/benchmark/beside/round2/cytokine/table.tsv`.
+## Supplementary Note 3. Absent values and source data
 
-| Medium | Cells / clones | Neu obs. -> CellRank (floor) | CellRank skill [95% CI] | Clone constant [95% CI] | Slope |
-| --- | --- | --- | --- | --- | --- |
-| full cocktail | 292 / 203 | 0.158 -> 0.155 (floor 0.174) | −0.214 [−0.327, −0.110] | +0.044 [+0.007, +0.087] | 0.603 |
-| G-csf | 211 / 142 | 0.540 -> 0.392 (floor 0.429) | +0.066 [−0.074, +0.204] | +0.031 [−0.008, +0.077] | 0.665 |
-| M-csf | 391 / 241 | 0.031 -> 0.305 (floor 0.101) | −2.426 [−3.548, −1.630] | +0.332 [+0.178, +0.545] | 0.223 |
+Figures and Table 1 show 122 positions without a value. Supplementary Table S2 counts them by cause, and `Provenance/absent_values.tsv` lists each figure position with the verdict and record behind it. Values from post hoc runs carry their own mark in the figures, stay outside every protocol count and are not counted as absent.
 
-Calibration mixes each method’s prediction linearly toward the training clones’ mean composition to minimise raw Brier error (`S11/reviews/round3_2026_12_02/calibration.json`). Overall, 50/52 pairs beat the uncalibrated prediction, 39/52 beat the clone constant (33 across all 21 fold assignments), 8 tied, and 5 worsened. Replacing covered forecasts with training-fold mean forecasts beat that control in 40/52 pairs (seed 0) and 39/52 on all assignments.
+## Supplementary Table S2. Absent values by cause
 
-| Cohort | Pairs | Beat raw | Beat constant | Tied | Median gain over constant | Beat on all 21 splits |
-| --- | --- | --- | --- | --- | --- | --- |
-| Cytokine (C2) | 11 | 11 | 10 | 1 | 0.05332 | 10 |
-| CellTag LSK (C3) | 11 | 11 | 9 | 2 | 0.00339 | 7 |
-| CellTag iEP (C4) | 11 | 11 | 8 | 2 | 0.04734 | 8 |
-| CREST (C5) | 8 | 8 | 5 | 2 | 0.00002 | 2 |
-| Cord blood (C8) | 11 | 9 | 7 | 1 | 0.00775 | 6 |
+Positions shown without a value in each figure panel and in Table 1. Time limits: 30 minutes, 5.8 hours for PBA on full cytokine, and 8 hours for Slingshot on scGESTALT in a post hoc run; no estimate covers all-zero or empty outputs, undefined statistics and outputs without a value at a position; not run, post hoc snapshot positions without a run.
 
-## Supplementary Table S6. Settings range, perturbation medians, and 12k resource summary
+| Cause | Fig. 2a | Fig. 3a | Fig. 6a–b | Fig. S1a | Fig. S2a | Fig. S3a | Fig. S5c | Table 1 | All |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Not applicable (no sampling times; no clones) | 15 | 0 | 0 | 0 | 0 | 12 | 0 | 20 | 47 |
+| Run failed | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 |
+| Time limit | 1 | 1 | 11 | 0 | 0 | 0 | 0 | 0 | 13 |
+| Memory limit (32 GiB) | 0 | 3 | 8 | 0 | 0 | 0 | 0 | 0 | 11 |
+| No estimate | 2 | 2 | 0 | 2 | 3 | 35 | 3 | 0 | 47 |
+| Not run | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| All causes | 21 | 7 | 19 | 2 | 3 | 47 | 3 | 20 | 122 |
 
-Isolated 12,000-cell median wall time (s) and max peak memory (GiB) come from `T13.tsv`; settings skill ranges come from `T10.tsv`; cohort perturbation medians come from `T5.tsv`.
+## Supplementary Table S3. Source-data archive index (`scRL2-source-tables.zip`)
 
-| Method | 12k runs | Time (s) | Max GiB | Settings skill range (C2/C3/C5) | Environment |
-| --- | --- | --- | --- | --- | --- |
-| CellRank | 18 | 11.4 | 3.11 | 0.262 / 0.298 / 0.231 | env/bench-main |
-| Palantir | 39 | 18.9 | 2.31 | 0.748 / 2.97 / — | env/bench-main |
-| PBA | 22 | 278.8 | 28.31 | 0.312 / 0.0128 / 0.294 | env/bench-pba |
-| FateCompass | 22 | 67.8 | 1.02 | 0.0708 / 0.446 / — | env/bench-fatecompass |
-| StationaryOT | 22 | 27.3 | 5.99 | 0.544 / 0.661 / 0.0191 | env/bench-statot |
-| STEMNET | 20 | 188.9 | 10.95 | 0.0983 / 0.134 / 0.426 | env/bench-r-conda/stemnet |
-| Slingshot | 9 | 242.8 | 1.01 | 0 / 0 / — | env/bench-r-conda/include |
-| scRL | 21 | 46.6 | 5.50 | 0.136 / 0.526 / 0 | env/bench-main |
-| moscot | 7 | 43.6 | 1.41 | 1.64 / 2.27 / 1.73 | env/bench-moscot |
-| Waddington-OT | 7 | 14.9 | 2.02 | 0.136 / 0.678 / 0.0494 | env/bench-wot |
-| PRESCIENT | 7 | 257.5 | 3.08 | 0.244 / 0.492 / 0.24 | env/bench-prescient |
+Folders of `scRL2-source-tables.zip` (embedded in this PDF and deposited on Figshare with `Supplementary_Source_Data.xlsx`, [doi:10.6084/m9.figshare.35203654](https://doi.org/10.6084/m9.figshare.35203654)); `CONTENTS.tsv` lists every file with its SHA-256 checksum.
 
-| Perturbation (all-method median) | C2 | C3 | C4 | C5 | C8 |
-| --- | --- | --- | --- | --- | --- |
-| UMAP seeds @umap2 | 0.278 | 0.243 | 3.65 | 2.19 | 0.513 |
-| keep 0.5 @pca | 0.37 | 0.427 | 0.597 | 0.794 | 0.53 |
-| keep 0.9 @pca | 0.274 | 0.205 | 0.266 | 0.451 | 0.44 |
-| keep 0.9 @umap2 | 0.446 | 0.575 | 0.822 | 2.61 | 1.57 |
-| keep 0.9 @umap3 | 0.562 | 0.482 | 1.28 | 2.11 | 0.854 |
-| method seeds | 0.321 | 0.0776 | 0.616 | 0.23 | 0.45 |
-| pseudotime_palantir | 0.994 | 0.731 | 0.764 | 18.7 | 0.857 |
-| root | 0.75 | 0.0576 | 0.734 | 1.69 | 1.7 |
-
-## Supplementary Table S7. Source-data archive index (`scRL2-source-tables.zip`)
-
-All raw multi-page tables, frozen protocol logs, and exact figure-panel values are archived inside `scRL2-source-tables.zip` (embedded in this PDF and deposited on Figshare with `Supplementary_Source_Data.xlsx` at [doi:10.6084/m9.figshare.35203654](https://doi.org/10.6084/m9.figshare.35203654)) alongside SHA-256 checksums in `CONTENTS.tsv`.
-
-| Archive folder | Contents archived for source verification | Corresponding figure or table |
+| Archive folder | Contents | Figure or table |
 | --- | --- | --- |
-| `S1/`, `S5/`, `S6/` | Excluded tool screen (`T14.tsv`), full settings grid (`T10.tsv`), per-run runtime/memory logs (`T13*.tsv`) | Table S1, Table S6, Fig. 6a–b |
-| `S2/` | Full 12-cohort × 11-method matched & native accuracy tables (`T1–T4.tsv`, `T11.tsv`) | Fig. 2a, Fig. S1a–c, Table S2 |
-| `S3/` | Full perturbation shifts by method and dataset (`T5.tsv`, `T5b.tsv`) | Fig. 4a–d, Fig. S2, Table S6 |
-| `S4/` | Per-draw embedding, timing & simulation claims (`T6–T9*.tsv`, `decision.json`) | Fig. 4c, Fig. 5a–d, Table S3 |
-| `S7/`, `S8/`, `S9/` | LineageOT, horizons, validity flags, 40+ matched-size rows (`S-sizes.tsv`), and full cytokine `table.tsv` | Fig. 3a–b, Fig. 6c–d, Tables S2–S5 |
-| `S10/`, `S11/` | Sensitivity panel medians (`median_sensitivity.json`), rank bounds (`size_medians.json`), 21-split `calibration.json` | Fig. 2b, Fig. 3b–c, Tables S2, S5 |
-| `Protocol/`, `Provenance/` | Locked `PROTOCOL.md`, `DEVIATIONS.md`, post hoc plans, and mark-level `*.provenance.tsv` for Figs 2–6 & S1–S3 | Note 1–2, Figs 2–6, S1–S3 |
+| `S1/`, `S5/`, `S6/` | Excluded tool screen (`T14.tsv`), full settings grid (`T10.tsv`), per-run runtime and memory logs with each method's environment (`T13*.tsv`) | Table S1, Fig. 6a–b, Fig. S2a |
+| `S2/` | Matched and native accuracy tables for 12 cohorts and 11 methods (`T1–T4.tsv`, `T11.tsv`) and per-cohort score records (`confirm/scores/*.json`) | Fig. 2, Fig. S1a–c |
+| `S3/` | Full perturbation shifts by method and dataset (`T5.tsv`, `T5b.tsv`) | Fig. 4a–d, Fig. S3a |
+| `S4/` | Per-draw embedding, timing and simulation claims (`T6–T9*.tsv`, `decision.json`), two-component and 20-subsample claim-1 scores, simulator references (`state_only.json`) | Figs 4–5, Fig. S3b |
+| `S7/`, `S8/`, `S9/` | LineageOT, horizons, validity flags, matched-size rows (`S-sizes.tsv`), the cytokine `table.tsv` and the two media's 12,000-cell inputs | Fig. 2c, Fig. 3a–b, Fig. 6c–d, Fig. S2d |
+| `S10/`, `S11/` | Sensitivity panel medians (`median_sensitivity.json`), rank bounds (`size_medians.json`), 21-split `calibration.json` | Fig. 2b, Fig. 3b–c |
+| `S12/` | Outside-snapshot outcomes, claim-1 raw and simplex-projected ratios, LineageSim generative denominators, rank discrimination and simplex projection of the default runs (`a1`–`a3`, `a5` JSON and scripts) | Fig. 2b, Figs S2b, S3b |
+| `S13/` | Redraw scores with the draw summary (`a6_redraws`), recalibration carried between cohorts, recalibration scored on a held-out quarter of the analysed clones, deeper-sampling simulations and their criterion, and the server records of the full-size runs | Fig. 3a–b, Fig. 6a–b, Figs S1a, d–e, S2c, S4c |
+| `Post_hoc/` | Runs with longer limits (8 hours; 200 GiB on the server), tier-2 stability blocks, CellRank's solvers, growth rates and kernels (CytoTRACE by its documented path included), VIA, CoSpar without clonal labels and trained on clones, STEMNET with balanced classes, and the scoring of fate presence, the cap's make-up, recalibration weights and claim 2's reference (`analysis.json` with the plan of each) | Figs 2a, 3a–b, 6a–b, S1a, d, S3a, S5; Note 2 |
+| `Protocol/`, `Provenance/` | Locked `PROTOCOL.md`, `DEVIATIONS.md`, post hoc plans, mark-level `*.provenance.tsv` for every figure and `absent_values.tsv` | Notes 1–3, all figures, Table S2 |
 
-## Reproduction
-
-Run the commands below from the repository root (`scrl2-clonal-benchmark`) to verify byte-identical reproduction of `SUPPLEMENT.md`, the review JSONs, and `scRL2-source-tables.zip`:
-
-```sh
-python3 manuscript_benchmark/verify_numbers.py
-python3 manuscript_benchmark/build_supplement.py > /tmp/scrl2-supplement.md && cmp manuscript_benchmark/SUPPLEMENT.md /tmp/scrl2-supplement.md
-python3 manuscript_benchmark/build_supplement.py --companion /tmp/scRL2-source-tables.zip
-python3 manuscript_benchmark/build_latex.py
-```
+The scripts that regenerate every table, figure and this supplement from the archived results are in the code archive (`manuscript_benchmark/`).

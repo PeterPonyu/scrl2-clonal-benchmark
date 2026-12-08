@@ -10,7 +10,7 @@
 #   tar: the cluster numbers of the two end populations.
 # Output: fb$probs (cells x targets, rows summing to 1) as shares.csv, and summary.json.
 t0 <- proc.time()[["elapsed"]]
-ROOT <- "/home/zeyufu/Desktop/labs/active/scrl2-paper"
+ROOT <- "."
 LIB <- file.path(ROOT, "env", "bench-r", "library", "include")
 OUT <- file.path(ROOT, "results", "benchmark", "stageb", "include", "fateid")
 dir.create(OUT, recursive = TRUE, showWarnings = FALSE)

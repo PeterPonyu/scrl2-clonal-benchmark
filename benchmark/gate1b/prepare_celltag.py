@@ -24,7 +24,7 @@ import scipy.sparse as sp
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
-SRC = '/home/zeyufu/Desktop/data/datasets/LineageTraced/celltag_reprogramming_cospar/CellTagging_adata_preprocessed.h5ad'
+SRC = '~/Desktop/data/datasets/LineageTraced/celltag_reprogramming_cospar/CellTagging_adata_preprocessed.h5ad'
 START = os.path.join(ROOT, 'results', 'matrix', 'celltag_start.json')
 OUT = os.path.join(ROOT, 'results', 'benchmark', 'gate1b', 'inputs', 'celltag')
 ENDS = ('Reprogrammed', 'Failed')

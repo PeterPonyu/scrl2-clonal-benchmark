@@ -21,8 +21,8 @@ import scipy.io
 import scipy.sparse as sp
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
-GEO = '/home/zeyufu/Desktop/data/datasets/LineageTraced/weinreb2020_invitro_metadata_geo'
-COSPAR = '/home/zeyufu/Desktop/data/datasets/LineageTraced/larry_invitro_cospar/LARRY_adata_preprocessed.h5ad'
+GEO = '~/Desktop/data/datasets/LineageTraced/weinreb2020_invitro_metadata_geo'
+COSPAR = '~/Desktop/data/datasets/LineageTraced/larry_invitro_cospar/LARRY_adata_preprocessed.h5ad'
 OUT = os.path.join(ROOT, 'results', 'benchmark', 'checks', 'merged_clones_count.json')
 
 

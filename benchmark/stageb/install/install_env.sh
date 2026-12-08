@@ -6,8 +6,8 @@
 # Log:   results/benchmark/stageb/install/<env>/install_attempt<attempt>.log
 # Locks: benchmark/stageb/install/<env>/conda-explicit.txt and pip-freeze.txt (written when the attempt succeeds)
 set -uo pipefail
-ROOT=/home/zeyufu/Desktop/labs/active/scrl2-paper
-CONDA=/home/zeyufu/miniconda3/bin/conda
+ROOT=.
+CONDA=~/miniconda3/bin/conda
 ENV=$1; ATT=$2
 P=$ROOT/env/bench-$ENV
 REC=$ROOT/benchmark/stageb/install/$ENV

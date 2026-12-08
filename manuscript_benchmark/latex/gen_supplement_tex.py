@@ -74,11 +74,17 @@ def tex_escape(text: str, allow_math: bool = True, for_toc: bool = False) -> str
                 sp = sp.replace("·", r"$\cdot$")
                 sp = sp.replace("×", r"$\times$")
                 sp = sp.replace("≥", r"$\ge$")
+                sp = sp.replace("ρ", r"$\rho$")
+                sp = sp.replace("α", r"$\alpha$")
+                sp = sp.replace("β", r"$\beta$")
+                sp = sp.replace("∝", r"$\propto$")
+                sp = sp.replace("∈", r"$\in$")
                 sp = sp.replace("≤", r"$\le$")
                 sp = sp.replace("−∞", r"$-\infty$")
                 sp = sp.replace("+∞", r"$+\infty$")
                 sp = sp.replace("∞", r"$\infty$")
                 sp = sp.replace("−", r"$-$")
+                sp = re.sub(r"10⁻([⁰¹²³⁴⁵⁶⁷⁸⁹]+)", lambda m: "$10^{-" + m.group(1).translate(str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹", "0123456789")) + "}$", sp)
                 sp = sp.replace("10⁻⁴", r"$10^{-4}$")
                 sp = sp.replace("10⁻¹²", r"$10^{-12}$")
                 sp = sp.replace("⁻", r"$^{-}$")
@@ -118,7 +124,8 @@ def parse_table(lines, idx):
     return headers, aligns, body, idx
 
 
-def emit_table(headers, aligns, body, wide: bool = False, col_spec_override: str | None = None) -> list[str]:
+def emit_table(headers, aligns, body, wide: bool = False, col_spec_override: str | None = None,
+               floating: bool = True) -> list[str]:
     ncols = len(headers)
     spec = col_spec_override or "".join("r" if a.strip().endswith(":") else "l" for a in aligns)
     header_tex = " & ".join(r"\textbf{" + fmt_cell(h) + "}" for h in headers) + r" \\"
@@ -128,7 +135,7 @@ def emit_table(headers, aligns, body, wide: bool = False, col_spec_override: str
     font = r"\scriptsize" if wide else r"\footnotesize"
     sep = "2.5pt" if (wide or ncols >= 7) else "4pt"
     out = [
-        r"\begin{table}[!htbp]",
+        r"\begin{table}[!htbp]" if floating else r"\par\smallskip{",
         r"\centering",
         font,
         rf"\setlength{{\tabcolsep}}{{{sep}}}",
@@ -139,7 +146,8 @@ def emit_table(headers, aligns, body, wide: bool = False, col_spec_override: str
     ]
     for r in body:
         out.append(" & ".join(fmt_cell(c) for c in r) + r" \\")
-    out.extend([r"\bottomrule", rf"\end{{{env}}}", r"\end{table}", r"\FloatBarrier", ""])
+    out.extend([r"\bottomrule", rf"\end{{{env}}}"])
+    out.extend([r"\end{table}", r"\FloatBarrier", ""] if floating else [r"\par}", ""])
     return out
 
 
@@ -149,12 +157,8 @@ def main():
     i = 0
     current_section = ""
     tbl_counter = 0
+    keep_open = False          # a supplementary table's caption and grid sit in one minipage, never split by a page
     figure_captions = {}
-    figure_files = {
-        "S1": "FigS1_accuracy_sensitivities.pdf",
-        "S2": "FigS2_perturbation_heatmaps.pdf",
-        "S3": "FigS3_commitment_cytokine_detail.pdf",
-    }
 
     while i < len(lines):
         line = lines[i].rstrip()
@@ -171,17 +175,20 @@ def main():
                 out.append(r"\section*{Supplementary Figures}")
                 out.append(r"\addcontentsline{toc}{section}{Supplementary Figures}")
                 i += 1
-                while i < len(lines) and not lines[i].strip().startswith("|"):
-                    i += 1
-                if i < len(lines) and lines[i].strip().startswith("|"):
-                    _, _, body, i = parse_table(lines, i)
+                j = i
+                while j < len(lines) and not lines[j].strip():
+                    j += 1
+                if j < len(lines) and lines[j].strip().startswith("|"):  # optional caption table
+                    _, _, body, i = parse_table(lines, j)
                     for r in body:
                         figure_captions[r[0].strip()] = r[1].strip()
                 continue
-            if title.startswith("Supplementary Table S1."):
-                out.append(r"\clearpage")
+            assert not keep_open, f"{current_section}: no table before the next heading"
             out.append(r"\section*{" + tex_escape(title, allow_math=False) + "}")
             out.append(r"\addcontentsline{toc}{section}{" + tex_escape(title, allow_math=False, for_toc=True) + "}")
+            if title.startswith("Supplementary Table"):
+                out.append(r"\noindent\begin{minipage}{\linewidth}")
+                keep_open = True
             i += 1
             continue
 
@@ -191,7 +198,12 @@ def main():
             if m:
                 fid = m.group(1)
                 cap_full = figure_captions.get(fid, m.group(2))
-                fig_pdf = figure_files[fid]
+                j = i + 1                       # the figure file comes from the image line under the heading
+                while j < len(lines) and not lines[j].strip():
+                    j += 1
+                img = re.match(r"^!\[[^\]]*\]\(figures/([^)]+)\.png\)$", lines[j].strip()) if j < len(lines) else None
+                assert img, f"Figure {fid}: no image line under its heading"
+                fig_pdf = img.group(1) + ".pdf"
                 out.append(r"\begin{figure}[!htbp]")
                 out.append(r"\centering")
                 out.append(r"\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{" + fig_pdf + "}")
@@ -224,43 +236,36 @@ def main():
             tbl_counter += 1
             wide = False
             override = None
-            if current_section.startswith("Supplementary Table S1."):
-                override = r">{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}X"
-            elif current_section.startswith("Supplementary Table S2."):
-                wide = True
-                if tbl_counter == 1:
-                    override = r">{\raggedright\arraybackslash}p{2.9cm}>{\raggedleft\arraybackslash}X>{\raggedleft\arraybackslash}p{4.3cm}>{\raggedleft\arraybackslash}p{2.8cm}"
-                else:
-                    override = r">{\raggedright\arraybackslash}p{2.6cm}rr>{\raggedleft\arraybackslash}p{1.65cm}>{\raggedleft\arraybackslash}p{1.75cm}>{\raggedleft\arraybackslash}X>{\raggedleft\arraybackslash}p{1.85cm}"
-            elif current_section.startswith("Supplementary Table S3."):
-                override = r">{\raggedright\arraybackslash}Xrrr"
-            elif current_section.startswith("Supplementary Table S4."):
-                wide = True
-                if tbl_counter == 1:
-                    override = r">{\raggedright\arraybackslash}p{2.6cm}rr>{\raggedleft\arraybackslash}p{1.5cm}>{\raggedleft\arraybackslash}p{1.8cm}>{\raggedleft\arraybackslash}X>{\raggedleft\arraybackslash}p{1.7cm}"
-                else:
-                    override = r">{\raggedright\arraybackslash}p{3.0cm}rrr>{\raggedleft\arraybackslash}X"
-            elif current_section.startswith("Supplementary Table S5."):
-                wide = True
-                if tbl_counter == 1:
-                    override = r">{\raggedright\arraybackslash}p{1.75cm}>{\raggedleft\arraybackslash}p{1.65cm}>{\raggedleft\arraybackslash}p{3.50cm}>{\raggedleft\arraybackslash}X>{\raggedleft\arraybackslash}X>{\raggedleft\arraybackslash}p{1.05cm}"
-                else:
-                    override = r">{\raggedright\arraybackslash}p{2.9cm}rrrrrr"
-            elif current_section.startswith("Supplementary Table S6."):
-                wide = True
-                if tbl_counter == 1:
-                    override = r">{\raggedright\arraybackslash}p{2.1cm}rrr>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}X"
-                else:
-                    override = r">{\raggedright\arraybackslash}Xrrrrr"
-            elif current_section.startswith("Supplementary Table S7."):
-                override = r">{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.6cm}"
+            # one grid per table; (wide, column spec) by the table's number
+            specs = {
+                "Supplementary Note 1.": (False, r"r>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{5.4cm}"),
+                "Supplementary Table S1.": (False, r">{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}X"),
+                "Supplementary Table S2.": (False, r">{\raggedright\arraybackslash}X" + "r" * 9),
+                "Supplementary Table S3.": (False, r">{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.6cm}"),
+            }
+            for key, (w, spec) in specs.items():
+                if current_section.startswith(key):
+                    assert tbl_counter == 1, f"{key} holds more than one table"
+                    wide, override = w, spec
+                    break
 
-            out.extend(emit_table(headers, aligns, body, wide=wide, col_spec_override=override))
+            out.extend(emit_table(headers, aligns, body, wide=wide, col_spec_override=override, floating=not keep_open))
+            if keep_open:
+                out.append(r"\end{minipage}\par\medskip")
+                keep_open = False
             continue
 
         if not line.strip():
             out.append("")
             i += 1
+            continue
+
+        if line.startswith("- "):
+            out.append(r"\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}")
+            while i < len(lines) and lines[i].startswith("- "):
+                out.append(r"\item " + tex_escape(lines[i][2:].strip(), allow_math=False))
+                i += 1
+            out.append(r"\end{itemize}")
             continue
 
         para = [line]

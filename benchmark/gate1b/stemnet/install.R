@@ -5,7 +5,7 @@
 #   PATH=env/bench-r-conda/stemnet/bin:$PATH Rscript benchmark/gate1b/stemnet/install.R <attempt>
 args <- commandArgs(trailingOnly = TRUE)
 attempt <- as.integer(args[1])
-ROOT <- "/home/zeyufu/Desktop/labs/active/scrl2-paper"
+ROOT <- "."
 LIB <- file.path(ROOT, "env", "bench-r", "library", "stemnet")
 SRC <- file.path(ROOT, "env", "bench-src", "stemnet", "src")
 DL <- Sys.getenv("GATE1B_RPKG_CACHE", file.path(tempdir(), "rpkgs"))

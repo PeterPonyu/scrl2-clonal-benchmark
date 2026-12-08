@@ -217,7 +217,7 @@ def itracer():
 # named there, its start and end populations. sampling_times: whether the record has sampling times for the time tier
 # (notes/benchmark/DEVIATIONS.md, deviation 5: lung's days as recorded; setty, pancreas and hemato have none, and their
 # day is a single value: pancreas its one recorded day, setty and hemato 0, hemato's ages and samples never a day).
-PUB = '/home/zeyufu/Desktop/data/datasets/DevelopmentDatasets/public'
+PUB = '~/Desktop/data/datasets/DevelopmentDatasets/public'
 
 
 def _tier2(short, day, label, start_states, end_states, order, sampling_times):

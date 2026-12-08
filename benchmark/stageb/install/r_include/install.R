@@ -3,7 +3,7 @@
 #   PATH=env/bench-r-conda/include/bin:$PATH Rscript benchmark/stageb/install/r_include/install.R <attempt>
 args <- commandArgs(trailingOnly = TRUE)
 attempt <- as.integer(args[1])
-ROOT <- "/home/zeyufu/Desktop/labs/active/scrl2-paper"
+ROOT <- "."
 LIB <- file.path(ROOT, "env", "bench-r", "library", "include")
 REC <- file.path(ROOT, "benchmark", "stageb", "install", "r_include")
 if (dir.exists(LIB) && length(list.files(LIB))) stop("library ", LIB, " is not empty: a new attempt builds a new library")

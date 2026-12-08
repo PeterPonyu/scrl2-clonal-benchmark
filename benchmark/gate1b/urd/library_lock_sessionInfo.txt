@@ -79,7 +79,7 @@ loaded via a namespace (and not attached):
 [105] lifecycle_1.0.5             MASS_7.3-66                
 
 R.home: /usr/lib/R
-libPaths: /home/zeyufu/Desktop/labs/active/scrl2-paper/env/bench-r/library/urd
+libPaths: env/bench-r/library/urd
 libPaths: /usr/lib/R/library
 libPaths: /usr/local/lib/R/site-library
 libPaths: /usr/lib/R/site-library

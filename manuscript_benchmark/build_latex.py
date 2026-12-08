@@ -34,8 +34,10 @@ FIGURE_STEMS = (
     "Fig5_propensity_timing",
     "Fig6_scalability_cytokine",
     "FigS1_accuracy_sensitivities",
-    "FigS2_perturbation_heatmaps",
-    "FigS3_commitment_cytokine_detail",
+    "FigS2_settings_ranking_transfer",
+    "FigS3_perturbation_embedding",
+    "FigS4_commitment_cytokine_detail",
+    "FigS5_growth_kernels_via",
 )
 
 
@@ -44,7 +46,8 @@ def sha256_bytes(data: bytes) -> str:
 
 
 def run_cmd(cmd: list[str], cwd: Path) -> subprocess.CompletedProcess[str]:
-    proc = subprocess.run(cmd, cwd=cwd, text=True, capture_output=True)
+    # LaTeX prints T1-encoded text (for example the e-acute of a name) as single bytes: decode leniently
+    proc = subprocess.run(cmd, cwd=cwd, text=True, capture_output=True, errors="replace")
     if proc.returncode != 0:
         sys.stderr.write(proc.stdout)
         sys.stderr.write(proc.stderr)
@@ -58,10 +61,29 @@ def verify_frozen_inputs() -> None:
     assert got == FROZEN_DECISION_SHA256, f"Frozen decision hash mismatch: {got}"
 
 
+def strip_page_groups(pdf: Path) -> None:
+    """Drop the page-level /Group of a figure PDF (Inkscape writes one). pdftex.def gives every included PDF page its own
+    transparency group, and pdfTeX also copies the page's, so the form XObject would carry /Group twice, which strict
+    PDF parsers report as a duplicate key."""
+    doc = fitz.open(pdf)
+    changed = False
+    for page in doc:
+        if doc.xref_get_key(page.xref, "Group")[0] != "null":
+            doc.xref_set_key(page.xref, "Group", "null")
+            changed = True
+    data = doc.tobytes(garbage=3, deflate=True) if changed else None
+    doc.close()
+    if data is not None:
+        pdf.write_bytes(data)
+
+
 def rebuild_and_sync_figures() -> None:
     py = str(MATRIX_PYTHON if MATRIX_PYTHON.exists() else Path(sys.executable))
     run_cmd([py, "-I", str(LATEX_DIR / "make_fig1_schematic.py")], cwd=LATEX_DIR)
+    for fig1 in (FIGURES_DIR / "Fig1_schematic.pdf", FIG_SRC_DIR / "Fig1_schematic.pdf"):
+        strip_page_groups(fig1)
     run_cmd([py, "-I", str(FIG_SRC_DIR / "make_figures.py")], cwd=FIG_SRC_DIR)
+    run_cmd([py, "-I", str(FIG_SRC_DIR / "make_supp_figures.py")], cwd=FIG_SRC_DIR)   # Figs S2, S5, register, bundle
 
     FIGURES_DIR.mkdir(parents=True, exist_ok=True)
     for stem in FIGURE_STEMS:
@@ -98,6 +120,12 @@ def verify_cross_references() -> None:
     for a, b in re.findall(r"Supplementary Notes~(\d+)--(\d+)", tex):
         cited_notes.update(str(k) for k in range(int(a), int(b) + 1))
 
+    first_cited = {}
+    for m in re.finditer(r"Supplementary Table~(S\d+)", tex):
+        first_cited.setdefault(m.group(1), m.start())
+    order = sorted(first_cited, key=first_cited.get)
+    assert order == sorted(order, key=lambda t: int(t[1:])), f"Supplementary tables not numbered by first citation: {order}"
+    assert set(order) == defined_tables, f"Supplementary tables cited only in a range: {defined_tables - set(order)}"
     assert cited_tables <= defined_tables, f"Undefined supp tables in main.tex: {cited_tables - defined_tables}"
     assert defined_tables <= cited_tables, f"Uncited supp tables: {defined_tables - cited_tables}"
     assert cited_figs <= defined_figs, f"Undefined supp figs in main.tex: {cited_figs - defined_figs}"
@@ -123,6 +151,9 @@ def build_and_verify_companion_zip(zip_path: Path) -> None:
 
     zip_path.parent.mkdir(parents=True, exist_ok=True)
     run_cmd([py, "-I", "manuscript_benchmark/build_supplement.py", "--companion", str(zip_path)], cwd=REPO_ROOT)
+    sys.path.insert(0, str(MANUSCRIPT_DIR))
+    import build_supplement as BS
+
     with zipfile.ZipFile(zip_path) as zf:
         bad = zf.testzip()
         assert bad is None, f"Corrupt member in {zip_path}: {bad}"
@@ -133,10 +164,19 @@ def build_and_verify_companion_zip(zip_path: Path) -> None:
         for row in rows:
             ap = row["archive_path"]
             data = zf.read(ap)
-            src = REPO_ROOT / ap.split("/", 1)[1]
-            assert data == src.read_bytes(), f"Byte mismatch for {ap}"
+            rel_posix = ap.split("/", 1)[1]
+            src = REPO_ROOT / rel_posix
+            raw = src.read_bytes()
+            expected = BS.archive_bytes(src)
+            assert data == expected, f"Byte mismatch for {ap}"
+            if BS.archive_is_frozen(rel_posix):
+                assert data == raw, f"Frozen archive member modified: {ap}"
+            else:
+                assert b"concurrent_job" not in data, f"Cross-paper string left in {ap}"
+                assert not re.search(rb"/home/[A-Za-z0-9_.-]+", data), f"Local path left in {ap}"
             assert int(row["bytes"]) == len(data)
             assert row["sha256"] == sha256_bytes(data)
+            assert row["source_sha256"] == ("" if data == raw else sha256_bytes(raw))
         frozen_tables = {p.name for p in (REPO_ROOT / "results/benchmark/confirm/tables").glob("*.tsv")}
         indexed_names = {Path(r["archive_path"]).name for r in rows}
         assert frozen_tables <= indexed_names, f"Missing frozen tables: {frozen_tables - indexed_names}"

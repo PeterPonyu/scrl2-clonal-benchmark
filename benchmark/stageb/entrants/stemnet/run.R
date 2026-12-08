@@ -22,7 +22,7 @@
 # - Run with --vanilla, as stage B runs its R runners (gate 1b ran without it; neither reads a site or user profile
 #   that sets anything this runner uses). The inputs-only check is named BENCH_INPUTS_ONLY (gate 1b: GATE1B_DRYRUN).
 t0 <- proc.time()[["elapsed"]]
-ROOT <- "/home/zeyufu/Desktop/labs/active/scrl2-paper"
+ROOT <- "."
 LIB <- file.path(ROOT, "env", "bench-r", "library", "stemnet")
 OUT <- Sys.getenv("BENCH_OUT_DIR", file.path(ROOT, "results", "benchmark", "stageb", "include", "stemnet"))
 dir.create(OUT, recursive = TRUE, showWarnings = FALSE)

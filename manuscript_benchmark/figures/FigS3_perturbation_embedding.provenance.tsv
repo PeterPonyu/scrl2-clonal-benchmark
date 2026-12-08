@@ -1,4 +1,51 @@
 panel	series	item	value	ci_or_extra	source
+keep 0.5 @pca	scaled_change_post_hoc	T1:cellrank	0.35444		results/benchmark/beside/round7/fills/tier2_stability/F5.provenance.tsv
+keep 0.5 @pca	scaled_change_post_hoc	T1:palantir	2.26187		results/benchmark/beside/round7/fills/tier2_stability/F5.provenance.tsv
+keep 0.5 @pca	scaled_change_post_hoc	T1:pba	0.57841		results/benchmark/beside/round7/fills/tier2_stability/F5.provenance.tsv
+keep 0.5 @pca	scaled_change_post_hoc	T1:statot	0.27685		results/benchmark/beside/round7/fills/tier2_stability/F5.provenance.tsv
+keep 0.5 @pca	scaled_change_post_hoc	T1:stemnet	0.32547		results/benchmark/beside/round7/fills/tier2_stability/F5.provenance.tsv
+keep 0.5 @pca	scaled_change_post_hoc	T1:scrl	0.90328		results/benchmark/beside/round7/fills/tier2_stability/F5.provenance.tsv
+keep 0.9 @pca	scaled_change_post_hoc	T1:stemnet	0.18613		results/benchmark/beside/round7/fills/tier2_stability/F5.provenance.tsv
+keep 0.9 @pca	scaled_change_post_hoc	T1:scrl	0.67070		results/benchmark/beside/round7/fills/tier2_stability/F5.provenance.tsv
+keep 0.9 @umap3	scaled_change_post_hoc	T1:cellrank	0.32160		results/benchmark/beside/round7/fills/tier2_stability/F5.provenance.tsv
+keep 0.9 @umap3	scaled_change_post_hoc	T1:palantir	3.25147		results/benchmark/beside/round7/fills/tier2_stability/F5.provenance.tsv
+keep 0.9 @umap3	scaled_change_post_hoc	T1:pba	0.71500		results/benchmark/beside/round7/fills/tier2_stability/F5.provenance.tsv
+keep 0.9 @umap3	scaled_change_post_hoc	T1:statot	0.45174		results/benchmark/beside/round7/fills/tier2_stability/F5.provenance.tsv
+keep 0.5 @pca	scaled_change_post_hoc	T2:cellrank	18633.17956		results/benchmark/beside/round7/fills/tier2_stability/F5.provenance.tsv
+keep 0.5 @pca	scaled_change_post_hoc	T2:pba	510.27492		results/benchmark/beside/round7/fills/tier2_stability/F5.provenance.tsv
+keep 0.5 @pca	scaled_change_post_hoc	T2:statot	0.44917		results/benchmark/beside/round7/fills/tier2_stability/F5.provenance.tsv
+keep 0.5 @pca	scaled_change_post_hoc	T2:stemnet	0.79023		results/benchmark/beside/round7/fills/tier2_stability/F5.provenance.tsv
+keep 0.5 @pca	scaled_change_post_hoc	T2:scrl	1236.24993		results/benchmark/beside/round7/fills/tier2_stability/F5.provenance.tsv
+keep 0.9 @pca	scaled_change_post_hoc	T2:stemnet	0.68129		results/benchmark/beside/round7/fills/tier2_stability/F5.provenance.tsv
+keep 0.9 @pca	scaled_change_post_hoc	T2:scrl	1259.20633		results/benchmark/beside/round7/fills/tier2_stability/F5.provenance.tsv
+keep 0.9 @umap3	scaled_change_post_hoc	T2:pba	6.31893		results/benchmark/beside/round7/fills/tier2_stability/F5.provenance.tsv
+keep 0.9 @umap3	scaled_change_post_hoc	T2:statot	2.48933		results/benchmark/beside/round7/fills/tier2_stability/F5.provenance.tsv
+keep 0.5 @pca	scaled_change_post_hoc	T4:cellrank	0.26678		results/benchmark/beside/round7/fills/tier2_stability/F5.provenance.tsv
+keep 0.5 @pca	scaled_change_post_hoc	T4:palantir	0.75384		results/benchmark/beside/round7/fills/tier2_stability/F5.provenance.tsv
+keep 0.5 @pca	scaled_change_post_hoc	T4:pba	0.60018		results/benchmark/beside/round7/fills/tier2_stability/F5.provenance.tsv
+keep 0.5 @pca	scaled_change_post_hoc	T4:statot	0.31418		results/benchmark/beside/round7/fills/tier2_stability/F5.provenance.tsv
+keep 0.5 @pca	scaled_change_post_hoc	T4:stemnet	0.45888		results/benchmark/beside/round7/fills/tier2_stability/F5.provenance.tsv
+keep 0.5 @pca	scaled_change_post_hoc	T4:scrl	2.20364		results/benchmark/beside/round7/fills/tier2_stability/F5.provenance.tsv
+keep 0.5 @pca	scaled_change_post_hoc	T4:moscot	0.89605		results/benchmark/beside/round7/fills/tier2_stability/F5.provenance.tsv
+keep 0.5 @pca	scaled_change_post_hoc	T4:wot	0.47467		results/benchmark/beside/round7/fills/tier2_stability/F5.provenance.tsv
+keep 0.9 @pca	scaled_change_post_hoc	T4:stemnet	0.31255		results/benchmark/beside/round7/fills/tier2_stability/F5.provenance.tsv
+keep 0.9 @pca	scaled_change_post_hoc	T4:scrl	1.81816		results/benchmark/beside/round7/fills/tier2_stability/F5.provenance.tsv
+keep 0.9 @pca	scaled_change_post_hoc	T4:moscot	0.59284		results/benchmark/beside/round7/fills/tier2_stability/F5.provenance.tsv
+keep 0.9 @pca	scaled_change_post_hoc	T4:wot	0.16326		results/benchmark/beside/round7/fills/tier2_stability/F5.provenance.tsv
+keep 0.9 @umap3	scaled_change_post_hoc	T4:pba	1.02008		results/benchmark/beside/round7/fills/tier2_stability/F5.provenance.tsv
+keep 0.9 @umap3	scaled_change_post_hoc	T4:statot	0.42945		results/benchmark/beside/round7/fills/tier2_stability/F5.provenance.tsv
+keep 0.5 @pca	scaled_change_post_hoc	T5:cellrank	0.95207		results/benchmark/beside/round7/fills/tier2_stability/F5.provenance.tsv
+keep 0.5 @pca	scaled_change_post_hoc	T5:palantir	10.72594		results/benchmark/beside/round7/fills/tier2_stability/F5.provenance.tsv
+keep 0.5 @pca	scaled_change_post_hoc	T5:pba	1.40684		results/benchmark/beside/round7/fills/tier2_stability/F5.provenance.tsv
+keep 0.5 @pca	scaled_change_post_hoc	T5:statot	0.51943		results/benchmark/beside/round7/fills/tier2_stability/F5.provenance.tsv
+keep 0.5 @pca	scaled_change_post_hoc	T5:stemnet	0.49635		results/benchmark/beside/round7/fills/tier2_stability/F5.provenance.tsv
+keep 0.5 @pca	scaled_change_post_hoc	T5:scrl	1.69957		results/benchmark/beside/round7/fills/tier2_stability/F5.provenance.tsv
+keep 0.9 @pca	scaled_change_post_hoc	T5:stemnet	0.20211		results/benchmark/beside/round7/fills/tier2_stability/F5.provenance.tsv
+keep 0.9 @pca	scaled_change_post_hoc	T5:scrl	2.32869		results/benchmark/beside/round7/fills/tier2_stability/F5.provenance.tsv
+keep 0.9 @umap3	scaled_change_post_hoc	T5:cellrank	0.71473		results/benchmark/beside/round7/fills/tier2_stability/F5.provenance.tsv
+keep 0.9 @umap3	scaled_change_post_hoc	T5:palantir	6.50973		results/benchmark/beside/round7/fills/tier2_stability/F5.provenance.tsv
+keep 0.9 @umap3	scaled_change_post_hoc	T5:pba	0.73622		results/benchmark/beside/round7/fills/tier2_stability/F5.provenance.tsv
+keep 0.9 @umap3	scaled_change_post_hoc	T5:statot	0.90349		results/benchmark/beside/round7/fills/tier2_stability/F5.provenance.tsv
 keep 0.9 @pca	scaled_change	C2:cellrank	0.26485	log10=-0.5770	results/benchmark/confirm/figures/F5.provenance.tsv
 keep 0.9 @pca	scaled_change	C2:palantir	1.83043	log10=0.2626	results/benchmark/confirm/figures/F5.provenance.tsv
 keep 0.9 @pca	scaled_change	C2:pba	0.30012	log10=-0.5227	results/benchmark/confirm/figures/F5.provenance.tsv
@@ -67,6 +114,16 @@ keep 0.9 @pca	scaled_change	T5:cellrank	0.57567	log10=-0.2398	results/benchmark/
 keep 0.9 @pca	scaled_change	T5:palantir	8.66519	log10=0.9378	results/benchmark/confirm/figures/F5.provenance.tsv
 keep 0.9 @pca	scaled_change	T5:pba	0.52479	log10=-0.2800	results/benchmark/confirm/figures/F5.provenance.tsv
 keep 0.9 @pca	scaled_change	T5:statot	0.18777	log10=-0.7264	results/benchmark/confirm/figures/F5.provenance.tsv
+Fig. S3 a keep 0.9 @pca	absent	C4:cellrank	NA	no estimate: no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides	results/benchmark/confirm/scores/C4.json
+Fig. S3 a keep 0.9 @pca	absent	C5:palantir	NA	no estimate: no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides	results/benchmark/confirm/scores/C5.json
+Fig. S3 a keep 0.9 @pca	absent	C5:scrl	NA	no estimate: undefined (section 6.3); undefined (section 6.3); no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; undefined (section 6.3); no finished run with an estimate on one of the two sides; undefined (section 6.3); no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; undefined (section 6.3)	results/benchmark/confirm/scores/C5.json
+Fig. S3 a keep 0.9 @pca	absent	T1:moscot	NA	not applicable: not applicable: no sampling times (deviation 5)	results/benchmark/confirm/scores/T1.json
+Fig. S3 a keep 0.9 @pca	absent	T1:wot	NA	not applicable: not applicable: no sampling times (deviation 5)	results/benchmark/confirm/scores/T1.json
+Fig. S3 a keep 0.9 @pca	absent	T2:palantir	NA	no estimate: undefined (section 6.3); undefined (section 6.3); undefined (section 6.3); undefined (section 6.3); undefined (section 6.3); undefined (section 6.3); undefined (section 6.3); undefined (section 6.3); undefined (section 6.3); undefined (section 6.3)	results/benchmark/confirm/scores/T2.json
+Fig. S3 a keep 0.9 @pca	absent	T2:moscot	NA	not applicable: not applicable: no sampling times (deviation 5)	results/benchmark/confirm/scores/T2.json
+Fig. S3 a keep 0.9 @pca	absent	T2:wot	NA	not applicable: not applicable: no sampling times (deviation 5)	results/benchmark/confirm/scores/T2.json
+Fig. S3 a keep 0.9 @pca	absent	T5:moscot	NA	not applicable: not applicable: no sampling times (deviation 5)	results/benchmark/confirm/scores/T5.json
+Fig. S3 a keep 0.9 @pca	absent	T5:wot	NA	not applicable: not applicable: no sampling times (deviation 5)	results/benchmark/confirm/scores/T5.json
 keep 0.5 @pca	scaled_change	C2:cellrank	0.33978	log10=-0.4688	results/benchmark/confirm/figures/F5.provenance.tsv
 keep 0.5 @pca	scaled_change	C2:palantir	3.09330	log10=0.4904	results/benchmark/confirm/figures/F5.provenance.tsv
 keep 0.5 @pca	scaled_change	C2:pba	0.40041	log10=-0.3975	results/benchmark/confirm/figures/F5.provenance.tsv
@@ -121,6 +178,15 @@ keep 0.5 @pca	scaled_change	C7:stemnet	0.58566	log10=-0.2324	results/benchmark/c
 keep 0.5 @pca	scaled_change	C7:scrl	2.33762	log10=0.3688	results/benchmark/confirm/figures/F5.provenance.tsv
 keep 0.5 @pca	scaled_change	C7:moscot	1.02642	log10=0.0113	results/benchmark/confirm/figures/F5.provenance.tsv
 keep 0.5 @pca	scaled_change	C7:wot	0.23785	log10=-0.6237	results/benchmark/confirm/figures/F5.provenance.tsv
+Fig. S3 a keep 0.5 @pca	absent	C5:palantir	NA	no estimate: no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides	results/benchmark/confirm/scores/C5.json
+Fig. S3 a keep 0.5 @pca	absent	C5:scrl	NA	no estimate: no finished run with an estimate on one of the two sides; undefined (section 6.3); undefined (section 6.3); no finished run with an estimate on one of the two sides; undefined (section 6.3)	results/benchmark/confirm/scores/C5.json
+Fig. S3 a keep 0.5 @pca	absent	T1:moscot	NA	not applicable: not applicable: no sampling times (deviation 5)	results/benchmark/confirm/scores/T1.json
+Fig. S3 a keep 0.5 @pca	absent	T1:wot	NA	not applicable: not applicable: no sampling times (deviation 5)	results/benchmark/confirm/scores/T1.json
+Fig. S3 a keep 0.5 @pca	absent	T2:palantir	NA	no estimate: draw 0: undefined (section 6.3); draw 1: undefined (section 6.3); draw 2: undefined (section 6.3); draw 3: undefined (section 6.3); draw 4: undefined (section 6.3)	results/benchmark/confirm/scores/T2.json
+Fig. S3 a keep 0.5 @pca	absent	T2:moscot	NA	not applicable: not applicable: no sampling times (deviation 5)	results/benchmark/confirm/scores/T2.json
+Fig. S3 a keep 0.5 @pca	absent	T2:wot	NA	not applicable: not applicable: no sampling times (deviation 5)	results/benchmark/confirm/scores/T2.json
+Fig. S3 a keep 0.5 @pca	absent	T5:moscot	NA	not applicable: not applicable: no sampling times (deviation 5)	results/benchmark/confirm/scores/T5.json
+Fig. S3 a keep 0.5 @pca	absent	T5:wot	NA	not applicable: not applicable: no sampling times (deviation 5)	results/benchmark/confirm/scores/T5.json
 keep 0.9 @umap2	scaled_change	C2:cellrank	0.57151	log10=-0.2430	results/benchmark/confirm/figures/F5.provenance.tsv
 keep 0.9 @umap2	scaled_change	C2:palantir	3.25438	log10=0.5125	results/benchmark/confirm/figures/F5.provenance.tsv
 keep 0.9 @umap2	scaled_change	C2:pba	0.32060	log10=-0.4940	results/benchmark/confirm/figures/F5.provenance.tsv
@@ -154,6 +220,17 @@ keep 0.9 @umap2	scaled_change	T4:statot	0.44244	log10=-0.3541	results/benchmark/
 keep 0.9 @umap2	scaled_change	T5:palantir	30.31152	log10=1.4816	results/benchmark/confirm/figures/F5.provenance.tsv
 keep 0.9 @umap2	scaled_change	T5:pba	0.79082	log10=-0.1019	results/benchmark/confirm/figures/F5.provenance.tsv
 keep 0.9 @umap2	scaled_change	T5:statot	0.99230	log10=-0.0034	results/benchmark/confirm/figures/F5.provenance.tsv
+Fig. S3 a keep 0.9 @umap2	absent	C4:cellrank	NA	no estimate: no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides	results/benchmark/confirm/scores/C4.json
+Fig. S3 a keep 0.9 @umap2	absent	C5:cellrank	NA	no estimate: no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides	results/benchmark/confirm/scores/C5.json
+Fig. S3 a keep 0.9 @umap2	absent	C5:palantir	NA	no estimate: no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides	results/benchmark/confirm/scores/C5.json
+Fig. S3 a keep 0.9 @umap2	absent	C5:pba	NA	no estimate: no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides	results/benchmark/confirm/scores/C5.json
+Fig. S3 a keep 0.9 @umap2	absent	C8:cellrank	NA	no estimate: no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides	results/benchmark/confirm/scores/C8.json
+Fig. S3 a keep 0.9 @umap2	absent	C7:cellrank	NA	no estimate: no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides	results/benchmark/confirm/scores/C7.json
+Fig. S3 a keep 0.9 @umap2	absent	T1:cellrank	NA	no estimate: no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides	results/benchmark/confirm/scores/T1.json
+Fig. S3 a keep 0.9 @umap2	absent	T2:cellrank	NA	no estimate: undefined (section 6.3); undefined (section 6.3); undefined (section 6.3); no finished run with an estimate on one of the two sides; undefined (section 6.3); undefined (section 6.3); undefined (section 6.3); undefined (section 6.3); undefined (section 6.3); undefined (section 6.3)	results/benchmark/confirm/scores/T2.json
+Fig. S3 a keep 0.9 @umap2	absent	T2:palantir	NA	no estimate: undefined (section 6.3); undefined (section 6.3); undefined (section 6.3); undefined (section 6.3); undefined (section 6.3); undefined (section 6.3); undefined (section 6.3); undefined (section 6.3); undefined (section 6.3); undefined (section 6.3)	results/benchmark/confirm/scores/T2.json
+Fig. S3 a keep 0.9 @umap2	absent	T4:palantir	NA	no estimate: covers 0.36649848637739657 of the scored cells it keeps, fewer than half (section 6.1); covers 0.369761379586926 of the scored cells it keeps, fewer than half (section 6.1); covers 0.3675675675675676 of the scored cells it keeps, fewer than half (section 6.1); covers 0.36711666330848275 of the scored cells it keeps, fewer than half (section 6.1); covers 0.36733466933867737 of the scored cells it keeps, fewer than half (section 6.1); covers 0.36881138504710365 of the scored cells it keeps, fewer than half (section 6.1); covers 0.3697916666666667 of the scored cells it keeps, fewer than half (section 6.1); covers 0.36643972767320787 of the scored cells it keeps, fewer than half (section 6.1); covers 0.36804308797127466 of the scored cells it keeps, fewer than half (section 6.1); covers 0.36512370311252995 of the scored cells it keeps, fewer than half (section 6.1)	results/benchmark/confirm/scores/T4.json
+Fig. S3 a keep 0.9 @umap2	absent	T5:cellrank	NA	no estimate: no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides	results/benchmark/confirm/scores/T5.json
 keep 0.9 @umap3	scaled_change	C2:cellrank	0.81945	log10=-0.0865	results/benchmark/confirm/figures/F5.provenance.tsv
 keep 0.9 @umap3	scaled_change	C2:palantir	3.95395	log10=0.5970	results/benchmark/confirm/figures/F5.provenance.tsv
 keep 0.9 @umap3	scaled_change	C2:pba	0.30543	log10=-0.5151	results/benchmark/confirm/figures/F5.provenance.tsv
@@ -178,6 +255,14 @@ keep 0.9 @umap3	scaled_change	C7:cellrank	0.89653	log10=-0.0474	results/benchmar
 keep 0.9 @umap3	scaled_change	C7:palantir	0.19582	log10=-0.7081	results/benchmark/confirm/figures/F5.provenance.tsv
 keep 0.9 @umap3	scaled_change	C7:pba	5.32271	log10=0.7261	results/benchmark/confirm/figures/F5.provenance.tsv
 keep 0.9 @umap3	scaled_change	C7:statot	0.95291	log10=-0.0209	results/benchmark/confirm/figures/F5.provenance.tsv
+Fig. S3 a keep 0.9 @umap3	absent	C4:cellrank	NA	no estimate: no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides	results/benchmark/confirm/scores/C4.json
+Fig. S3 a keep 0.9 @umap3	absent	C5:cellrank	NA	no estimate: no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides	results/benchmark/confirm/scores/C5.json
+Fig. S3 a keep 0.9 @umap3	absent	C5:palantir	NA	no estimate: no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides	results/benchmark/confirm/scores/C5.json
+Fig. S3 a keep 0.9 @umap3	absent	C5:pba	NA	no estimate: no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides	results/benchmark/confirm/scores/C5.json
+Fig. S3 a keep 0.9 @umap3	absent	T2:cellrank	NA	no estimate: draw 0: undefined (section 6.3); draw 1: undefined (section 6.3); draw 2: undefined (section 6.3)	results/benchmark/confirm/scores/T2.json
+Fig. S3 a keep 0.9 @umap3	absent	T2:palantir	NA	no estimate: draw 0: undefined (section 6.3); draw 1: undefined (section 6.3); draw 2: undefined (section 6.3)	results/benchmark/confirm/scores/T2.json
+Fig. S3 a keep 0.9 @umap3	absent	T4:cellrank	NA	no estimate: draw 0: no finished run with an estimate on one of the two sides; draw 1: no finished run with an estimate on one of the two sides; draw 2: no finished run with an estimate on one of the two sides	results/benchmark/confirm/scores/T4.json
+Fig. S3 a keep 0.9 @umap3	absent	T4:palantir	NA	no estimate: draw 0: covers 0.36649848637739657 of the scored cells it keeps, fewer than half (section 6.1); draw 1: covers 0.369761379586926 of the scored cells it keeps, fewer than half (section 6.1); draw 2: co	results/benchmark/confirm/scores/T4.json
 UMAP seeds @umap2	scaled_change	C2:cellrank	0.28931	log10=-0.5386	results/benchmark/confirm/figures/F5.provenance.tsv
 UMAP seeds @umap2	scaled_change	C2:palantir	3.42453	log10=0.5346	results/benchmark/confirm/figures/F5.provenance.tsv
 UMAP seeds @umap2	scaled_change	C2:pba	0.26642	log10=-0.5744	results/benchmark/confirm/figures/F5.provenance.tsv
@@ -200,6 +285,12 @@ UMAP seeds @umap2	scaled_change	C1:statot	0.25159	log10=-0.5993	results/benchmar
 UMAP seeds @umap2	scaled_change	C7:palantir	25691.57699	log10=4.4098	results/benchmark/confirm/figures/F5.provenance.tsv
 UMAP seeds @umap2	scaled_change	C7:pba	0.87002	log10=-0.0605	results/benchmark/confirm/figures/F5.provenance.tsv
 UMAP seeds @umap2	scaled_change	C7:statot	0.21187	log10=-0.6739	results/benchmark/confirm/figures/F5.provenance.tsv
+Fig. S3 a UMAP seeds @umap2	absent	C4:cellrank	NA	no estimate: no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides	results/benchmark/confirm/scores/C4.json
+Fig. S3 a UMAP seeds @umap2	absent	C5:cellrank	NA	no estimate: no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides	results/benchmark/confirm/scores/C5.json
+Fig. S3 a UMAP seeds @umap2	absent	C5:palantir	NA	no estimate: no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides	results/benchmark/confirm/scores/C5.json
+Fig. S3 a UMAP seeds @umap2	absent	C5:pba	NA	no estimate: no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides	results/benchmark/confirm/scores/C5.json
+Fig. S3 a UMAP seeds @umap2	absent	C8:cellrank	NA	no estimate: no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides	results/benchmark/confirm/scores/C8.json
+Fig. S3 a UMAP seeds @umap2	absent	C7:cellrank	NA	no estimate: no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides	results/benchmark/confirm/scores/C7.json
 method seeds	scaled_change	C2:palantir	1.35480	log10=0.1319	results/benchmark/confirm/figures/F5.provenance.tsv
 method seeds	scaled_change	C2:stemnet	0.07295	log10=-1.1369	results/benchmark/confirm/figures/F5.provenance.tsv
 method seeds	scaled_change	C2:scrl	0.32146	log10=-0.4929	results/benchmark/confirm/figures/F5.provenance.tsv
@@ -219,6 +310,8 @@ method seeds	scaled_change	C1:scrl	0.51888	log10=-0.2849	results/benchmark/confi
 method seeds	scaled_change	C7:palantir	0.33182	log10=-0.4791	results/benchmark/confirm/figures/F5.provenance.tsv
 method seeds	scaled_change	C7:stemnet	0.10998	log10=-0.9587	results/benchmark/confirm/figures/F5.provenance.tsv
 method seeds	scaled_change	C7:scrl	0.94799	log10=-0.0232	results/benchmark/confirm/figures/F5.provenance.tsv
+Fig. S3 a method seeds	absent	C5:palantir	NA	no estimate: no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides	results/benchmark/confirm/scores/C5.json
+Fig. S3 a method seeds	absent	C5:scrl	NA	no estimate: undefined (section 6.3); undefined (section 6.3); undefined (section 6.3); undefined (section 6.3)	results/benchmark/confirm/scores/C5.json
 root	scaled_change	C2:cellrank	0.55753	log10=-0.2537	results/benchmark/confirm/figures/F5.provenance.tsv
 root	scaled_change	C2:palantir	0.94262	log10=-0.0257	results/benchmark/confirm/figures/F5.provenance.tsv
 root	scaled_change	C3:cellrank	0.11513	log10=-0.9388	results/benchmark/confirm/figures/F5.provenance.tsv
@@ -232,6 +325,7 @@ root	scaled_change	C1:cellrank	2.57674	log10=0.4111	results/benchmark/confirm/fi
 root	scaled_change	C1:palantir	0.00000	log10=-1.6990	results/benchmark/confirm/figures/F5.provenance.tsv
 root	scaled_change	C7:cellrank	0.57890	log10=-0.2374	results/benchmark/confirm/figures/F5.provenance.tsv
 root	scaled_change	C7:palantir	0.02710	log10=-1.5670	results/benchmark/confirm/figures/F5.provenance.tsv
+Fig. S3 a root	absent	C5:palantir	NA	no estimate: no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides; no finished run with an estimate on one of the two sides	results/benchmark/confirm/scores/C5.json
 pseudotime_palantir	scaled_change	C2:cellrank	0.99438	log10=-0.0024	results/benchmark/confirm/figures/F5.provenance.tsv
 pseudotime_palantir	scaled_change	C3:cellrank	0.73052	log10=-0.1364	results/benchmark/confirm/figures/F5.provenance.tsv
 pseudotime_palantir	scaled_change	C4:cellrank	0.76372	log10=-0.1171	results/benchmark/confirm/figures/F5.provenance.tsv
@@ -239,3 +333,10 @@ pseudotime_palantir	scaled_change	C5:cellrank	18.67270	log10=1.2712	results/benc
 pseudotime_palantir	scaled_change	C8:cellrank	0.85741	log10=-0.0668	results/benchmark/confirm/figures/F5.provenance.tsv
 pseudotime_palantir	scaled_change	C1:cellrank	5.71249	log10=0.7568	results/benchmark/confirm/figures/F5.provenance.tsv
 pseudotime_palantir	scaled_change	C7:cellrank	0.41493	log10=-0.3820	results/benchmark/confirm/figures/F5.provenance.tsv
+b	study_fold_change	Weinreb (C2)	1.8278	L=0.6031; without study=3.1401	results/benchmark/confirm/decision.json (without_watermelon.claim1.across.sources_test)
+b	study_fold_change	Jindal (C3, C4)	2.5352	L=0.9303; without study=2.9412	results/benchmark/confirm/decision.json (without_watermelon.claim1.across.sources_test)
+b	study_fold_change	Gao, Barile (C8)	3.5467	L=1.2660; without study=2.7502	results/benchmark/confirm/decision.json (without_watermelon.claim1.across.sources_test)
+b	study_fold_change	Setty (T1)	2.5120	L=0.9211; without study=2.9466	results/benchmark/confirm/decision.json (without_watermelon.claim1.across.sources_test)
+b	study_fold_change	Strunz (T4)	4.1213	L=1.4162; without study=2.6688	results/benchmark/confirm/decision.json (without_watermelon.claim1.across.sources_test)
+b	study_fold_change	Poscablo (T5)	3.2794	L=1.1877; without study=2.7936	results/benchmark/confirm/decision.json (without_watermelon.claim1.across.sources_test)
+b	six_study_fold_change	all	2.8693	t95=[2.1090, 3.9036]	results/benchmark/confirm/decision.json

@@ -7,7 +7,7 @@
 # Output: results/benchmark/gate1b/stemnet/shares.csv = runSTEMNET()@posteriors (cell, Reprogrammed, Failed); rows
 # already sum to 1 (multinomial posteriors), so no normalisation is applied. No score against any truth is computed.
 t0 <- proc.time()[["elapsed"]]
-ROOT <- "/home/zeyufu/Desktop/labs/active/scrl2-paper"
+ROOT <- "."
 LIB <- file.path(ROOT, "env", "bench-r", "library", "stemnet")
 OUT <- file.path(ROOT, "results", "benchmark", "gate1b", "stemnet")
 .libPaths(c(LIB, .Library))

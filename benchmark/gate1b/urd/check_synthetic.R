@@ -1,6 +1,6 @@
 # Install check of URD on synthetic data (a 'Y' of 800 cells): every tutorial function the gate run uses is called
 # once, with small sizes. Not the gate-1b run; no real data is read.
-.libPaths(c("/home/zeyufu/Desktop/labs/active/scrl2-paper/env/bench-r/library/urd", .Library))
+.libPaths(c("env/bench-r/library/urd", .Library))
 suppressPackageStartupMessages(library(URD))
 set.seed(1)
 n <- 800; g <- 300

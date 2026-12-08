@@ -23,7 +23,7 @@ import scipy.sparse as sp
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
-DATA = '/home/zeyufu/Desktop/data/datasets/LineageTraced'
+DATA = '~/Desktop/data/datasets/LineageTraced'
 OUT = os.path.join(ROOT, 'results', 'benchmark', 'gate1b', 'structure')
 DESIGN_WORDS = ('population', 'library', 'well', 'mouse', 'recipient', 'condition', 'sample', 'batch', 'gate', 'sort',
                 'replicate', 'tissue', 'donor', 'sorted', 'fraction')

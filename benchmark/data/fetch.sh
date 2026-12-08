@@ -11,7 +11,7 @@
 set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(cd "$HERE/../.." && pwd)"
-DATA=/home/zeyufu/Desktop/data/datasets/LineageTraced
+DATA=~/Desktop/data/datasets/LineageTraced
 MANIFEST="$HERE/manifest_stageA.tsv"
 OUT="$ROOT/results/benchmark/downloads"
 mkdir -p "$OUT"

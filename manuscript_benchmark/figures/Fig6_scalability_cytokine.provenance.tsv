@@ -32,9 +32,13 @@ a/b	finished_scaling	palantir@49116	time=25.33s;mem=2.20GiB	n=5	results/benchmar
 a/b	finished_scaling	palantir@65075	time=40.93s;mem=2.20GiB	n=1	results/benchmark/confirm/tables/T13.tsv + truesize
 a/b	finished_scaling	pba@10802	time=308.64s;mem=18.80GiB	n=2	results/benchmark/confirm/tables/T13.tsv + truesize
 a/b	finished_scaling	pba@12000	time=278.79s;mem=28.30GiB	n=22	results/benchmark/confirm/tables/T13.tsv + truesize
+Fig. 6 b	absent	C2:pba@49116	NA	memory limit: killed by the memory limit (journal: OOM at the cap)	results/benchmark/confirm/tables/T13.tsv + truesize
 a/b	failed_scaling	pba@49116	time=15.85s;mem=32.00GiB	killed by the memory limit (journal: OOM at the cap)	results/benchmark/confirm/tables/T13.tsv + truesize
+Fig. 6 b	absent	C3:pba@49116	NA	memory limit: killed by the memory limit (journal: OOM at the cap)	results/benchmark/confirm/tables/T13.tsv + truesize
 a/b	failed_scaling	pba@49116	time=17.40s;mem=32.00GiB	killed by the memory limit (journal: OOM at the cap)	results/benchmark/confirm/tables/T13.tsv + truesize
+Fig. 6 b	absent	C5:pba@49116	NA	memory limit: killed by the memory limit (journal: OOM at the cap)	results/benchmark/confirm/tables/T13.tsv + truesize
 a/b	failed_scaling	pba@49116	time=19.38s;mem=32.00GiB	killed by the memory limit (journal: OOM at the cap)	results/benchmark/confirm/tables/T13.tsv + truesize
+Fig. 6 b	absent	larry:pba@49116	NA	memory limit: killed by the memory limit (journal: OOM at the cap)	results/benchmark/confirm/tables/T13.tsv + truesize
 a/b	failed_scaling	pba@49116	time=60.05s;mem=32.00GiB	killed by the memory limit (journal: OOM at the cap)	results/benchmark/confirm/tables/T13.tsv + truesize
 a/b	finished_scaling	fatecompass@10802	time=60.72s;mem=0.77GiB	n=2	results/benchmark/confirm/tables/T13.tsv + truesize
 a/b	finished_scaling	fatecompass@12000	time=67.75s;mem=1.00GiB	n=22	results/benchmark/confirm/tables/T13.tsv + truesize
@@ -43,27 +47,41 @@ a/b	finished_scaling	fatecompass@49116	time=294.13s;mem=3.20GiB	n=4	results/benc
 a/b	finished_scaling	fatecompass@65075	time=427.21s;mem=3.40GiB	n=1	results/benchmark/confirm/tables/T13.tsv + truesize
 a/b	finished_scaling	statot@10802	time=32.50s;mem=4.80GiB	n=2	results/benchmark/confirm/tables/T13.tsv + truesize
 a/b	finished_scaling	statot@12000	time=27.34s;mem=5.80GiB	n=22	results/benchmark/confirm/tables/T13.tsv + truesize
+Fig. 6 b	absent	C2:statot@49116	NA	memory limit: killed by the memory limit (journal: OOM at the cap)	results/benchmark/confirm/tables/T13.tsv + truesize
 a/b	failed_scaling	statot@49116	time=12.60s;mem=32.00GiB	killed by the memory limit (journal: OOM at the cap)	results/benchmark/confirm/tables/T13.tsv + truesize
+Fig. 6 b	absent	C3:statot@49116	NA	memory limit: killed by the memory limit (journal: OOM at the cap)	results/benchmark/confirm/tables/T13.tsv + truesize
 a/b	failed_scaling	statot@49116	time=15.42s;mem=32.00GiB	killed by the memory limit (journal: OOM at the cap)	results/benchmark/confirm/tables/T13.tsv + truesize
+Fig. 6 b	absent	C5:statot@49116	NA	memory limit: killed by the memory limit (journal: OOM at the cap)	results/benchmark/confirm/tables/T13.tsv + truesize
 a/b	failed_scaling	statot@49116	time=16.05s;mem=32.00GiB	killed by the memory limit (journal: OOM at the cap)	results/benchmark/confirm/tables/T13.tsv + truesize
+Fig. 6 b	absent	larry:statot@49116	NA	memory limit: killed by the memory limit (journal: OOM at the cap)	results/benchmark/confirm/tables/T13.tsv + truesize
 a/b	failed_scaling	statot@49116	time=15.87s;mem=32.00GiB	killed by the memory limit (journal: OOM at the cap)	results/benchmark/confirm/tables/T13.tsv + truesize
 a/b	finished_scaling	stemnet@10802	time=276.31s;mem=8.50GiB	n=2	results/benchmark/confirm/tables/T13.tsv + truesize
 a/b	finished_scaling	stemnet@12000	time=188.88s;mem=10.90GiB	n=20	results/benchmark/confirm/tables/T13.tsv + truesize
+Fig. 6 a	absent	B6:stemnet@12000	NA	time limit: exceeded 30 minutes	results/benchmark/confirm/tables/T13.tsv + truesize
 a/b	failed_scaling	stemnet@12000	time=1800.09s;mem=1.80GiB	exceeded 30 minutes	results/benchmark/confirm/tables/T13.tsv + truesize
+Fig. 6 a	absent	B6:stemnet@12000	NA	time limit: exceeded 30 minutes	results/benchmark/confirm/tables/T13.tsv + truesize
 a/b	failed_scaling	stemnet@12000	time=1800.47s;mem=14.00GiB	exceeded 30 minutes	results/benchmark/confirm/tables/T13.tsv + truesize
 a/b	finished_scaling	stemnet@24885	time=77.74s;mem=2.20GiB	n=1	results/benchmark/confirm/tables/T13.tsv + truesize
 a/b	finished_scaling	stemnet@49116	time=974.33s;mem=5.50GiB	n=3	results/benchmark/confirm/tables/T13.tsv + truesize
+Fig. 6 a	absent	C3:stemnet@49116	NA	time limit: exceeded 30 minutes	results/benchmark/confirm/tables/T13.tsv + truesize
 a/b	failed_scaling	stemnet@49116	time=1800.11s;mem=3.70GiB	exceeded 30 minutes	results/benchmark/confirm/tables/T13.tsv + truesize
 a/b	finished_scaling	stemnet@65075	time=1106.08s;mem=7.10GiB	n=1	results/benchmark/confirm/tables/T13.tsv + truesize
 a/b	finished_scaling	slingshot@10802	time=166.15s;mem=0.97GiB	n=1	results/benchmark/confirm/tables/T13.tsv + truesize
 a/b	finished_scaling	slingshot@12000	time=242.83s;mem=1.00GiB	n=9	results/benchmark/confirm/tables/T13.tsv + truesize
+Fig. 6 a	absent	C5:slingshot@12000	NA	time limit: exceeded 30 minutes	results/benchmark/confirm/tables/T13.tsv + truesize
 a/b	failed_scaling	slingshot@12000	time=1800.05s;mem=0.92GiB	exceeded 30 minutes	results/benchmark/confirm/tables/T13.tsv + truesize
+Fig. 6 a	absent	B6:slingshot@12000	NA	time limit: exceeded 30 minutes	results/benchmark/confirm/tables/T13.tsv + truesize
 a/b	failed_scaling	slingshot@12000	time=1800.05s;mem=0.84GiB	exceeded 30 minutes	results/benchmark/confirm/tables/T13.tsv + truesize
 a/b	finished_scaling	slingshot@24885	time=725.61s;mem=0.96GiB	n=1	results/benchmark/confirm/tables/T13.tsv + truesize
+Fig. 6 a	absent	C2:slingshot@49116	NA	time limit: exceeded 30 minutes	results/benchmark/confirm/tables/T13.tsv + truesize
 a/b	failed_scaling	slingshot@49116	time=1800.05s;mem=0.94GiB	exceeded 30 minutes	results/benchmark/confirm/tables/T13.tsv + truesize
+Fig. 6 a	absent	C3:slingshot@49116	NA	time limit: exceeded 30 minutes	results/benchmark/confirm/tables/T13.tsv + truesize
 a/b	failed_scaling	slingshot@49116	time=1800.07s;mem=1.10GiB	exceeded 30 minutes	results/benchmark/confirm/tables/T13.tsv + truesize
+Fig. 6 a	absent	C5:slingshot@49116	NA	time limit: exceeded 30 minutes	results/benchmark/confirm/tables/T13.tsv + truesize
 a/b	failed_scaling	slingshot@49116	time=1800.05s;mem=1.00GiB	exceeded 30 minutes	results/benchmark/confirm/tables/T13.tsv + truesize
+Fig. 6 a	absent	larry:slingshot@49116	NA	time limit: exceeded 30 minutes	results/benchmark/confirm/tables/T13.tsv + truesize
 a/b	failed_scaling	slingshot@49116	time=1800.05s;mem=0.91GiB	exceeded 30 minutes	results/benchmark/confirm/tables/T13.tsv + truesize
+Fig. 6 a	absent	C2:slingshot@65075	NA	time limit: exceeded 30 minutes	results/benchmark/confirm/tables/T13.tsv + truesize
 a/b	failed_scaling	slingshot@65075	time=1800.05s;mem=1.00GiB	exceeded 30 minutes	results/benchmark/confirm/tables/T13.tsv + truesize
 a/b	finished_scaling	scrl@10802	time=29.57s;mem=4.80GiB	n=2	results/benchmark/confirm/tables/T13.tsv + truesize
 a/b	finished_scaling	scrl@12000	time=46.64s;mem=5.60GiB	n=21	results/benchmark/confirm/tables/T13.tsv + truesize
@@ -74,6 +92,7 @@ a/b	finished_scaling	scrl@65075	time=61.35s;mem=2.60GiB	n=1	results/benchmark/co
 a/b	finished_scaling	moscot@12000	time=43.64s;mem=1.20GiB	n=7	results/benchmark/confirm/tables/T13.tsv + truesize
 a/b	finished_scaling	moscot@24885	time=246.59s;mem=2.00GiB	n=1	results/benchmark/confirm/tables/T13.tsv + truesize
 a/b	finished_scaling	moscot@49116	time=985.93s;mem=7.90GiB	n=4	results/benchmark/confirm/tables/T13.tsv + truesize
+Fig. 6 a	absent	C2:moscot@65075	NA	time limit: exceeded 30 minutes	results/benchmark/confirm/tables/T13.tsv + truesize
 a/b	failed_scaling	moscot@65075	time=1800.20s;mem=7.40GiB	exceeded 30 minutes	results/benchmark/confirm/tables/T13.tsv + truesize
 a/b	finished_scaling	wot@12000	time=14.87s;mem=2.00GiB	n=7	results/benchmark/confirm/tables/T13.tsv + truesize
 a/b	finished_scaling	wot@24885	time=60.73s;mem=5.20GiB	n=1	results/benchmark/confirm/tables/T13.tsv + truesize
@@ -82,6 +101,33 @@ a/b	finished_scaling	prescient@12000	time=257.46s;mem=2.80GiB	n=7	results/benchm
 a/b	finished_scaling	prescient@24885	time=361.37s;mem=4.80GiB	n=1	results/benchmark/confirm/tables/T13.tsv + truesize
 a/b	finished_scaling	prescient@49116	time=425.03s;mem=8.20GiB	n=4	results/benchmark/confirm/tables/T13.tsv + truesize
 a/b	finished_scaling	prescient@65075	time=653.74s;mem=9.80GiB	n=1	results/benchmark/confirm/tables/T13.tsv + truesize
+a/b	longer_limits_finished	pba@24885	time=1323.91s;mem=44.50GiB	finished	results/benchmark/l20-local/return/clean_a1/extracted/results/benchmark/beside/truesize/runs/C8/pba/run_status.json
+a/b	longer_limits_stopped	pba@49116	time=5899.00s;mem=90.20GiB	failed (exit 245)	results/benchmark/beside/round7/fills/memory_200g/analysis.json [C3_49116_pba]
+a/b	longer_limits_stopped	pba@49116	time=7118.00s;mem=85.70GiB	failed (exit 245)	results/benchmark/beside/round7/fills/memory_200g/analysis.json [C5_47893_pba]
+a/b	longer_limits_stopped	pba@49116	time=8050.00s;mem=90.20GiB	pba: finished, no shares written	results/benchmark/beside/round7/fills/memory_200g/analysis.json [C2_49116_pba]
+a/b	longer_limits_stopped	pba@49116	time=8751.00s;mem=90.10GiB	failed (exit 245)	results/benchmark/beside/round7/fills/memory_200g/analysis.json [larry_49116_pba]
+a/b	longer_limits_stopped	pba@65075	time=18529.00s;mem=158.10GiB	failed (exit 245)	results/benchmark/beside/round7/fills/memory_200g/analysis.json [C2_65075_pba]
+a/b	longer_limits_stopped	pba@65075	time=20954.00s;mem=157.10GiB	exceeded 20952 s (the time limit)	results/benchmark/l20-local/return/clean_a1/extracted/results/benchmark/beside/truesize/runs/C2/pba/run_status.json
+a/b	longer_limits_finished	statot@24885	time=83.67s;mem=23.30GiB	finished	results/benchmark/l20-local/return/clean_a1/extracted/results/benchmark/beside/truesize/runs/C8/statot/run_status.json
+a/b	longer_limits_finished	statot@49116	time=337.16s;mem=90.10GiB	finished	results/benchmark/beside/round7/fills/memory_200g/analysis.json [C2_49116_statot]
+a/b	longer_limits_finished	statot@49116	time=617.99s;mem=89.90GiB	finished	results/benchmark/beside/round7/fills/memory_200g/analysis.json [larry_49116_statot]
+a/b	longer_limits_finished	statot@49116	time=652.13s;mem=89.20GiB	finished	results/benchmark/beside/round7/fills/memory_200g/analysis.json [C3_49116_statot]
+a/b	longer_limits_finished	statot@49116	time=734.06s;mem=85.60GiB	finished	results/benchmark/beside/round7/fills/memory_200g/analysis.json [C5_47893_statot]
+a/b	longer_limits_finished	statot@65075	time=437.92s;mem=157.90GiB	finished	results/benchmark/l20-local/return/clean_a1/extracted/results/benchmark/beside/truesize/runs/C2/statot/run_status.json
+a/b	longer_limits_finished	stemnet@12000	time=4928.00s;mem=2.40GiB	finished	results/benchmark/beside/round7/fills/timeouts_8h/analysis.json [B6_12000_stemnet]
+a/b	longer_limits_finished	stemnet@49116	time=5963.00s;mem=4.70GiB	finished	results/benchmark/beside/round7/fills/timeouts_8h/analysis.json [C3_49116_stemnet]
+a/b	longer_limits_finished	slingshot@12000	time=1806.17s;mem=0.87GiB	finished	results/benchmark/beside/round7/fills/timeouts_8h/analysis.json [C5_s1_slingshot]
+a/b	longer_limits_finished	slingshot@12000	time=3678.00s;mem=0.94GiB	finished	results/benchmark/beside/round7/fills/timeouts_8h/analysis.json [C5_s3_slingshot]
+a/b	longer_limits_finished	slingshot@12000	time=4998.00s;mem=0.87GiB	finished	results/benchmark/beside/round7/fills/timeouts_8h/analysis.json [C5_12000_slingshot]
+a/b	longer_limits_finished	slingshot@12000	time=5052.00s;mem=0.87GiB	finished	results/benchmark/beside/round7/fills/timeouts_8h/analysis.json [C5_s2_slingshot]
+a/b	longer_limits_finished	slingshot@12000	time=6025.00s;mem=0.89GiB	finished	results/benchmark/beside/round7/fills/timeouts_8h/analysis.json [C5_s4_slingshot]
+a/b	longer_limits_stopped	slingshot@12000	time=28800.00s;mem=0.76GiB	slingshot: exceeded 28800 s (the time limit)	results/benchmark/beside/round7/fills/timeouts_8h/analysis.json [B6_12000_slingshot]
+a/b	longer_limits_finished	slingshot@49116	time=4415.00s;mem=1.20GiB	finished	results/benchmark/beside/round7/fills/timeouts_8h/analysis.json [C2_49116_slingshot]
+a/b	longer_limits_finished	slingshot@49116	time=7309.00s;mem=1.20GiB	finished	results/benchmark/beside/round7/fills/timeouts_8h/analysis.json [C3_49116_slingshot]
+a/b	longer_limits_finished	slingshot@49116	time=21198.00s;mem=1.40GiB	finished	results/benchmark/beside/round7/fills/timeouts_8h/analysis.json [C5_47893_slingshot]
+a/b	longer_limits_finished	slingshot@65075	time=16563.00s;mem=1.30GiB	finished	results/benchmark/beside/round7/fills/timeouts_8h/analysis.json [C2_65075_slingshot]
+a/b	longer_limits_finished	moscot@65075	time=4880.00s;mem=9.80GiB	finished	results/benchmark/l20-local/return/clean_a1/extracted/results/benchmark/beside/truesize/runs/C2/moscot/run_status.json
+a/b	longer_limits_finished	wot@65075	time=862.35s;mem=34.10GiB	finished	results/benchmark/l20-local/return/clean_a1/extracted/results/benchmark/beside/truesize/runs/C2/wot/run_status.json
 c_left	neutrophil_share	full cocktail	obs=0.1581;abund=0.1736;cr=0.1547		results/benchmark/beside/round2/cytokine/C2.json
 c_left	neutrophil_share	G-csf	obs=0.5398;abund=0.4287;cr=0.3921		results/benchmark/beside/round2/cytokine/C2.json
 c_right	medium_skill_full cocktail	cellrank	-0.2140	-0.327 to -0.11	results/benchmark/beside/round2/cytokine/table.tsv

@@ -60,9 +60,9 @@ ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 sys.path.insert(0, HERE)
 import merge_small_groups as MSG  # noqa: E402
 
-SRC = {'celltag': '/home/zeyufu/Desktop/data/datasets/LineageTraced/celltag_reprogramming_cospar/'
+SRC = {'celltag': '~/Desktop/data/datasets/LineageTraced/celltag_reprogramming_cospar/'
                   'CellTagging_adata_preprocessed.h5ad',
-       'larry': '/home/zeyufu/Desktop/data/datasets/LineageTraced/larry_invitro_cospar/LARRY_adata_preprocessed.h5ad'}
+       'larry': '~/Desktop/data/datasets/LineageTraced/larry_invitro_cospar/LARRY_adata_preprocessed.h5ad'}
 FULL = {'celltag': os.path.join(ROOT, 'results', 'benchmark', 'gate1b', 'inputs', 'celltag'),
         'larry': os.path.join(ROOT, 'results', 'benchmark', 'stageb', 'inputs', 'larry')}
 PARTITION = {'celltag': os.path.join(ROOT, 'results', 'benchmark', 'stageb', 'include', 'inputs', 'partition.csv'),

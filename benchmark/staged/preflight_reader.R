@@ -7,7 +7,7 @@
 # native arm's exports (<native dir> on the list's line after a tab), X_expressed_log1p.npz and genes_expressed.txt as
 # STEMNET's native pipeline reads them (BENCH_X_NPZ, BENCH_GENES).
 args <- commandArgs(trailingOnly = TRUE)
-ROOT <- "/home/zeyufu/Desktop/labs/active/scrl2-paper"
+ROOT <- "."
 mode <- args[2]
 # each runner's own library paths (STEMNET's run.R and Slingshot's run.R set these before reading anything)
 LIB <- file.path(ROOT, "env", "bench-r", "library", if (mode == "stemnet") "stemnet" else "include")

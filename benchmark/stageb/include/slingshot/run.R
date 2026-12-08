@@ -11,7 +11,7 @@
 # BENCH_SETTING=<id>: one setting of the grid (notes/benchmark/SETTINGS_GRID.md, Slingshot; SETTINGS below;
 # benchmark/stageb/include/settings.R), into the folder the caller names (BENCH_OUT_DIR).
 t0 <- proc.time()[["elapsed"]]
-ROOT <- "/home/zeyufu/Desktop/labs/active/scrl2-paper"
+ROOT <- "."
 LIB <- file.path(ROOT, "env", "bench-r", "library", "include")
 OUT <- Sys.getenv("BENCH_OUT_DIR", file.path(ROOT, "results", "benchmark", "stageb", "include", "slingshot"))
 dir.create(OUT, recursive = TRUE, showWarnings = FALSE)

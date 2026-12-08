@@ -1,64 +1,79 @@
 panel	series	item	value	ci_or_extra	source
 a	C2_49,116	cellrank	-0.0863->0.0242	delta=0.111	results/benchmark/beside/report/S-sizes.tsv
 a	C2_49,116	palantir	-0.6790->-0.5730	delta=0.106	results/benchmark/beside/report/S-sizes.tsv
-a	C2_49,116_missing	pba	0.00351->NA	pba: killed by the memory limit (journal: OOM at the cap)	results/benchmark/beside/report/S-sizes.tsv
+Fig. 3 a	absent	C2_49,116:pba	NA	memory limit: pba: killed by the memory limit (journal: OOM at the cap); post hoc run: pba: finished, no shares written	results/benchmark/beside/report/S-sizes.tsv; results/benchmark/beside/round7/fills/memory_200g/analysis.json
 a	C2_49,116	fatecompass	-0.0875->-0.0905	delta=-0.003	results/benchmark/beside/report/S-sizes.tsv
-a	C2_49,116_missing	statot	0.109->NA	statot: killed by the memory limit (journal: OOM at the cap)	results/benchmark/beside/report/S-sizes.tsv
+a	C2_49,116_post_hoc	statot	0.1093->0.1014	[0.0185, 0.1773]	results/benchmark/beside/round7/fills/memory_200g/analysis.json
 a	C2_49,116	stemnet	0.0235->-0.1190	delta=-0.142	results/benchmark/beside/report/S-sizes.tsv
-a	C2_49,116_missing	slingshot	-0.612->NA	slingshot: exceeded 30 minutes	results/benchmark/beside/report/S-sizes.tsv
+a	C2_49,116_post_hoc	slingshot	-0.6120->-0.5961	[-0.6818, -0.5158]	results/benchmark/beside/round7/fills/timeouts_8h/analysis.json
 a	C2_49,116	scrl	0.0996->0.0755	delta=-0.0242	results/benchmark/beside/report/S-sizes.tsv
 a	C2_49,116	moscot	-0.6200->-0.6360	delta=-0.0167	results/benchmark/beside/report/S-sizes.tsv
 a	C2_49,116	wot	0.1690->0.2020	delta=0.0326	results/benchmark/beside/report/S-sizes.tsv
 a	C2_49,116	prescient	-0.3160->-0.0854	delta=0.23	results/benchmark/beside/report/S-sizes.tsv
 a	C2_65,075	cellrank	-0.0863->-0.0069	delta=0.0795	results/benchmark/beside/report/S-sizes.tsv
 a	C2_65,075	palantir	-0.6790->-0.1430	delta=0.536	results/benchmark/beside/report/S-sizes.tsv
-a	C2_65,075_missing	pba	0.00351->NA	not a result: results/benchmark/beside/truesize/runs/C2/pba: not yet made (not started: a run under the 32 GiB cap outside a window named by the author); not a result yet, so the scorer does not read it (section 8.3; finding F1)	results/benchmark/beside/report/S-sizes.tsv
+Fig. 3 a	absent	C2_65,075:pba	NA	time limit: pba: exceeded 20952 s (the time limit); post hoc run: failed (exit 245)	results/benchmark/beside/report/S-sizes.tsv; results/benchmark/beside/round7/fills/memory_200g/analysis.json
 a	C2_65,075	fatecompass	-0.0875->-0.0706	delta=0.0168	results/benchmark/beside/report/S-sizes.tsv
-a	C2_65,075_missing	statot	0.109->NA	not a result: results/benchmark/beside/truesize/runs/C2/statot: not yet made (not started: a run under the 32 GiB cap outside a window named by the author); not a result yet, so the scorer does not read it (section 8.3; finding F1)	results/benchmark/beside/report/S-sizes.tsv
+a	C2_65,075	statot	0.1090->0.0897	delta=-0.0197	results/benchmark/beside/report/S-sizes.tsv
 a	C2_65,075	stemnet	0.0235->0.0034	delta=-0.0201	results/benchmark/beside/report/S-sizes.tsv
-a	C2_65,075_missing	slingshot	-0.612->NA	not a result: results/benchmark/beside/truesize/runs/C2/slingshot: exceeded 30 minutes, while sharing the machine: repeated alone first (correction C11); not a result yet, so the scorer does not read it (section 8.3; finding F1)	results/benchmark/beside/report/S-sizes.tsv
+a	C2_65,075_post_hoc	slingshot	-0.6120->-0.5941	[-0.6796, -0.5136]	results/benchmark/beside/round7/fills/timeouts_8h/analysis.json
 a	C2_65,075	scrl	0.0996->0.0466	delta=-0.053	results/benchmark/beside/report/S-sizes.tsv
-a	C2_65,075_missing	moscot	-0.62->NA	moscot: exceeded 30 minutes	results/benchmark/beside/report/S-sizes.tsv
-a	C2_65,075_missing	wot	0.169->NA	not a result: results/benchmark/beside/truesize/runs/C2/wot: not yet made (not started: a run under the 32 GiB cap outside a window named by the author); not a result yet, so the scorer does not read it (section 8.3; finding F1)	results/benchmark/beside/report/S-sizes.tsv
+a	C2_65,075	moscot	-0.6200->-0.6470	delta=-0.0277	results/benchmark/beside/report/S-sizes.tsv
+a	C2_65,075	wot	0.1690->0.1900	delta=0.0208	results/benchmark/beside/report/S-sizes.tsv
 a	C2_65,075	prescient	-0.3160->-0.1310	delta=0.185	results/benchmark/beside/report/S-sizes.tsv
 a	C3_49,116	cellrank	-0.5370->-0.2890	delta=0.248	results/benchmark/beside/report/S-sizes.tsv
 a	C3_49,116	palantir	-2.6400->-4.8300	delta=-2.19	results/benchmark/beside/report/S-sizes.tsv
-a	C3_49,116_missing	pba	-0.228->NA	pba: killed by the memory limit (journal: OOM at the cap)	results/benchmark/beside/report/S-sizes.tsv
+Fig. 3 a	absent	C3_49,116:pba	NA	memory limit: pba: killed by the memory limit (journal: OOM at the cap); post hoc run: failed (exit 245)	results/benchmark/beside/report/S-sizes.tsv; results/benchmark/beside/round7/fills/memory_200g/analysis.json
 a	C3_49,116	fatecompass	-1.1200->-0.0871	delta=1.03	results/benchmark/beside/report/S-sizes.tsv
-a	C3_49,116_missing	statot	-0.346->NA	statot: killed by the memory limit (journal: OOM at the cap)	results/benchmark/beside/report/S-sizes.tsv
-a	C3_49,116_missing	stemnet	-0.109->NA	stemnet: exceeded 30 minutes	results/benchmark/beside/report/S-sizes.tsv
-a	C3_49,116_missing	slingshot	-2.09->NA	slingshot: exceeded 30 minutes	results/benchmark/beside/report/S-sizes.tsv
+a	C3_49,116_post_hoc	statot	-0.3457->-0.5515	[-0.8977, -0.3192]	results/benchmark/beside/round7/fills/memory_200g/analysis.json
+a	C3_49,116_post_hoc	stemnet	-0.1092->-0.1878	[-0.4494, 0.0040]	results/benchmark/beside/round7/fills/timeouts_8h/analysis.json
+a	C3_49,116_post_hoc	slingshot	-2.0925->-2.0925	[-2.9303, -1.5294]	results/benchmark/beside/round7/fills/timeouts_8h/analysis.json
 a	C3_49,116	scrl	-0.6870->-1.1700	delta=-0.48	results/benchmark/beside/report/S-sizes.tsv
 a	C3_49,116	moscot	-2.2200->-2.4300	delta=-0.201	results/benchmark/beside/report/S-sizes.tsv
 a	C3_49,116	wot	-0.4120->-0.4850	delta=-0.0727	results/benchmark/beside/report/S-sizes.tsv
 a	C3_49,116	prescient	-0.5570->-0.7510	delta=-0.194	results/benchmark/beside/report/S-sizes.tsv
 a	C5_47,893	cellrank	-0.4790->-3.1700	delta=-2.69	results/benchmark/beside/report/S-sizes.tsv
-a	C5_47,893_missing	palantir	NA->NA	palantir: finished; no estimate for any scored cell; palantir_fallback: finished; no estimate for any scored cell	results/benchmark/beside/report/S-sizes.tsv
-a	C5_47,893_missing	pba	-0.409->NA	pba: killed by the memory limit (journal: OOM at the cap)	results/benchmark/beside/report/S-sizes.tsv
-a	C5_47,893_missing	fatecompass	NA->NA	fatecompass: finished; no estimate for any scored cell	results/benchmark/beside/report/S-sizes.tsv
-a	C5_47,893_missing	statot	0.0258->NA	statot: killed by the memory limit (journal: OOM at the cap)	results/benchmark/beside/report/S-sizes.tsv
+Fig. 3 a	absent	C5_47,893:palantir	NA	no estimate: palantir: finished; no estimate for any scored cell; palantir_fallback: finished; no estimate for any scored cell	results/benchmark/beside/report/S-sizes.tsv
+Fig. 3 a	absent	C5_47,893:pba	NA	memory limit: pba: killed by the memory limit (journal: OOM at the cap); post hoc run: failed (exit 245)	results/benchmark/beside/report/S-sizes.tsv; results/benchmark/beside/round7/fills/memory_200g/analysis.json
+Fig. 3 a	absent	C5_47,893:fatecompass	NA	no estimate: fatecompass: finished; no estimate for any scored cell	results/benchmark/beside/report/S-sizes.tsv
+a	C5_47,893_post_hoc	statot	0.0258->0.0162	[-0.0033, 0.0376]	results/benchmark/beside/round7/fills/memory_200g/analysis.json
 a	C5_47,893	stemnet	-1.9900->-2.2900	delta=-0.306	results/benchmark/beside/report/S-sizes.tsv
-a	C5_47,893_missing	slingshot	NA->NA	slingshot: exceeded 30 minutes	results/benchmark/beside/report/S-sizes.tsv
+a	C5_47,893_post_hoc	slingshot	-0.1458->-0.1458	[-0.1919, -0.1036]	results/benchmark/beside/round7/fills/timeouts_8h/analysis.json
 a	C5_47,893	scrl	-2.9800->-1.2600	delta=1.72	results/benchmark/beside/report/S-sizes.tsv
 a	C5_47,893	moscot	-1.7300->-1.6700	delta=0.0618	results/benchmark/beside/report/S-sizes.tsv
 a	C5_47,893	wot	0.0308->0.0308	delta=8.29e-06	results/benchmark/beside/report/S-sizes.tsv
 a	C5_47,893	prescient	-2.5800->-1.8200	delta=0.76	results/benchmark/beside/report/S-sizes.tsv
 a	C8_24,885	cellrank	-0.6700->-0.6950	delta=-0.0244	results/benchmark/beside/report/S-sizes.tsv
 a	C8_24,885	palantir	0.4280->0.2660	delta=-0.161	results/benchmark/beside/report/S-sizes.tsv
-a	C8_24,885_missing	pba	0.547->NA	not a result: results/benchmark/beside/truesize/runs/C8/pba: not yet made (not started: a run under the 32 GiB cap outside a window named by the author); not a result yet, so the scorer does not read it (section 8.3; finding F1)	results/benchmark/beside/report/S-sizes.tsv
+a	C8_24,885	pba	0.5470->-0.2540	delta=-0.801	results/benchmark/beside/report/S-sizes.tsv
 a	C8_24,885	fatecompass	-0.9580->-0.8490	delta=0.109	results/benchmark/beside/report/S-sizes.tsv
-a	C8_24,885_missing	statot	0.443->NA	not a result: results/benchmark/beside/truesize/runs/C8/statot: not yet made (not started: a run under the 32 GiB cap outside a window named by the author); not a result yet, so the scorer does not read it (section 8.3; finding F1)	results/benchmark/beside/report/S-sizes.tsv
+a	C8_24,885	statot	0.4430->0.3840	delta=-0.0594	results/benchmark/beside/report/S-sizes.tsv
 a	C8_24,885	stemnet	-1.3200->-1.3300	delta=-0.00734	results/benchmark/beside/report/S-sizes.tsv
 a	C8_24,885	slingshot	-0.2860->-0.2860	delta=0	results/benchmark/beside/report/S-sizes.tsv
 a	C8_24,885	scrl	-1.4800->-1.0900	delta=0.393	results/benchmark/beside/report/S-sizes.tsv
 a	C8_24,885	moscot	-0.7680->-0.3840	delta=0.384	results/benchmark/beside/report/S-sizes.tsv
 a	C8_24,885	wot	-0.3060->-0.3420	delta=-0.0358	results/benchmark/beside/report/S-sizes.tsv
 a	C8_24,885	prescient	0.0700->-0.0597	delta=-0.13	results/benchmark/beside/report/S-sizes.tsv
+a	C4_49,116_post_hoc	cellrank	-0.4173->-0.0542	[-0.1803, 0.0747]	results/benchmark/beside/round7/fills/memory_200g/analysis.json
+a	C4_49,116_post_hoc	palantir	-0.0611->-2.1320	[-2.4510, -1.8095]	results/benchmark/beside/round7/fills/memory_200g/analysis.json
+Fig. 3 a	absent	C4_49,116:pba	NA	not run: not started	results/benchmark/beside/round7/fills/memory_200g/analysis.json
+a	C4_49,116_post_hoc	fatecompass	-0.5999->-0.0441	[-0.1189, 0.0181]	results/benchmark/beside/round7/fills/memory_200g/analysis.json
+a	C4_49,116_post_hoc	statot	0.2047->0.1294	[-0.0518, 0.2939]	results/benchmark/beside/round7/fills/memory_200g/analysis.json
+a	C4_49,116_post_hoc	stemnet	0.5252->0.5033	[0.3722, 0.6199]	results/benchmark/beside/round7/fills/memory_200g/analysis.json
+a	C4_49,116_post_hoc	slingshot	-0.0070->-0.0070	[-0.0092, -0.0047]	results/benchmark/beside/round7/fills/memory_200g/analysis.json
+a	C4_49,116_post_hoc	scrl	0.3966->0.4768	[0.3678, 0.5783]	results/benchmark/beside/round7/fills/memory_200g/analysis.json
+a	C4_49,116_post_hoc	moscot	-0.6231->-0.6879	[-0.9657, -0.4300]	results/benchmark/beside/round7/fills/memory_200g/analysis.json
+a	C4_49,116_post_hoc	wot	-0.1147->-0.1495	[-0.3370, 0.0304]	results/benchmark/beside/round7/fills/memory_200g/analysis.json
+a	C4_49,116_post_hoc	prescient	-0.4410->-0.3636	[-0.6155, -0.1228]	results/benchmark/beside/round7/fills/memory_200g/analysis.json
 b	rank_bounds_8	C2_49116	[-0.10204409386667768, 0.049854938739591514]	u95=0.10234965545557867; paired=-0.0314->-0.0306	manuscript_benchmark/reviews/round3_2026_12_02/size_medians.json
-b	rank_bounds_8	C2_65075	[None, None]	u95=None; paired=-0.0314->-0.0017	manuscript_benchmark/reviews/round3_2026_12_02/size_medians.json
+b	rank_bounds_8_post_hoc	C2_49116	[-0.03057542975101135, 0.049854938739591514]	paired=0.0235->0.0242; methods=cellrank,moscot,prescient,scrl,statot,stemnet,wot; post hoc=statot	results/benchmark/beside/sizes/C2.json + results/benchmark/beside/round7/fills
+b	rank_bounds_8	C2_65075	[-0.0017110499202090956, 0.025026313223127705]	u95=0.07797385629770764; paired=0.0235->0.0034	manuscript_benchmark/reviews/round3_2026_12_02/size_medians.json
 b	rank_bounds_8	C3_49116	[-1.796202828537411, -0.3872645564388939]	u95=-0.23121603741908778; paired=-0.5571->-0.7511	manuscript_benchmark/reviews/round3_2026_12_02/size_medians.json
+b	rank_bounds_8_post_hoc	C3_49116	[-0.6512922679234807, -0.5182712755475448]	paired=-0.5372->-0.5515; methods=cellrank,moscot,prescient,scrl,statot,stemnet,wot; post hoc=statot,stemnet	results/benchmark/beside/sizes/C3.json + results/benchmark/beside/round7/fills
 b	rank_bounds_8	C5_47893	[-2.0551025773674243, -1.4657742642842566]	u95=-1.3217424826090323; paired=-1.8604->-1.7455	manuscript_benchmark/reviews/round3_2026_12_02/size_medians.json
-b	rank_bounds_8	C8_24885	[-0.8915415732964707, -0.3627570812849441]	u95=-0.1466569434543353; paired=-0.7193->-0.5393	manuscript_benchmark/reviews/round3_2026_12_02/size_medians.json
+b	rank_bounds_8_post_hoc	C5_47893	[-1.745475026311642, -1.4657742642842566]	paired=-1.7347->-1.6729; methods=cellrank,moscot,prescient,scrl,statot,stemnet,wot; post hoc=statot	results/benchmark/beside/sizes/C5.json + results/benchmark/beside/round7/fills
+b	rank_bounds_8	C8_24885	[-0.3627570812849441, -0.3627570812849441]	u95=-0.1554621178287146; paired=-0.4881->-0.3628	manuscript_benchmark/reviews/round3_2026_12_02/size_medians.json
+b	rank_bounds_8_post_hoc	C4_49116	[-0.10182512168354474, 0.03762870273953872]	paired=-0.1147->-0.0542; methods=cellrank,moscot,prescient,scrl,statot,stemnet,wot; post hoc=cellrank,moscot,prescient,scrl,statot,stemnet,wot	results/benchmark/beside/round7/fills
 c	improved_all21	C2:cellrank	0.045668	all21=True	manuscript_benchmark/reviews/round3_2026_12_02/calibration.json
 c	improved_all21	C2:palantir	0.001364	all21=True	manuscript_benchmark/reviews/round3_2026_12_02/calibration.json
 c	improved_all21	C2:pba	0.066623	all21=True	manuscript_benchmark/reviews/round3_2026_12_02/calibration.json

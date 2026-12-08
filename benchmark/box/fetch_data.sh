@@ -74,7 +74,7 @@ for r in rows:
     if fetched and not r['url'].startswith(('https://', 'http://' if h == 'box-record' else 'https://')): bad.append((r['file'], 'url'))
     if h not in ('box', 'box-record', 'box-extract', 'build', 'optional', 'optional-extract', 'rehearsal'): bad.append((r['file'], 'how'))
     if h.endswith('extract') and r['from_zip'] == '-': bad.append((r['file'], 'from_zip'))
-    if not r['harness_path'].startswith('/home/zeyufu/Desktop/data/datasets/'): bad.append((r['file'], 'path'))
+    if not r['harness_path'].startswith('~/Desktop/data/datasets/'): bad.append((r['file'], 'path'))
 print(f'datasets.tsv: {len(rows)} rows checked', 'problems: ' + str(bad) if bad else 'ok')
 sys.exit(1 if bad else 0)
 PY

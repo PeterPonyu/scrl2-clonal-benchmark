@@ -1,6 +1,6 @@
-# Public Data Record — scRL2 Clonal Benchmark
+# Public Data Record: Clonal Fate-Probability Benchmark
 
-All sixteen real single-cell datasets analysed in the benchmark are publicly available from their original archives (raw expression files are not redistributed in the code repository):
+All sixteen single-cell datasets analysed in this benchmark are obtained from public repositories (raw expression matrices are not redistributed here):
 
 | ID | Tier | Dataset | Public Source |
 |---|---|---|---|
@@ -21,4 +21,4 @@ All sixteen real single-cell datasets analysed in the benchmark are publicly ava
 | T4 | 2 | Mouse lung regeneration | GEO GSE141259; Figshare 25038224 |
 | T5 | 2 | Young and old mouse haematopoiesis | GEO GSE255019 |
 
-All derived numerical source tables (97 files plus `CONTENTS.tsv` in `scRL2-source-tables.zip`) and `Supplementary_Source_Data.xlsx` are deposited on Figshare (`doi:10.6084/m9.figshare.35203654`).
+Derived source tables (230 files plus `CONTENTS.tsv` in `scRL2-source-tables.zip`) and `Supplementary_Source_Data.xlsx` are deposited on Figshare (`doi:10.6084/m9.figshare.35203654`).

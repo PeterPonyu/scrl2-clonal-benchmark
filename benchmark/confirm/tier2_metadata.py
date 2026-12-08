@@ -18,7 +18,7 @@ import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
-PUB = '/home/zeyufu/Desktop/data/datasets/DevelopmentDatasets/public'
+PUB = '~/Desktop/data/datasets/DevelopmentDatasets/public'
 SECTION14 = {   # PROTOCOL.md, section 14, tier 2: the annotation column, the start population, the end populations
     'setty': ('clusters', ['HSC_1', 'HSC_2'], ['Ery_2', 'Mono_2', 'DCs', 'CLP', 'Mega']),
     'pancreas': ('clusters', ['Ngn3 low EP'], ['Alpha', 'Beta', 'Delta', 'Epsilon']),

@@ -1,6 +1,6 @@
 # Gate 1b, STEMNET: check of the runner's output handling on 300 synthetic cells (not the gate-1b run; no real data).
 # Synthetic smoke test of the runner's post-processing (not the gate-1b run; no real data).
-.libPaths(c("/home/zeyufu/Desktop/labs/active/scrl2-paper/env/bench-r/library/stemnet", .Library))
+.libPaths(c("env/bench-r/library/stemnet", .Library))
 suppressPackageStartupMessages(library(STEMNET))
 set.seed(1); n <- 300; g <- 20
 data <- matrix(rnorm(n * g), n, g, dimnames = list(as.character(0:(n-1)), paste0("g", 1:g)))

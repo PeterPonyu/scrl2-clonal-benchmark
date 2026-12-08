@@ -1,4 +1,4 @@
-[setup 2026-12-01T08:54:27Z] DRY RUN on zeyufu-ROG-Strix-SCAR-18-G835LX-G835LX: no network, nothing installed; plan for BOX=/root/bench, capsule ~/Desktop/labs/active/scrl2-paper
+[setup 2026-12-01T08:54:27Z] DRY RUN on workstation: no network, nothing installed; plan for BOX=/root/bench, capsule ~/Desktop/labs/active/scrl2-paper
 [setup 2026-12-01T08:54:27Z] env main: python 3.12.16, 26 conda + 84 pip packages; patch: ; imports: cellrank palantir scRL ot scanpy torch lineagesim
 [setup 2026-12-01T08:54:27Z] env pba: python 3.8.20, 37 conda + 0 pip packages; patch: ; imports: numpy
 [setup 2026-12-01T08:54:27Z] env fatecompass: python 3.8.17, 26 conda + 47 pip packages; patch: ; imports: anndata scanpy scvelo

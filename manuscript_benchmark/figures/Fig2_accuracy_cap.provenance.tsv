@@ -108,18 +108,46 @@ a	skill_heatmap	C5:prescient	-2.5800	-2.97 to -2.27	results/benchmark/confirm/ta
 a	skill_heatmap	C8:prescient	0.0700	-0.244 to 0.378	results/benchmark/confirm/tables/T2.tsv
 a	skill_heatmap	C1:prescient	-9.5200	-15.8 to -6.59	results/benchmark/confirm/tables/T2.tsv
 a	skill_heatmap	C7:prescient	-0.6290	-0.734 to -0.527	results/benchmark/confirm/tables/T2.tsv
+a	skill_heatmap_post_hoc	B6:stemnet	-2.1591	[-5.3199, -1.1625]	results/benchmark/beside/round7/fills/timeouts_8h/analysis.json
+a	skill_heatmap_post_hoc	C5:slingshot	-0.1458	[-0.1919, -0.1036]	results/benchmark/beside/round7/fills/timeouts_8h/analysis.json
+Fig. 2 a	absent	B6:cellrank	NA	error: cellrank: failed (exit 1); cellrank_remedy_direct: failed (exit 1)	results/benchmark/confirm/tables/T2.tsv
+Fig. 2 a	absent	B9:cellrank	NA	error: cellrank: failed (exit 1); cellrank_remedy_direct: failed (exit 1)	results/benchmark/confirm/tables/T2.tsv
+Fig. 2 a	absent	C5:palantir	NA	no estimate: palantir: finished; no estimate for any scored cell; palantir_fallback: finished; no estimate for any scored cell	results/benchmark/confirm/tables/T2.tsv
+Fig. 2 a	absent	C5:fatecompass	NA	no estimate: fatecompass: finished; no estimate for any scored cell	results/benchmark/confirm/tables/T2.tsv
+Fig. 2 a	absent	B6:slingshot	NA	time limit: slingshot: exceeded 30 minutes; post hoc run: slingshot: exceeded 28800 s (the time limit)	results/benchmark/confirm/tables/T2.tsv; results/benchmark/beside/round7/fills/timeouts_8h/analysis.json
+Fig. 2 a	absent	B6:scrl	NA	error: scrl: failed (exit 1)	results/benchmark/confirm/tables/T2.tsv
+Fig. 2 a	absent	B1:moscot	NA	not applicable: not in the matrix	results/benchmark/confirm/tables/T2.tsv
+Fig. 2 a	absent	B2:moscot	NA	not applicable: not in the matrix	results/benchmark/confirm/tables/T2.tsv
+Fig. 2 a	absent	B6:moscot	NA	not applicable: not in the matrix	results/benchmark/confirm/tables/T2.tsv
+Fig. 2 a	absent	B9:moscot	NA	not applicable: not in the matrix	results/benchmark/confirm/tables/T2.tsv
+Fig. 2 a	absent	B11:moscot	NA	not applicable: not in the matrix	results/benchmark/confirm/tables/T2.tsv
+Fig. 2 a	absent	B1:wot	NA	not applicable: not in the matrix	results/benchmark/confirm/tables/T2.tsv
+Fig. 2 a	absent	B2:wot	NA	not applicable: not in the matrix	results/benchmark/confirm/tables/T2.tsv
+Fig. 2 a	absent	B6:wot	NA	not applicable: not in the matrix	results/benchmark/confirm/tables/T2.tsv
+Fig. 2 a	absent	B9:wot	NA	not applicable: not in the matrix	results/benchmark/confirm/tables/T2.tsv
+Fig. 2 a	absent	B11:wot	NA	not applicable: not in the matrix	results/benchmark/confirm/tables/T2.tsv
+Fig. 2 a	absent	B1:prescient	NA	not applicable: not in the matrix	results/benchmark/confirm/tables/T2.tsv
+Fig. 2 a	absent	B2:prescient	NA	not applicable: not in the matrix	results/benchmark/confirm/tables/T2.tsv
+Fig. 2 a	absent	B6:prescient	NA	not applicable: not in the matrix	results/benchmark/confirm/tables/T2.tsv
+Fig. 2 a	absent	B9:prescient	NA	not applicable: not in the matrix	results/benchmark/confirm/tables/T2.tsv
+Fig. 2 a	absent	B11:prescient	NA	not applicable: not in the matrix	results/benchmark/confirm/tables/T2.tsv
+b	common8_outside_snapshot_median	C2	0.023393	[-0.050787, 0.091295]	manuscript_benchmark/reviews/round4_2026_12_06/a1_outside_snapshot.json
 b	common8_median	C2	0.013527	[-0.054694, 0.077590]	manuscript_benchmark/reviews/round3_2026_12_02/median_sensitivity.json
 b	all_available_median	C2	-0.086342	[-0.125961, -0.014356]	manuscript_benchmark/reviews/round3_2026_12_02/median_sensitivity.json
 b	cov90_median	C2	-0.041415	n=10	manuscript_benchmark/reviews/round3_2026_12_02/median_sensitivity.json
+b	common8_outside_snapshot_median	C3	-0.538669	[-0.851137, -0.327258]	manuscript_benchmark/reviews/round4_2026_12_06/a1_outside_snapshot.json
 b	common8_median	C3	-0.474820	[-0.741398, -0.265812]	manuscript_benchmark/reviews/round3_2026_12_02/median_sensitivity.json
 b	all_available_median	C3	-0.557138	[-0.976468, -0.330557]	manuscript_benchmark/reviews/round3_2026_12_02/median_sensitivity.json
 b	cov90_median	C3	-0.547191	n=10	manuscript_benchmark/reviews/round3_2026_12_02/median_sensitivity.json
+b	common8_outside_snapshot_median	C4	-0.305316	[-0.472371, -0.119966]	manuscript_benchmark/reviews/round4_2026_12_06/a1_outside_snapshot.json
 b	common8_median	C4	-0.265949	[-0.418085, -0.077848]	manuscript_benchmark/reviews/round3_2026_12_02/median_sensitivity.json
 b	all_available_median	C4	-0.114668	[-0.298063, -0.032187]	manuscript_benchmark/reviews/round3_2026_12_02/median_sensitivity.json
 b	cov90_median	C4	-0.087867	n=10	manuscript_benchmark/reviews/round3_2026_12_02/median_sensitivity.json
+b	common8_outside_snapshot_median	C5	-1.130905	[-1.340038, -0.984639]	manuscript_benchmark/reviews/round4_2026_12_06/a1_outside_snapshot.json
 b	common8_median	C5	-1.106850	[-1.298178, -0.966564]	manuscript_benchmark/reviews/round3_2026_12_02/median_sensitivity.json
 b	all_available_median	C5	-1.106850	[-1.298178, -0.966564]	manuscript_benchmark/reviews/round3_2026_12_02/median_sensitivity.json
 b	cov90_median	C5	-0.479043	n=7	manuscript_benchmark/reviews/round3_2026_12_02/median_sensitivity.json
+b	common8_outside_snapshot_median	C8	-0.523450	[-0.632268, -0.180182]	manuscript_benchmark/reviews/round4_2026_12_06/a1_outside_snapshot.json
 b	common8_median	C8	-0.488063	[-0.605495, -0.235849]	manuscript_benchmark/reviews/round3_2026_12_02/median_sensitivity.json
 b	all_available_median	C8	-0.305820	[-0.470629, -0.203803]	manuscript_benchmark/reviews/round3_2026_12_02/median_sensitivity.json
 b	cov90_median	C8	-0.296017	n=10	manuscript_benchmark/reviews/round3_2026_12_02/median_sensitivity.json

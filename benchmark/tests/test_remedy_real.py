@@ -26,7 +26,7 @@ import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
-MAIN = '/home/zeyufu/Desktop/labs/active/scrl2-paper'
+MAIN = '.'
 sys.path.insert(0, os.path.join(ROOT, 'benchmark', 'staged'))
 import remedy_real as R  # noqa: E402
 

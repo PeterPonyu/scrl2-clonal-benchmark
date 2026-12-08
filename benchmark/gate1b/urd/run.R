@@ -26,7 +26,7 @@
 # two tips per cell; NA where neither tip's walks visited the cell), raw_Reprogrammed, raw_Failed (visitfreq.raw.*).
 # The clone column is never read; no score against any truth is computed.
 t0 <- proc.time()[["elapsed"]]
-ROOT <- "/home/zeyufu/Desktop/labs/active/scrl2-paper"
+ROOT <- "."
 LIB <- file.path(ROOT, "env", "bench-r", "library", "urd")
 OUT <- file.path(ROOT, "results", "benchmark", "gate1b", "urd")
 .libPaths(c(LIB, .Library))

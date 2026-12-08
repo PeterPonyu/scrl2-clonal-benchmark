@@ -1,4 +1,4 @@
-[setup 2026-12-01T08:54:28Z] DRY RUN on zeyufu-ROG-Strix-SCAR-18-G835LX-G835LX: no network, nothing installed; plan for BOX=/root/bench, capsule ~/Desktop/labs/active/scrl2-paper; the REHEARSAL: env/matrix and fatecompass only, reserve 4 GiB
+[setup 2026-12-01T08:54:28Z] DRY RUN on workstation: no network, nothing installed; plan for BOX=/root/bench, capsule ~/Desktop/labs/active/scrl2-paper; the REHEARSAL: env/matrix and fatecompass only, reserve 4 GiB
 [setup 2026-12-01T08:54:28Z] env fatecompass: python 3.8.17, 26 conda + 47 pip packages; patch: ; imports: anndata scanpy scvelo
 [setup 2026-12-01T08:54:28Z] env matrix: uv venv, CPython 3.13.7, 65 pinned packages; imports: numpy scipy pandas anndata scanpy sklearn h5py leidenalg igraph umap pynndescent palantir cellrank pytest
 [setup 2026-12-01T08:54:28Z] source fatecompass: github:sarajimenez/fatecompass at dd0af7012e1f6725c3e4f8e6c516a9da2b8334c7 -> env/bench-src/fatecompass ; 90 files checked

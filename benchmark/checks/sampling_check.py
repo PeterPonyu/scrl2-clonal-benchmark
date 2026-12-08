@@ -36,7 +36,7 @@ import scipy.sparse as sp
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
-D = '/home/zeyufu/Desktop/data/datasets/LineageTraced/weinreb2020_invitro_metadata_geo'
+D = '~/Desktop/data/datasets/LineageTraced/weinreb2020_invitro_metadata_geo'
 STEM = 'GSM4185642_stateFate_inVitro'
 OUT = os.path.join(ROOT, 'results', 'benchmark', 'checks', 'sampling_check.json')
 REPS = 2000
