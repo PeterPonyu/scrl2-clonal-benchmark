@@ -21,4 +21,4 @@ All sixteen single-cell datasets analysed in this benchmark are obtained from pu
 | T4 | 2 | Mouse lung regeneration | GEO GSE141259; Figshare 25038224 |
 | T5 | 2 | Young and old mouse haematopoiesis | GEO GSE255019 |
 
-Derived source tables (115 files plus `CONTENTS.tsv` in `scRL2-source-tables.zip`) and `Supplementary_Source_Data.xlsx` are deposited on Figshare (`doi:10.6084/m9.figshare.35203654`).
+Derived source tables (118 files plus `CONTENTS.tsv` in `scRL2-source-tables.zip`) and `Supplementary_Source_Data.xlsx` are deposited on Figshare (`doi:10.6084/m9.figshare.35203654`).
