@@ -37,7 +37,7 @@ if [ -z "${WINDOW_INHIBITED:-}" ]; then
 fi
 LOG="${WINDOW_LOG:-results/benchmark/stagec/window.log}"
 MS="env/matrix/bin/python -I benchmark/stagec/machine_state.py"
-STUDY="${WINDOW_STUDY_DIR:-~/Desktop/labs/active/scrl3-design/code}"
+STUDY="${WINDOW_STUDY_DIR:-../external_study/code}"
 parent=$(ps -o ppid= -p $$ | tr -d ' ')       # systemd-inhibit, which ran this shell
 if ! others=$($MS drivers --exclude $$ "$parent"); then
   printf 'other benchmark runs are going: the window needs the machine to itself:\n%s\n' "$others" >&2; exit 3

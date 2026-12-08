@@ -21,7 +21,7 @@ Raw single-cell expression files (`*.h5ad`) and processed result tables are stor
 ## Layout
 
 - `benchmark/`: Benchmark harness, method adapters, simulation generators, scoring code, extended evaluations, and unit tests.
-- `notes/benchmark/`: Evaluation protocol (`PROTOCOL.md`, `PROTOCOL.sha256`) and candidate method screen (`TOOLS_NOT_ENTERED.tsv`).
+- `notes/benchmark/`: Evaluation protocol (`PROTOCOL.md`, `PROTOCOL.sha256`), logged protocol deviations (`DEVIATIONS.md`), and candidate method screen (`TOOLS_NOT_ENTERED.tsv`).
 - `DATA_RECORD.md`: Public accessions (GEO, Figshare, scLTdb) for all sixteen single-cell datasets.
 
 ## License

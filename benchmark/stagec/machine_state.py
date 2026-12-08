@@ -8,7 +8,7 @@ merely mentions a script's name (an echo, a log message) is not that script runn
   needs the machine to itself.
 - `study DIR`: the shells running a script under DIR, the script's argument resolved against the process's working
   directory. Another study's job on this machine stops itself at its next unit boundary once a window is open
-  (its own check, scrl3-design/code/machine.py, looks for a shell running benchmark/stagec/window.sh).
+  (its own check, external_study/machine.py, looks for a shell running benchmark/stagec/window.sh).
 - `wait-study DIR --timeout S --log FILE`: waits until `study DIR` finds nothing, polling every 10 s, and writes the wait
   to FILE; exit 1 if something is still there after S seconds. It sends no signal to anything.
 - `memory --min-gib G`: exit 1, with the figure, if MemAvailable is below G GiB (the capped wrapper starts a heavy run

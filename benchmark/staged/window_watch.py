@@ -22,7 +22,7 @@ ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 sys.path.insert(0, os.path.join(ROOT, 'benchmark', 'stagec'))
 import machine_state as MS  # noqa: E402
 
-STUDY = '~/Desktop/labs/active/scrl3-design/code'      # as benchmark/stagec/window.sh waits for it
+STUDY = '../external_study/code'      # as benchmark/stagec/window.sh waits for it
 OURS = ('benchmark/stagec/window.sh', 'benchmark/staged/run_real.sh', 'benchmark/stageb/run_capped.sh',
         'benchmark/stageb/slot.sh')
 PSI = f'/sys/fs/cgroup/user.slice/user-{os.getuid()}.slice/user@{os.getuid()}.service/memory.pressure'
