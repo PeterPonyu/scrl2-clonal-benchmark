@@ -1,2 +1,0 @@
-matrix: 65 pins; not from pip: none
-make_pins --dry-run: pins/ is up to date with the laptop's environments and locks

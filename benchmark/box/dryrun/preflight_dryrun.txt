@@ -1,7 +1,0 @@
-image_tag                          skipped (dry run): would run curl -s -o /dev/null -w "%{http_code}" https://hub.docker.com/v2/repositories/library/ubuntu/tags/noble-20261024.1
-scripts                            ok: bash -n and py_compile pass for every script
-capsule                            ok: capsule-67702a3c39d8.tar.gz, 25762 kB, capsule of scrl2-paper: commit 67702a3c39d8865804f83552f824c58ddbddd24d (67702a3c); buil
-ssh_key                            ok: ~/.ssh/id_ed25519 present
-vastai_cli                         ok: 1.11.0
-inhibit                            ok: sleep, idle and the lid switch can be held (logind lists the lock)
-preflight: PASS (record: <scratch>/preflight-dry.json)

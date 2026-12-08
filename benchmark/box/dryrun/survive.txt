@@ -1,5 +1,0 @@
-the starting shell was killed by its time limit (exit 124)
-ok   the unit is still active after its starting shell was killed
-ok   logind lists its sleep and lid-switch lock
-ok   stopped cleanly afterwards (no unit left)
-survival test: all checks passed

@@ -1,9 +1,0 @@
-protocol section 14 table: matches the builder
-T1 setty: ok
-T2 pancreas: ok
-T3 dentate: ok
-T4 lung: ok
-T5 hemato: ok
-synthetic records: every builder ran and every check passed (hemato: 45 annotated cells of 50 barcodes, 10 gene-expression features)
-T3 dentate: left out (ValueError: not an HDF5 loom: 31 bytes beginning b'<html><b')
-an HTML page instead of the loom: left out - ValueError: not an HDF5 loom: 31 bytes beginning b'<html><b'

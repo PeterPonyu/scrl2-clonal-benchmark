@@ -1,4 +1,0 @@
-name	url	commit	dest	fetch	patch
-pba	https://github.com/AllonKleinLab/PBA.git	ad85593b3c33ed26448cca6afa85f3338a9db64e	env/bench-src/pba	github:AllonKleinLab/PBA	benchmark/gate1b/pba/py3_print.patch
-fatecompass	https://github.com/sarajimenez/fatecompass.git	dd0af7012e1f6725c3e4f8e6c516a9da2b8334c7	env/bench-src/fatecompass	github:sarajimenez/fatecompass	
-stemnet	https://archive.git.embl.org/velten/STEMNET.git	76e1a6e315d5de2df4267543b9b42b1ab7a15fe5	env/bench-src/stemnet/src	git:https://archive.git.embl.org/velten/STEMNET.git	

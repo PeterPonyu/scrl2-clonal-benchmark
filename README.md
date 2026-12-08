@@ -1,6 +1,6 @@
 # Clonal Fate-Probability Benchmark
 
-Code, locked protocol, verification scripts, figures, and LaTeX manuscript sources for:
+Benchmark harness, method adapters, simulation code, and evaluation protocol for:
 
 > **Single-cell fate-probability methods rarely predict clonal output better than terminal-cell abundance**  
 > Zeyu Fu (ORCID: 0009-0001-8329-0108), Army Medical University
@@ -11,28 +11,18 @@ Eleven fate-probability methods were evaluated against sampled clonal output acr
 
 ## Repositories and archives
 
-Raw single-cell expression files (`*.h5ad`) and full precomputed result archives are stored outside Git to keep this repository lightweight:
+Raw single-cell expression files (`*.h5ad`) and processed result tables are stored outside Git:
 
-- GitHub (code, protocol, figures, and LaTeX sources): https://github.com/PeterPonyu/scrl2-clonal-benchmark
-- Zenodo (archived code release): https://doi.org/10.5281/zenodo.24773995
-- Figshare (`scRL2-source-tables.zip` and `Supplementary_Source_Data.xlsx`): https://doi.org/10.6084/m9.figshare.35203654
+- GitHub (benchmark software and protocol): https://github.com/PeterPonyu/scrl2-clonal-benchmark
+- Zenodo (archived software release): https://doi.org/10.5281/zenodo.24773995
+- Figshare (processed result tables `Supplementary_Source_Data.xlsx` and `scRL2-source-tables.zip`): https://doi.org/10.6084/m9.figshare.35203654
 - Benchmarked `scRL` software (v2.0.0): https://github.com/PeterPonyu/scRL (https://doi.org/10.5281/zenodo.24485926)
 
 ## Layout
 
-- `benchmark/`: Benchmark harness, method adapters, simulation generators, scoring code, post-hoc evaluations, and unit tests.
-- `notes/benchmark/`: Locked protocol (`PROTOCOL.md`, `PROTOCOL.sha256`), deviation record (`DEVIATIONS.md`), and external dataset eligibility records.
-- `manuscript_benchmark/`: LaTeX sources (`latex/`), supplement builder (`build_supplement.py`), numerical verifier (`verify_numbers.py`), figure SVGs and HTML viewer (`figures/`), and manuscript builder (`build_latex.py`).
+- `benchmark/`: Benchmark harness, method adapters, simulation generators, scoring code, extended evaluations, and unit tests.
+- `notes/benchmark/`: Evaluation protocol (`PROTOCOL.md`, `PROTOCOL.sha256`) and candidate method screen (`TOOLS_NOT_ENTERED.tsv`).
 - `DATA_RECORD.md`: Public accessions (GEO, Figshare, scLTdb) for all sixteen single-cell datasets.
-
-## Verification and build
-
-After unpacking `scRL2-source-tables.zip` (from Figshare) or running with the local `results/benchmark/` directory in place:
-
-```sh
-python3 manuscript_benchmark/verify_numbers.py
-python3 manuscript_benchmark/build_latex.py
-```
 
 ## License
 

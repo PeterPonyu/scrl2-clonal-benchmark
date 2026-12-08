@@ -1,8 +1,0 @@
-scratch commit 67702a3c39d8 on top of 1f6817989247 (the repository untouched)
-capsule: <scratch>/capsule-commit/capsule-67702a3c39d8.tar.gz
-  commit 67702a3c39d8865804f83552f824c58ddbddd24d (67702a3c)
-  11715 files, 41930 kB unpacked, 25762 kB compressed (frozen CellTag inputs 19202 kB unpacked)
-  sha256 c843af1756acc5829b918cc85605709455a01ad168ade9920dcafea7606fb94a; self-check against CAPSULE-SHA256.txt: ok
-  run_capped.sh reads BENCH_TIME_LIMIT: lim="${BENCH_TEST_TIMEOUT:-${BENCH_TIME_LIMIT:-1800}}"
-  run lists: results/benchmark/box/rehearsal/RUNLIST.tsv results/benchmark/box/RUNLIST.tsv 
-  upload at the laptop's ~0.45 MB/s: about 58 s
