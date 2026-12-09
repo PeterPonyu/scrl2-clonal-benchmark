@@ -215,13 +215,13 @@ def main() -> None:
                     n_ok,
                     rec["failed"],
                     rec["remedied"],
-                    "" if mean_cov is None else f"{mean_cov:.4f}",
-                    "" if mean_sk_t is None else f"{mean_sk_t:.4f}",
-                    "" if sd_sk_t is None else f"{sd_sk_t:.4f}",
-                    "" if mean_sk_c is None else f"{mean_sk_c:.4f}",
-                    "" if mean_rho is None else f"{mean_rho:.4f}",
-                    "" if mean_sh is None else ";".join(f"{x:.4f}" for x in mean_sh),
-                    "" if mean_tr is None else ";".join(f"{x:.4f}" for x in mean_tr),
+                    "" if mean_cov is None else f"{mean_cov:.6f}",
+                    "" if mean_sk_t is None else f"{mean_sk_t:.6f}",
+                    "" if sd_sk_t is None else f"{sd_sk_t:.6f}",
+                    "" if mean_sk_c is None else f"{mean_sk_c:.6f}",
+                    "" if mean_rho is None else f"{mean_rho:.6f}",
+                    "" if mean_sh is None else ";".join(f"{x:.6f}" for x in mean_sh),
+                    "" if mean_tr is None else ";".join(f"{x:.6f}" for x in mean_tr),
                 ]
             )
         gen_node["median_entrant_skill_vs_true"] = float(np.median(med_true_all)) if med_true_all else None
