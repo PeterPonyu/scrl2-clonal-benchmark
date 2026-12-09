@@ -1,0 +1,489 @@
+{
+  "generated_utc": "2026-12-06T13:36:45Z",
+  "note": "Frozen open-split within-cohort recalibration coefficients for A3 Part 3 sealed reserved test. Reserved clones were NEVER read.",
+  "n_evaluated_pairs": 52,
+  "datasets": {
+    "C2": {
+      "name": "cytokine",
+      "fates": [
+        "Ba",
+        "Er",
+        "Ma",
+        "Mk",
+        "Mo",
+        "Neu",
+        "cDC",
+        "pDC1"
+      ],
+      "open_n_clones": 622,
+      "open_n_cells": 933,
+      "clone_constant": [
+        0.07515645751176296,
+        0.02676604130530345,
+        0.009114627404524171,
+        0.03353826087791227,
+        0.6112422635840932,
+        0.20310384493404177,
+        0.029407244238433945,
+        0.011671260143928957
+      ],
+      "floor_row": [
+        0.1088209858748919,
+        0.11891034880368982,
+        0.01859325454021332,
+        0.04179878927644855,
+        0.4832804842894206,
+        0.20495820121072356,
+        0.016863649466705103,
+        0.006774286537907178
+      ],
+      "methods": {
+        "cellrank": {
+          "evaluated": true,
+          "run": "cellrank_remedy_direct",
+          "coverage_open": 1.0,
+          "alpha": 0.3913834772324569
+        },
+        "palantir": {
+          "evaluated": true,
+          "run": "palantir_fallback",
+          "coverage_open": 1.0,
+          "alpha": 0.06079636910306694
+        },
+        "pba": {
+          "evaluated": true,
+          "run": "pba",
+          "coverage_open": 1.0,
+          "alpha": 0.4604630588740624
+        },
+        "fatecompass": {
+          "evaluated": true,
+          "run": "fatecompass",
+          "coverage_open": 0.06109324758842444,
+          "alpha": 0.13546566606145555
+        },
+        "statot": {
+          "evaluated": true,
+          "run": "statot",
+          "coverage_open": 1.0,
+          "alpha": 0.5377475976897471
+        },
+        "stemnet": {
+          "evaluated": true,
+          "run": "stemnet",
+          "coverage_open": 1.0,
+          "alpha": 0.4673325642444643
+        },
+        "slingshot": {
+          "evaluated": true,
+          "run": "slingshot",
+          "coverage_open": 1.0,
+          "alpha": 9.447286016586228e-16
+        },
+        "scrl": {
+          "evaluated": true,
+          "run": "scrl",
+          "coverage_open": 1.0,
+          "alpha": 0.5359173663581326
+        },
+        "moscot": {
+          "evaluated": true,
+          "run": "moscot",
+          "coverage_open": 1.0,
+          "alpha": 0.263193297342443
+        },
+        "wot": {
+          "evaluated": true,
+          "run": "wot",
+          "coverage_open": 1.0,
+          "alpha": 0.617563671333968
+        },
+        "prescient": {
+          "evaluated": true,
+          "run": "prescient",
+          "coverage_open": 1.0,
+          "alpha": 0.348994371648526
+        }
+      }
+    },
+    "C3": {
+      "name": "ctm_lsk",
+      "fates": [
+        "Baso/Eos",
+        "Ccr7_DC",
+        "Ery/Meg",
+        "Lym",
+        "Mono",
+        "Neutro",
+        "pDC"
+      ],
+      "open_n_clones": 337,
+      "open_n_cells": 395,
+      "clone_constant": [
+        0.0003297065611605671,
+        0.01426222041693238,
+        0.04272547432784822,
+        0.05375834365858572,
+        0.763485107758527,
+        0.10503597231145581,
+        0.020403174965489504
+      ],
+      "floor_row": [
+        0.010770138683977575,
+        0.020212452050752436,
+        0.04809678371200944,
+        0.03776925346709944,
+        0.7558276777810563,
+        0.11257007966951903,
+        0.014753614635585718
+      ],
+      "methods": {
+        "cellrank": {
+          "evaluated": true,
+          "run": "cellrank",
+          "coverage_open": 1.0,
+          "alpha": 0.2281907108381976
+        },
+        "palantir": {
+          "evaluated": true,
+          "run": "palantir_fallback",
+          "coverage_open": 1.0,
+          "alpha": 0.0
+        },
+        "pba": {
+          "evaluated": true,
+          "run": "pba",
+          "coverage_open": 1.0,
+          "alpha": 0.03545659106514384
+        },
+        "fatecompass": {
+          "evaluated": true,
+          "run": "fatecompass",
+          "coverage_open": 0.1848101265822785,
+          "alpha": 0.03470176027540816
+        },
+        "statot": {
+          "evaluated": true,
+          "run": "statot",
+          "coverage_open": 1.0,
+          "alpha": 0.21839513677981026
+        },
+        "stemnet": {
+          "evaluated": true,
+          "run": "stemnet",
+          "coverage_open": 1.0,
+          "alpha": 0.38888139242385855
+        },
+        "slingshot": {
+          "evaluated": true,
+          "run": "slingshot",
+          "coverage_open": 1.0,
+          "alpha": 0.0
+        },
+        "scrl": {
+          "evaluated": true,
+          "run": "scrl",
+          "coverage_open": 1.0,
+          "alpha": 0.16967681589079464
+        },
+        "moscot": {
+          "evaluated": true,
+          "run": "moscot",
+          "coverage_open": 1.0,
+          "alpha": 0.06392437999159022
+        },
+        "wot": {
+          "evaluated": true,
+          "run": "wot",
+          "coverage_open": 1.0,
+          "alpha": 0.1760738156340193
+        },
+        "prescient": {
+          "evaluated": true,
+          "run": "prescient",
+          "coverage_open": 1.0,
+          "alpha": 0.2814947296799952
+        }
+      }
+    },
+    "C4": {
+      "name": "ctm_iep",
+      "fates": [
+        "reprogramming",
+        "dead-end"
+      ],
+      "open_n_clones": 240,
+      "open_n_cells": 668,
+      "clone_constant": [
+        0.6672671447084909,
+        0.3327328552915083
+      ],
+      "floor_row": [
+        0.5038759689922481,
+        0.49612403100775193
+      ],
+      "methods": {
+        "cellrank": {
+          "evaluated": true,
+          "run": "cellrank",
+          "coverage_open": 1.0,
+          "alpha": 0.18100662517145616
+        },
+        "palantir": {
+          "evaluated": true,
+          "run": "palantir_fallback",
+          "coverage_open": 1.0,
+          "alpha": 0.014516743911085466
+        },
+        "pba": {
+          "evaluated": true,
+          "run": "pba",
+          "coverage_open": 1.0,
+          "alpha": 0.07556091049550735
+        },
+        "fatecompass": {
+          "evaluated": true,
+          "run": "fatecompass",
+          "coverage_open": 0.1661676646706587,
+          "alpha": 0.0
+        },
+        "statot": {
+          "evaluated": true,
+          "run": "statot",
+          "coverage_open": 1.0,
+          "alpha": 0.5291987254324945
+        },
+        "stemnet": {
+          "evaluated": true,
+          "run": "stemnet",
+          "coverage_open": 1.0,
+          "alpha": 0.9351358951144519
+        },
+        "slingshot": {
+          "evaluated": true,
+          "run": "slingshot",
+          "coverage_open": 1.0,
+          "alpha": 9.494127738482614e-16
+        },
+        "scrl": {
+          "evaluated": true,
+          "run": "scrl",
+          "coverage_open": 1.0,
+          "alpha": 0.7763282419149768
+        },
+        "moscot": {
+          "evaluated": true,
+          "run": "moscot",
+          "coverage_open": 0.9790419161676647,
+          "alpha": 0.27703091257659546
+        },
+        "wot": {
+          "evaluated": true,
+          "run": "wot",
+          "coverage_open": 1.0,
+          "alpha": 0.3691819846441831
+        },
+        "prescient": {
+          "evaluated": true,
+          "run": "prescient",
+          "coverage_open": 1.0,
+          "alpha": 0.3053374341043953
+        }
+      }
+    },
+    "C5": {
+      "name": "crest",
+      "fates": [
+        "DA",
+        "GABABI",
+        "GABABL1",
+        "GABABL2",
+        "GABABL4",
+        "GABAUnk",
+        "GLUAL1",
+        "GLUBM1",
+        "GLUBM2",
+        "GLUFP",
+        "GLUMHB1"
+      ],
+      "open_n_clones": 390,
+      "open_n_cells": 900,
+      "clone_constant": [
+        0.11742722716402568,
+        0.0779337678975184,
+        0.2759560215564062,
+        0.07460941064720102,
+        0.1239606303196939,
+        0.00811661117729851,
+        0.039967817071269014,
+        0.06732408989210817,
+        0.13673176003493198,
+        0.04333688538761238,
+        0.0346357788519344
+      ],
+      "floor_row": [
+        0.13163437236731254,
+        0.09267059814658804,
+        0.2468407750631845,
+        0.09098567818028644,
+        0.17923336141533278,
+        0.02295703454085931,
+        0.060446503791069923,
+        0.03285593934288121,
+        0.07855939342881213,
+        0.02885425442291491,
+        0.03496208930075821
+      ],
+      "methods": {
+        "cellrank": {
+          "evaluated": true,
+          "run": "cellrank_remedy_direct",
+          "coverage_open": 1.0,
+          "alpha": 0.006757357823822878
+        },
+        "palantir": {
+          "evaluated": false,
+          "run": null
+        },
+        "pba": {
+          "evaluated": true,
+          "run": "pba",
+          "coverage_open": 1.0,
+          "alpha": 0.0
+        },
+        "fatecompass": {
+          "evaluated": false,
+          "run": null
+        },
+        "statot": {
+          "evaluated": true,
+          "run": "statot",
+          "coverage_open": 1.0,
+          "alpha": 0.4639271191359382
+        },
+        "stemnet": {
+          "evaluated": true,
+          "run": "stemnet",
+          "coverage_open": 1.0,
+          "alpha": 0.008619956037457185
+        },
+        "slingshot": {
+          "evaluated": false,
+          "run": null
+        },
+        "scrl": {
+          "evaluated": true,
+          "run": "scrl",
+          "coverage_open": 1.0,
+          "alpha": 0.0
+        },
+        "moscot": {
+          "evaluated": true,
+          "run": "moscot",
+          "coverage_open": 0.8922222222222222,
+          "alpha": 0.02379537747307852
+        },
+        "wot": {
+          "evaluated": true,
+          "run": "wot",
+          "coverage_open": 1.0,
+          "alpha": 0.48451925151074965
+        },
+        "prescient": {
+          "evaluated": true,
+          "run": "prescient",
+          "coverage_open": 0.9977777777777778,
+          "alpha": 0.0
+        }
+      }
+    },
+    "C8": {
+      "name": "cordblood",
+      "fates": [
+        "Mast cell",
+        "Monocyte",
+        "DC"
+      ],
+      "open_n_clones": 66,
+      "open_n_cells": 81,
+      "clone_constant": [
+        0.38666418230434063,
+        0.5517680765432788,
+        0.06156774115238067
+      ],
+      "floor_row": [
+        0.3933972310969116,
+        0.5740149094781682,
+        0.03258785942492013
+      ],
+      "methods": {
+        "cellrank": {
+          "evaluated": true,
+          "run": "cellrank",
+          "coverage_open": 1.0,
+          "alpha": 0.202365613148111
+        },
+        "palantir": {
+          "evaluated": true,
+          "run": "palantir_fallback",
+          "coverage_open": 1.0,
+          "alpha": 1.0
+        },
+        "pba": {
+          "evaluated": true,
+          "run": "pba",
+          "coverage_open": 1.0,
+          "alpha": 0.8361954923165421
+        },
+        "fatecompass": {
+          "evaluated": true,
+          "run": "fatecompass",
+          "coverage_open": 0.6419753086419753,
+          "alpha": 0.018562766710504976
+        },
+        "statot": {
+          "evaluated": true,
+          "run": "statot",
+          "coverage_open": 1.0,
+          "alpha": 0.8518893935299159
+        },
+        "stemnet": {
+          "evaluated": true,
+          "run": "stemnet",
+          "coverage_open": 1.0,
+          "alpha": 0.03193067465698549
+        },
+        "slingshot": {
+          "evaluated": true,
+          "run": "slingshot",
+          "coverage_open": 1.0,
+          "alpha": 1.0152321491056878e-16
+        },
+        "scrl": {
+          "evaluated": true,
+          "run": "scrl",
+          "coverage_open": 1.0,
+          "alpha": 0.014867068829623537
+        },
+        "moscot": {
+          "evaluated": true,
+          "run": "moscot",
+          "coverage_open": 1.0,
+          "alpha": 0.06475366849467426
+        },
+        "wot": {
+          "evaluated": true,
+          "run": "wot",
+          "coverage_open": 1.0,
+          "alpha": 0.1969287392856405
+        },
+        "prescient": {
+          "evaluated": true,
+          "run": "prescient",
+          "coverage_open": 1.0,
+          "alpha": 0.5432469072082319
+        }
+      }
+    }
+  }
+}
