@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this benchmark, please cite the archived release."
+type: software
+title: "scrl2-clonal-benchmark"
+abstract: "Code and protocol of an independent benchmark of single-cell fate-probability methods against clonal outcomes."
+authors:
+  - family-names: Fu
+    given-names: Zeyu
+    orcid: "https://orcid.org/0009-0001-8329-0108"
+version: 1.0.0
+doi: 10.5281/zenodo.24773995
+date-released: 2026-12-09
+license: MIT
+repository-code: "https://github.com/PeterPonyu/scrl2-clonal-benchmark"
+keywords:
+  - single-cell RNA sequencing
+  - cell fate
+  - lineage tracing
+  - benchmark

@@ -1,29 +1,112 @@
-# Clonal Fate-Probability Benchmark
+# Clonal fate-probability benchmark
 
-Benchmark harness, method adapters, simulation code, and evaluation protocol for:
+Code and protocol of an independent benchmark of single-cell fate-probability methods.
 
-> **Single-cell fate-probability methods rarely predict clonal output better than terminal-cell abundance**  
-> Zeyu Fu (ORCID: 0009-0001-8329-0108), Army Medical University
+A fate-probability method gives each cell of a single-cell RNA-sequencing snapshot a probability for each fate the cell could take. This benchmark compares those probabilities with what the cells' clones went on to do in public lineage-tracing datasets, and with the true probabilities in simulations. The protocol was fixed before any method was scored on the confirmation data.
 
-## Summary
+## Code structure
 
-Eleven fate-probability methods were evaluated against sampled clonal output across sixteen public single-cell datasets and three simulators under a protocol locked before confirmation scoring (12,000-cell snapshots). Under the prespecified all-available rule, median noise-corrected Brier skill fell below a terminal-abundance baseline in all five eligible longitudinal cohorts (−0.086 to −1.107; all 95% intervals below zero) and across all 25 cohort–background draws; in post hoc common-eight and common-nine panels, four cohorts stayed below abundance and cytokine was compatible with it (+0.014, −0.055 to +0.078). Outside-snapshot outcomes and rank bounds on larger snapshots kept medians negative on LSK, CREST, and cord blood. Under 90% subsampling, spread-scaled prediction changes were 2.8-fold larger on 2-D UMAP than on 50 principal components (`P = 3.99e-5`, Holm `1.20e-4`), and no evaluable snapshot method at default settings separated terminal thinning from progenitor propensity in simulation (`P = 4.03e-5`, Holm `1.20e-4`). Predictions nonetheless ranked cells by clonal output in 37 of 45 fully covered method–cohort pairs (40 of 52 overall), and recalibration on labelled clones outperformed an equally trained clone constant in 39 pairs (14 with held-out intervals above zero).
+The main contributions are in bold.
 
-## Repositories and archives
+| Path | What it is |
+|---|---|
+| `notes/benchmark/PROTOCOL.md` | **The prespecified protocol**: datasets, methods, truth, scores, statistics and the decision rules of the three claims (the embedding, commitment, and abundance and propensity). `PROTOCOL.sha256` records its hash and commit; `DEVIATIONS.md` lists each departure from it |
+| `benchmark/truth.py` | **Clonal truth**: for each scored cell, the fates reached by its clone's later cells |
+| `benchmark/scores.py` | **Scores**: the Brier score corrected for the sampling noise of small clones, skill against the terminal-abundance floor (which needs no method), calibration and the response to abundance |
+| `benchmark/decide.py`, `benchmark/stats.py`, `benchmark/reference_condition.py` | **Decision code**: each claim's verdict from the methods' scores, the statistics across datasets, and the condition a dataset must meet before it counts |
+| `benchmark/sims/` | **Simulators**: clones in a Wright–Fisher model and in a diffusion on a branching potential, both with exact true fate probabilities, and an adapter for the published LineageSim simulator |
+| `benchmark/stageb/include/`, `benchmark/stageb/entrants/` | **One runner per method**, all given the same inputs: `cellrank`, `cospar`, `fateid`, `lineageot`, `moscot`, `palantir`, `scrl`, `slingshot`, `statot`, `via`; `fatecompass`, `pba`, `prescient`, `stemnet`, `wot` |
+| `benchmark/tests/` | **Known-answer tests** of the scores, statistics, decision code and simulators. `planted_faults.py` plants faults one at a time in a copy of the decision code; each must make a test fail |
+| `benchmark/stageb/install/` | Lock files and install scripts of each environment |
+| `benchmark/data/` | Download list (`manifest_stageA.tsv`) and download script (`fetch.sh`) |
+| `benchmark/checks/` | Numerical checks of the protocol's derivations |
+| `benchmark/gate1b/` | Inclusion checks of the downloaded datasets (`structure_check.py`) and the candidate methods' trial runs |
+| `benchmark/stagec/` | Development runs on the discovery data |
+| `benchmark/staged/` | Runs on the confirmation data and the simulations |
+| `benchmark/confirm/` | Confirmation snapshots, scoring (`score.py`) and verdicts (`decision.py`) |
+| `benchmark/beside/` | Analyses reported beside the three claims |
+| `notes/benchmark/RESERVED_TEST_PROTOCOL.md` | The one-time test on reserved clones, with the hash list of those clones (`RESERVED_TEST.sha256`) and the frozen coefficients |
+| `notes/benchmark/TOOLS_NOT_ENTERED.tsv` | Methods screened and not entered, with the reason |
+| `DATA_RECORD.md` | Accession of every dataset |
 
-Raw single-cell expression files (`*.h5ad`) and processed result tables are stored outside Git:
+## Quick check (no data needed, a few minutes)
 
-- GitHub (benchmark software and protocol): https://github.com/PeterPonyu/scrl2-clonal-benchmark
-- Zenodo (archived software release): https://doi.org/10.5281/zenodo.24773995
-- Figshare (processed result tables `Supplementary_Source_Data.xlsx` and `scRL2-source-tables.zip`): https://doi.org/10.6084/m9.figshare.35203654
-- Benchmarked `scRL` software (v2.0.0): https://github.com/PeterPonyu/scRL (https://doi.org/10.5281/zenodo.24485926)
+Runs the known-answer tests of the scores, statistics, decision code and simulators:
 
-## Layout
+```bash
+git clone https://github.com/PeterPonyu/scrl2-clonal-benchmark.git
+cd scrl2-clonal-benchmark
+python3 -m venv test-env
+test-env/bin/pip install numpy scipy pandas anndata scanpy leidenalg pytest
+test-env/bin/python -m pytest benchmark/tests/test_scores.py benchmark/tests/test_stats.py benchmark/tests/test_decide.py benchmark/tests/test_sims.py
+```
 
-- `benchmark/`: Benchmark harness, method adapters, simulation generators, scoring code, extended evaluations, and unit tests.
-- `notes/benchmark/`: Evaluation protocol (`PROTOCOL.md`, `PROTOCOL.sha256`), logged protocol deviations (`DEVIATIONS.md`), and candidate method screen (`TOOLS_NOT_ENTERED.tsv`).
-- `DATA_RECORD.md`: Public accessions (GEO, Figshare, scLTdb) for all sixteen single-cell datasets.
+Some other files in `benchmark/tests/` read the downloaded data, the method environments or the run outputs in `results/`; those tests fail until the data and the runs exist.
+
+## Full installation
+
+Linux x86-64 with conda. Run every command from the repository's top folder: the scripts use paths relative to it. The lock files in `benchmark/stageb/install/<environment>/` give the exact versions used.
+
+```bash
+# 1. Main environment (CellRank, Palantir, scRL, LineageSim, scanpy)
+conda create -y -p env/bench-main --file benchmark/stageb/install/main/conda-explicit.txt
+grep -v "@ file:" benchmark/stageb/install/main/pip-freeze.txt > main-requirements.txt
+env/bench-main/bin/python -m pip install --extra-index-url https://download.pytorch.org/whl/cpu -r main-requirements.txt
+
+# 2. Environments of the methods that need their own
+for e in moscot cospar via lineageot statot; do
+  conda create -y -p env/bench-$e --file benchmark/stageb/install/$e/conda-explicit.txt
+  grep -v "@ file:" benchmark/stageb/install/$e/pip-freeze.txt > $e-requirements.txt
+  env/bench-$e/bin/python -m pip install -r $e-requirements.txt
+done
+
+# 3. R 4.6 with FateID and Slingshot (Bioconductor 3.23; versions in library_lock.tsv)
+conda create -y -p env/bench-r-conda/include --file benchmark/stageb/install/r_include/conda-explicit.txt
+PATH=$PWD/env/bench-r-conda/include/bin:/usr/local/bin:/usr/bin:/bin \
+PKG_CONFIG_PATH=$PWD/env/bench-r-conda/include/lib/pkgconfig \
+Rscript --vanilla benchmark/stageb/install/r_include/install.R 3
+
+# 4. Public datasets (35 files, about 13 GB): download, then check
+bash benchmark/data/fetch.sh fetch
+bash benchmark/data/fetch.sh verify
+```
+
+`via_outside` is VIA's environment with one more fix, used only for a run reported apart; build it as in step 2 if needed.
+
+The five methods in `benchmark/stageb/entrants/` (FateCompass, PBA, PRESCIENT, STEMNET, WOT) were installed when they were first run, at gate 1b. Their lock files are in `benchmark/gate1b/<method>/`; each patch file there (for PBA, PRESCIENT and WOT) begins with its reason and the folder it applies to.
+
+The datasets go to `~/Desktop/data/datasets/LineageTraced`, the folder the code reads. To keep them elsewhere, link that folder to yours before step 4:
+
+```bash
+mkdir -p ~/Desktop/data/datasets
+ln -s /path/to/your/data ~/Desktop/data/datasets/LineageTraced
+```
+
+## Running the benchmark
+
+The benchmark runs in stages. Each script starts with a comment that gives its command line and its outputs, which go to `results/benchmark/` (not part of this repository).
+
+| Stage | Entry points | What it does |
+|---|---|---|
+| A | `benchmark/data/fetch.sh`, `benchmark/checks/` | Download the data; check the protocol's derivations numerically |
+| Gate 1b | `benchmark/gate1b/structure_check.py` | Check each downloaded dataset against the inclusion rules |
+| B | `benchmark/stageb/dryrun.sh`, `benchmark/stageb/run_capped.sh` | Run each method at its defaults on a discovery dataset, under the time and memory caps |
+| C | `benchmark/stagec/native.sh`, `benchmark/stagec/dev_triplets.sh` | Development runs on the discovery data and the development simulations |
+| D | `benchmark/staged/build_inputs.sh`, `run_real.sh`, `real.sh`, `sims.sh` | Inputs and runs on the confirmation data; the simulations |
+| E | `benchmark/confirm/score.py`, `benchmark/confirm/decision.py` | Score the runs and decide the three claims |
+
+## Data and results
+
+`DATA_RECORD.md` gives the accession of every dataset; expression files are not stored here. The result tables of the study are on Figshare: [doi:10.6084/m9.figshare.35203654](https://doi.org/10.6084/m9.figshare.35203654).
+
+## Declared interest
+
+The author develops one of the methods, scRL. It enters as released (v2.0.0; [github.com/PeterPonyu/scRL](https://github.com/PeterPonyu/scRL), [doi:10.5281/zenodo.24485926](https://doi.org/10.5281/zenodo.24485926)) and is run by the same rules as every other method.
+
+## Citation
+
+Please cite the archived release: Fu Z. *scrl2-clonal-benchmark* v1.0.0. Zenodo, [doi:10.5281/zenodo.24773995](https://doi.org/10.5281/zenodo.24773995). GitHub's "Cite this repository" button gives the same entry.
 
 ## License
 
-MIT License (`LICENSE`).
+MIT. See [`LICENSE`](LICENSE).
