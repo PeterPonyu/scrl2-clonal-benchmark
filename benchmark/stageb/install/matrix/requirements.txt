@@ -1,0 +1,16 @@
+# The analysis environment (env/matrix, Python 3.13): simulators, shared inputs, scoring, decisions, tables and tests.
+numpy==2.2.6
+scipy==1.16.2
+pandas==2.3.3
+anndata==0.12.3
+h5py==3.15.1
+scanpy==1.11.4
+scikit-learn==1.6.1
+umap-learn==0.5.9.post2
+pynndescent==0.5.13
+numba==0.65.1
+leidenalg==0.10.2
+igraph==0.11.9
+matplotlib==3.10.7
+openpyxl==3.1.5
+pytest==8.4.2

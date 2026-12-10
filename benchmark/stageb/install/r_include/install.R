@@ -9,12 +9,19 @@ REC <- file.path(ROOT, "benchmark", "stageb", "install", "r_include")
 if (dir.exists(LIB) && length(list.files(LIB))) stop("library ", LIB, " is not empty: a new attempt builds a new library")
 dir.create(LIB, recursive = TRUE, showWarnings = FALSE)
 .libPaths(c(LIB, .Library))
-options(repos = c(CRAN = "https://cloud.r-project.org"), Ncpus = 8L, timeout = 3600)
+# CRAN as a dated snapshot (Posit Package Manager, 2026-11-24): it holds every CRAN version in library_lock.tsv,
+# so a rebuild gets the same library. Live CRAN has moved on, and Bioconductor 3.23 refuses the newer versions.
+# Set CRAN_REPO to use another repository.
+options(repos = c(CRAN = Sys.getenv("CRAN_REPO", "https://packagemanager.posit.co/cran/2026-11-24")), Ncpus = 8L,
+        timeout = 3600)
 cat("attempt", attempt, "| R", R.version.string, "| R.home", R.home(), "| lib", LIB, "\n")
 
 deps <- c("Depends", "Imports", "LinkingTo")
 install.packages("FateID", lib = LIB, dependencies = deps)
 install.packages("BiocManager", lib = LIB)
+# Bioconductor 3.24 is now the release for R 4.6, so 3.23 has to be installed first; asking for 3.23 packages
+# directly stops with "first downgrade ... packages".
+BiocManager::install(version = "3.23", lib = LIB, update = FALSE, ask = FALSE)
 BiocManager::install("slingshot", version = "3.23", lib = LIB, update = FALSE, ask = FALSE, dependencies = deps)
 # Attempt 3: DelayedMatrixStats. Slingshot and TrajectoryUtils declare it under Suggests, which the default dependency
 # set leaves out, but every run loads it: slingshot -> getLineages -> TrajectoryUtils::createClusterMST ->

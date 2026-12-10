@@ -12,7 +12,11 @@ DL <- Sys.getenv("GATE1B_RPKG_CACHE", file.path(tempdir(), "rpkgs"))
 if (dir.exists(LIB) && length(list.files(LIB))) stop("library ", LIB, " is not empty: a new attempt builds a new library")
 dir.create(LIB, recursive = TRUE, showWarnings = FALSE); dir.create(DL, recursive = TRUE, showWarnings = FALSE)
 .libPaths(c(LIB, .Library))
-options(repos = c(CRAN = "https://cloud.r-project.org"), Ncpus = 8L, timeout = 3600)
+# CRAN as a dated snapshot (Posit Package Manager, 2026-11-24): it holds every CRAN version in library_lock.tsv,
+# so a rebuild gets the same library. Live CRAN has moved on, and Bioconductor 3.23 refuses the newer versions.
+# Set CRAN_REPO to use another repository.
+options(repos = c(CRAN = Sys.getenv("CRAN_REPO", "https://packagemanager.posit.co/cran/2026-11-24")), Ncpus = 8L,
+        timeout = 3600)
 cat("attempt", attempt, "| R", R.version.string, "| R.home", R.home(), "| lib", LIB, "\n")
 cat("STEMNET commit:", system2("git", c("-C", SRC, "rev-parse", "HEAD"), stdout = TRUE), "\n")
 
